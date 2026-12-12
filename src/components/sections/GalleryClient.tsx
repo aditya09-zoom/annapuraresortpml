@@ -1,21 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { FaChevronLeft, FaChevronRight, FaTimes } from "react-icons/fa";
 import { GALLERY_ITEMS, type GalleryItem } from "@/data/resort";
-
-const CATEGORIES = ["All", "Exterior", "Interiors", "Property", "Surroundings"] as const;
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export function GalleryClient() {
-  const [activeCategory, setActiveCategory] = useState<(typeof CATEGORIES)[number]>("All");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
-
-  const filteredItems =
-    activeCategory === "All"
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
 
   const openLightbox = (idx: number) => {
     setSelectedIndex(idx);
@@ -40,17 +32,17 @@ export function GalleryClient() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") {
         setSelectedIndex((prev) =>
-          prev === null ? null : (prev - 1 + filteredItems.length) % filteredItems.length
+          prev === null ? null : (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
         );
       } else if (e.key === "ArrowRight") {
         setSelectedIndex((prev) =>
-          prev === null ? null : (prev + 1) % filteredItems.length
+          prev === null ? null : (prev + 1) % GALLERY_ITEMS.length
         );
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedIndex, filteredItems.length]);
+  }, [selectedIndex]);
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDialogElement>) => {
     const dialog = dialogRef.current;
@@ -68,50 +60,24 @@ export function GalleryClient() {
 
   const showPrev = () => {
     if (selectedIndex === null) return;
-    setSelectedIndex((selectedIndex - 1 + filteredItems.length) % filteredItems.length);
+    setSelectedIndex((selectedIndex - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length);
   };
 
   const showNext = () => {
     if (selectedIndex === null) return;
-    setSelectedIndex((selectedIndex + 1) % filteredItems.length);
+    setSelectedIndex((selectedIndex + 1) % GALLERY_ITEMS.length);
   };
 
   const activeItem: GalleryItem | null =
-    selectedIndex !== null && filteredItems[selectedIndex]
-      ? filteredItems[selectedIndex]
+    selectedIndex !== null && GALLERY_ITEMS[selectedIndex]
+      ? GALLERY_ITEMS[selectedIndex]
       : null;
 
   return (
     <>
-      {/* Category Filters */}
-      <div
-        role="group"
-        aria-label="Filter gallery by category"
-        className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-10"
-      >
-        {CATEGORIES.map((category) => {
-          const isSelected = activeCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setActiveCategory(category)}
-              aria-pressed={isSelected}
-              className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-[6px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                isSelected
-                  ? "bg-[var(--navy)] text-[var(--white)]"
-                  : "bg-[var(--sand)] text-[var(--navy)] border border-[var(--sand-border)] hover:border-[var(--teal)]"
-              }`}
-            >
-              {category}
-            </button>
-          );
-        })}
-      </div>
-
       {/* Editorial Grid (2 cols mobile, 3 cols tablet/desktop) */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
-        {filteredItems.map((item, idx) => (
+        {GALLERY_ITEMS.map((item, idx) => (
           <figure
             key={item.id}
             className="resort-card overflow-hidden flex flex-col group"
@@ -123,11 +89,12 @@ export function GalleryClient() {
               className="block w-full text-left cursor-pointer"
             >
               <div className="relative aspect-[4/3] overflow-hidden bg-[var(--sand)]">
-                <Image
+                <OptimizedImage
                   src={item.src}
                   alt={item.alt}
                   fill
                   loading="lazy"
+                  quality={75}
                   sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -179,24 +146,27 @@ export function GalleryClient() {
             </div>
 
             <div className="relative aspect-[4/3] w-full bg-[var(--navy)]">
-              <Image
+              <OptimizedImage
                 src={activeItem.src}
                 alt={activeItem.alt}
                 fill
+                loading="eager"
+                quality={90}
                 sizes="92vw"
+                skeletonClassName="!bg-[rgba(255,253,249,0.08)]"
                 className="object-contain"
               />
             </div>
 
             <div className="flex items-center justify-between gap-4 px-5 py-4 border-t border-[rgba(229,214,192,0.2)]">
               <p className="text-sm text-[var(--sand)]">{activeItem.caption}</p>
-              {filteredItems.length > 1 && (
+              {GALLERY_ITEMS.length > 1 && (
                 <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={showPrev}
                     aria-label="Previous photograph"
-                    className="p-2.5 rounded border border-[var(--sand-border)] text-[var(--white)] hover:bg-[rgba(255,253,249,0.12)] cursor-pointer"
+                    className="p-2.5 rounded-full border border-[var(--sand-border)] text-[var(--white)] hover:bg-[rgba(255,253,249,0.12)] cursor-pointer"
                   >
                     <FaChevronLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -204,7 +174,7 @@ export function GalleryClient() {
                     type="button"
                     onClick={showNext}
                     aria-label="Next photograph"
-                    className="p-2.5 rounded border border-[var(--sand-border)] text-[var(--white)] hover:bg-[rgba(255,253,249,0.12)] cursor-pointer"
+                    className="p-2.5 rounded-full border border-[var(--sand-border)] text-[var(--white)] hover:bg-[rgba(255,253,249,0.12)] cursor-pointer"
                   >
                     <FaChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>

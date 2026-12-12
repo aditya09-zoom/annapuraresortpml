@@ -386,7 +386,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
                   href={submittedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[7px] bg-[#25D366] text-white font-semibold px-3 py-1.5 text-xs"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] text-white font-semibold px-3.5 py-1.5 text-xs"
                 >
                   <FaWhatsapp className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Open WhatsApp</span>
@@ -394,7 +394,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
                 <button
                   type="button"
                   onClick={closeBookingModal}
-                  className="inline-flex items-center rounded-[7px] border border-[var(--sand-border)] bg-[var(--white)] px-3 py-1.5 text-xs font-medium text-[var(--navy)] cursor-pointer"
+                  className="inline-flex items-center rounded-full border border-[var(--sand-border)] bg-[var(--white)] px-3.5 py-1.5 text-xs font-medium text-[var(--navy)] cursor-pointer"
                 >
                   Done
                 </button>

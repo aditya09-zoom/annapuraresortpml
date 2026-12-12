@@ -55,8 +55,9 @@ export default function GalleryPage() {
         eyebrow="Visual Tour"
         title="Resort & Coastal Gallery"
         description="A closer look at Annapurna Resort by PML—our welcoming Baliapanda courtyard, guest rooms, and the Golden Beach shoreline steps away."
-        imageSrc="/images/gallery/resort-exterior.webp"
-        imageAlt="Exterior of Annapurna Resort by PML in Puri"
+        imageSrc="/images/gallery/gallery-hero-desktop.webp"
+        mobileImageSrc="/images/gallery/gallery-hero-mobile.webp"
+        imageAlt="Twilight courtyard verandah with coastal teal shutters, sandstone arches, and glowing lanterns at Annapurna Resort by PML in Puri"
         breadcrumbLabel="Gallery"
       />
 
@@ -66,7 +67,7 @@ export default function GalleryPage() {
           <SectionHeading
             eyebrow="Inside & Around the Resort"
             title="Spaces Designed for a Calm Puri Stay"
-            subtitle="Filter by space or click any photograph to inspect it in full-screen lightbox view."
+            subtitle="Click any photograph to inspect it in full-screen lightbox view."
           />
           <GalleryClient />
         </div>

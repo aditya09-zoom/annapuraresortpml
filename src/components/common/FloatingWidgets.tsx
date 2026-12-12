@@ -57,7 +57,7 @@ export function FloatingWidgets() {
             href={`tel:${RESORT_INFO.phone.primaryRaw}`}
             onClick={() => trackResortEvent("phone_click", { placement: "mobile_bottom_bar" })}
             aria-label={`Call ${RESORT_INFO.name}`}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-2.5 rounded-[10px] bg-[var(--white)] text-[var(--navy)] border border-[var(--sand-border)] text-xs font-semibold whitespace-nowrap active:scale-[0.98] transition-all"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-2.5 rounded-full bg-[var(--white)] text-[var(--navy)] border border-[var(--sand-border)] text-xs font-semibold whitespace-nowrap shadow-[0_2px_8px_rgba(18,54,74,0.08)] active:scale-[0.97] transition-all"
           >
             <FaPhoneAlt className="w-3.5 h-3.5 text-[var(--teal)] shrink-0" aria-hidden="true" />
             <span>Call</span>
@@ -66,10 +66,10 @@ export function FloatingWidgets() {
           <Link
             href="/room-prices"
             aria-label="View room prices"
-            className={`inline-flex items-center justify-center gap-1.5 min-h-[46px] px-2.5 rounded-[10px] text-xs font-semibold whitespace-nowrap active:scale-[0.98] transition-all ${
+            className={`inline-flex items-center justify-center gap-1.5 min-h-[46px] px-2.5 rounded-full text-xs font-semibold whitespace-nowrap active:scale-[0.97] transition-all ${
               isRoomsActive
-                ? "bg-[var(--teal)] text-[var(--white)] shadow-xs"
-                : "bg-[var(--navy)] text-[var(--white)] shadow-xs hover:bg-[var(--teal)]"
+                ? "bg-[var(--teal)] text-[var(--white)] shadow-[0_4px_12px_rgba(52,127,122,0.28)]"
+                : "bg-[var(--navy)] text-[var(--white)] shadow-[0_4px_12px_rgba(18,54,74,0.2)] hover:bg-[var(--teal)]"
             }`}
           >
             <FaBed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -82,7 +82,7 @@ export function FloatingWidgets() {
             rel="noopener noreferrer"
             onClick={() => trackResortEvent("whatsapp_click", { placement: "mobile_bottom_bar" })}
             aria-label="Book or enquire on WhatsApp"
-            className="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-2.5 rounded-[10px] bg-[#25D366] text-[var(--white)] text-xs font-semibold whitespace-nowrap shadow-xs hover:brightness-95 active:scale-[0.98] transition-all"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-2.5 rounded-full bg-[#25D366] text-[var(--white)] text-xs font-semibold whitespace-nowrap shadow-[0_4px_12px_rgba(37,211,102,0.28)] hover:brightness-95 active:scale-[0.97] transition-all"
           >
             <FaWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>WhatsApp</span>

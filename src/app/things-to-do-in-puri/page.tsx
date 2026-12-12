@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import {
   FaArrowRight,
   FaCheckCircle,
@@ -95,8 +95,9 @@ export default function ThingsToDoInPuriPage() {
         eyebrow="Puri Tourism & Travel Guide"
         title="Things to Do in Puri"
         description="Discover Puri's golden beaches, sacred Shree Jagannath Temple heritage, coastal landmarks, and scenic Odisha day trips—all from a calm base in Baliapanda."
-        imageSrc="/images/about/about-gallery-02.webp"
-        imageAlt="Palm-lined coastal walkway leading toward Puri Golden Beach along the Bay of Bengal"
+        imageSrc="/images/puri-tourism/puri-hero-desktop.webp"
+        mobileImageSrc="/images/puri-tourism/puri-hero-mobile.webp"
+        imageAlt="Twilight palm-lined coastal stone promenade with warm lanterns along Puri Golden Beach and the Puri Lighthouse beacon on the Bay of Bengal"
         breadcrumbLabel="Things to Do in Puri"
         ctaHref="/contact"
         ctaLabel="Plan Your Puri Stay"
@@ -112,48 +113,56 @@ export default function ThingsToDoInPuriPage() {
           />
 
           {/* Photo-led In-Town Puri Attractions */}
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {puriTownPhotoAttractions.map((place) => (
-              <StaggerItem key={place.id} className="h-full">
+          <StaggerContainer className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+            {puriTownPhotoAttractions.map((place, idx) => (
+              <StaggerItem
+                key={place.id}
+                className={`h-full ${
+                  idx === puriTownPhotoAttractions.length - 1 &&
+                  puriTownPhotoAttractions.length % 2 === 1
+                    ? "col-span-2 lg:col-span-1"
+                    : ""
+                }`}
+              >
                 <article className="resort-card overflow-hidden h-full flex flex-col justify-between group">
                   <div>
                     <div className="relative aspect-[4/3] overflow-hidden bg-[var(--sand)]">
-                      <Image
+                      <OptimizedImage
                         src={place.image!}
                         alt={place.imageAlt ?? place.name}
                         fill
                         loading="lazy"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes="(max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[rgba(18,54,74,0.85)] text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--sand)]">
+                      <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-[4px] bg-[rgba(18,54,74,0.85)] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[var(--sand)]">
                         {place.scope}
                       </span>
                     </div>
-                    <div className="p-5 sm:p-6">
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--teal)]">
+                    <div className="p-3 sm:p-6">
+                      <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.16em] text-[var(--teal)] line-clamp-1">
                         {place.category} &bull; {place.distanceNote}
                       </p>
-                      <h3 className="text-xl sm:text-2xl font-semibold text-[var(--navy)] mt-2">
+                      <h3 className="text-base sm:text-xl lg:text-2xl font-semibold text-[var(--navy)] mt-1 sm:mt-2 leading-snug line-clamp-2 sm:line-clamp-none">
                         {place.name}
                       </h3>
-                      <p className="mt-2.5 text-sm text-[var(--slate)] leading-relaxed">
+                      <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm text-[var(--slate)] leading-relaxed line-clamp-3 sm:line-clamp-none">
                         {place.description}
                       </p>
-                      <p className="mt-3 text-xs text-[var(--navy)] bg-[var(--sand)] border border-[var(--sand-border)] rounded-[8px] px-3 py-2">
+                      <p className="mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[var(--navy)] bg-[var(--sand)] border border-[var(--sand-border)] rounded-[8px] px-2.5 py-1.5 sm:px-3 sm:py-2 line-clamp-2 sm:line-clamp-none">
                         <span className="font-semibold">Tip:</span> {place.visitorTip}
                       </p>
                     </div>
                   </div>
-                  <div className="px-5 sm:px-6 pb-5 pt-2">
+                  <div className="px-3 sm:px-6 pb-3.5 sm:pb-5 pt-1 sm:pt-2">
                     <a
                       href={place.mapQueryUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--teal)] hover:underline"
+                      className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[var(--teal)] hover:underline"
                     >
                       <span>View on Google Maps</span>
-                      <FaExternalLinkAlt className="w-3 h-3" aria-hidden="true" />
+                      <FaExternalLinkAlt className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
                 </article>
@@ -166,44 +175,52 @@ export default function ThingsToDoInPuriPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--teal)] text-center mb-5">
               Sacred Sites &amp; Day Trips Beyond Puri Beachfront
             </p>
-            <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-              {puriHeritageAndDayTrips.map((place) => {
+            <StaggerContainer className="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-6">
+              {puriHeritageAndDayTrips.map((place, idx) => {
                 const Icon =
                   DAY_TRIP_ICONS[place.id as keyof typeof DAY_TRIP_ICONS] ?? FaCompass;
                 return (
-                  <StaggerItem key={place.id} className="h-full">
-                    <article className="resort-card !bg-[var(--sand)] p-6 h-full flex flex-col justify-between group">
+                  <StaggerItem
+                    key={place.id}
+                    className={`h-full ${
+                      idx === puriHeritageAndDayTrips.length - 1 &&
+                      puriHeritageAndDayTrips.length % 2 === 1
+                        ? "col-span-2 md:col-span-1"
+                        : ""
+                    }`}
+                  >
+                    <article className="resort-card !bg-[var(--sand)] p-3.5 sm:p-6 h-full flex flex-col justify-between group">
                       <div>
-                        <div className="flex items-center justify-between gap-3 mb-4">
-                          <span className="w-11 h-11 rounded-[10px] bg-[var(--white)] border border-[var(--sand-border)] flex items-center justify-center text-[var(--teal)] group-hover:bg-[var(--teal)] group-hover:text-[var(--white)] group-hover:border-[var(--teal)] transition-colors duration-300">
-                            <Icon className="w-5 h-5" aria-hidden="true" />
+                        <div className="flex items-center justify-between gap-2 sm:gap-3 mb-3 sm:mb-4">
+                          <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-[10px] bg-[var(--white)] border border-[var(--sand-border)] flex items-center justify-center text-[var(--teal)] group-hover:bg-[var(--teal)] group-hover:text-[var(--white)] group-hover:border-[var(--teal)] transition-colors duration-300 shrink-0">
+                            <Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                           </span>
-                          <span className="px-2.5 py-1 rounded-[4px] bg-[var(--white)] border border-[var(--sand-border)] text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--navy)]">
+                          <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-[4px] bg-[var(--white)] border border-[var(--sand-border)] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[var(--navy)] truncate">
                             {place.scope}
                           </span>
                         </div>
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--teal)]">
+                        <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] text-[var(--teal)] line-clamp-1">
                           {place.distanceNote}
                         </p>
-                        <h3 className="text-xl sm:text-2xl font-semibold text-[var(--navy)] mt-1.5">
+                        <h3 className="text-base sm:text-xl lg:text-2xl font-semibold text-[var(--navy)] mt-1 sm:mt-1.5 leading-snug">
                           {place.name}
                         </h3>
-                        <p className="mt-2.5 text-sm text-[var(--slate)] leading-relaxed">
+                        <p className="mt-1.5 sm:mt-2.5 text-xs sm:text-sm text-[var(--slate)] leading-relaxed line-clamp-3 sm:line-clamp-none">
                           {place.description}
                         </p>
-                        <p className="mt-3 text-xs text-[var(--navy)] bg-[var(--white)] border border-[var(--sand-border)] rounded-[8px] px-3 py-2">
+                        <p className="mt-2.5 sm:mt-3 text-[11px] sm:text-xs text-[var(--navy)] bg-[var(--white)] border border-[var(--sand-border)] rounded-[8px] px-2.5 py-1.5 sm:px-3 sm:py-2 line-clamp-2 sm:line-clamp-none">
                           <span className="font-semibold">Tip:</span> {place.visitorTip}
                         </p>
                       </div>
-                      <div className="mt-5 pt-3 border-t border-[var(--sand-border)]">
+                      <div className="mt-3.5 sm:mt-5 pt-2.5 sm:pt-3 border-t border-[var(--sand-border)]">
                         <a
                           href={place.mapQueryUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--teal)] hover:underline"
+                          className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[var(--teal)] hover:underline"
                         >
                           <span>View Location</span>
-                          <FaExternalLinkAlt className="w-3 h-3" aria-hidden="true" />
+                          <FaExternalLinkAlt className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" aria-hidden="true" />
                         </a>
                       </div>
                     </article>
@@ -224,7 +241,7 @@ export default function ThingsToDoInPuriPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Reveal direction="left" className="lg:col-span-6">
               <div className="resort-card relative aspect-[4/3] group">
-                <Image
+                <OptimizedImage
                   src="/images/puri-tourism/golden-beach.webp"
                   alt="Blue Flag certified Golden Beach walkway and eco-friendly seating in Puri, Odisha"
                   fill
@@ -300,36 +317,36 @@ export default function ThingsToDoInPuriPage() {
                   Roughly 2 km from Annapurna Resort by PML stands the sacred 12th-century Shree Jagannath Temple—a pillar of India's Char Dham pilgrimage circuit and the center of Puri's living traditions.
                 </p>
 
-                <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-                  <div className="rounded-[12px] bg-[var(--sand)] border border-[var(--sand-border)] p-4">
-                    <p className="text-sm font-semibold text-[var(--navy)]">
+                <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 text-left">
+                  <div className="rounded-[12px] bg-[var(--sand)] border border-[var(--sand-border)] p-3 sm:p-4">
+                    <p className="text-xs sm:text-sm font-semibold text-[var(--navy)]">
                       Temple Traditions &amp; Aartis
                     </p>
-                    <p className="text-xs text-[var(--slate)] mt-1 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[var(--slate)] mt-1 leading-relaxed line-clamp-4 sm:line-clamp-none">
                       Experience morning Mangala Aarti or evening Sandhya Aarti near Singhadwara, and taste earthen-pot Mahaprasad at Ananda Bazar.
                     </p>
                   </div>
-                  <div className="rounded-[12px] bg-[var(--sand)] border border-[var(--sand-border)] p-4">
-                    <p className="text-sm font-semibold text-[var(--navy)]">
+                  <div className="rounded-[12px] bg-[var(--sand)] border border-[var(--sand-border)] p-3 sm:p-4">
+                    <p className="text-xs sm:text-sm font-semibold text-[var(--navy)]">
                       Rath Yatra &amp; Gundicha Temple
                     </p>
-                    <p className="text-xs text-[var(--slate)] mt-1 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[var(--slate)] mt-1 leading-relaxed line-clamp-4 sm:line-clamp-none">
                       Every summer, the Grand Road (Bada Danda) hosts the historic Rath Yatra procession connecting Srimandir and Gundicha Temple.
                     </p>
                   </div>
-                  <div className="rounded-[12px] bg-[var(--sand)] border border-[var(--sand-border)] p-4">
-                    <p className="text-sm font-semibold text-[var(--navy)]">
+                  <div className="rounded-[12px] bg-[var(--sand)] border border-[var(--sand-border)] p-3 sm:p-4">
+                    <p className="text-xs sm:text-sm font-semibold text-[var(--navy)]">
                       Handicrafts &amp; Pattachitra
                     </p>
-                    <p className="text-xs text-[var(--slate)] mt-1 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[var(--slate)] mt-1 leading-relaxed line-clamp-4 sm:line-clamp-none">
                       Explore local markets around Bada Danda and Swargadwar for Pattachitra scroll paintings, shell crafts, and Pipili appliqué work.
                     </p>
                   </div>
-                  <div className="rounded-[12px] bg-[var(--sand)] border border-[var(--sand-border)] p-4">
-                    <p className="text-sm font-semibold text-[var(--navy)]">
+                  <div className="rounded-[12px] bg-[var(--sand)] border border-[var(--sand-border)] p-3 sm:p-4">
+                    <p className="text-xs sm:text-sm font-semibold text-[var(--navy)]">
                       Authentic Odia Flavours
                     </p>
-                    <p className="text-xs text-[var(--slate)] mt-1 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-[var(--slate)] mt-1 leading-relaxed line-clamp-4 sm:line-clamp-none">
                       Sample traditional Dalma, Pakhala Bhata, and classic sweet treats like Khaja and Chhena Poda during your visit.
                     </p>
                   </div>
@@ -339,7 +356,7 @@ export default function ThingsToDoInPuriPage() {
 
             <Reveal direction="right" className="lg:col-span-6 order-1 lg:order-2">
               <div className="resort-card relative aspect-[4/3] group">
-                <Image
+                <OptimizedImage
                   src="/images/puri-tourism/jagannath-temple.webp"
                   alt="Shree Jagannath Temple Kalinga sandstone spire and Singhadwara entrance in Puri, Odisha"
                   fill
@@ -373,47 +390,54 @@ export default function ThingsToDoInPuriPage() {
             subtitle="Located on Himmat Singh Park Lane behind the Puri Lighthouse in Baliapanda Housing Board Colony."
           />
 
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {nearResortPlaces.map((place) => (
-              <StaggerItem key={place.id} className="h-full">
+          <StaggerContainer className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
+            {nearResortPlaces.map((place, idx) => (
+              <StaggerItem
+                key={place.id}
+                className={`h-full ${
+                  idx === nearResortPlaces.length - 1 && nearResortPlaces.length % 2 === 1
+                    ? "col-span-2 lg:col-span-1"
+                    : ""
+                }`}
+              >
                 <article className="resort-card overflow-hidden h-full flex flex-col justify-between group">
                   <div>
                     {place.image && (
                       <div className="relative aspect-[4/3] overflow-hidden bg-[var(--white)]">
-                        <Image
+                        <OptimizedImage
                           src={place.image}
                           alt={place.imageAlt ?? place.name}
                           fill
                           loading="lazy"
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          sizes="(max-width: 1024px) 50vw, 33vw"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>
                     )}
-                    <div className="p-5 sm:p-6">
-                      <div className="flex items-center justify-between gap-2 mb-2.5">
-                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--teal)]">
-                          <FaMapMarkerAlt className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{place.distanceNote}</span>
+                    <div className="p-3 sm:p-6">
+                      <div className="flex items-center justify-between gap-2 mb-1.5 sm:mb-2.5">
+                        <span className="inline-flex items-center gap-1 sm:gap-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-[var(--teal)]">
+                          <FaMapMarkerAlt className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" aria-hidden="true" />
+                          <span className="line-clamp-1">{place.distanceNote}</span>
                         </span>
                       </div>
-                      <h3 className="text-xl font-semibold text-[var(--navy)]">
+                      <h3 className="text-base sm:text-xl font-semibold text-[var(--navy)] leading-snug">
                         {place.name}
                       </h3>
-                      <p className="mt-2 text-sm text-[var(--slate)] leading-relaxed">
+                      <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-[var(--slate)] leading-relaxed line-clamp-3 sm:line-clamp-none">
                         {place.description}
                       </p>
                     </div>
                   </div>
-                  <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[var(--sand-border)]">
+                  <div className="px-3 sm:px-6 pb-3.5 sm:pb-5 pt-2.5 sm:pt-3 border-t border-[var(--sand-border)]">
                     <a
                       href={place.mapQueryUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--teal)] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[var(--teal)] hover:underline"
                     >
                       <span>Open Map</span>
-                      <FaExternalLinkAlt className="w-3 h-3" aria-hidden="true" />
+                      <FaExternalLinkAlt className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
                 </article>
@@ -441,7 +465,7 @@ export default function ThingsToDoInPuriPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Reveal direction="left" className="lg:col-span-6">
               <div className="resort-card relative aspect-[3/2] group">
-                <Image
+                <OptimizedImage
                   src="/images/resort/exterior/resort-exterior-01.webp"
                   alt="Exterior building and signage of Annapurna Resort by PML on Himmat Singh Park Lane, Puri"
                   fill
@@ -464,7 +488,7 @@ export default function ThingsToDoInPuriPage() {
                   Staying at {RESORT_INFO.name} in Baliapanda keeps you steps from Puri Sea Beach while giving families and pilgrims quiet residential comfort to return to after exploring Puri.
                 </p>
 
-                <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 text-left text-sm text-[var(--navy)]">
+                <ul className="mt-6 grid grid-cols-2 gap-2.5 sm:gap-3 text-left text-xs sm:text-sm text-[var(--navy)]">
                   <li className="flex items-center gap-2.5">
                     <FaCheckCircle className="w-4 h-4 text-[var(--teal)] shrink-0" aria-hidden="true" />
                     <span>AC &amp; Non-AC guest room options</span>

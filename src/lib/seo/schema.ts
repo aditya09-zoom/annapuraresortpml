@@ -1,4 +1,5 @@
 import { GALLERY_ITEMS, RESORT_INFO } from "@/data/resort";
+import { ROOM_PRICE_CATEGORIES } from "@/data/roomPrices";
 import type { BlogPost } from "@/data/blog";
 import type { FaqItem } from "@/components/ui/FaqAccordion";
 
@@ -12,9 +13,24 @@ export function buildResortSchema() {
       "Coastal resort and accommodation in Baliapanda Housing Board Colony, Puri, Odisha—a 2 to 3-minute walk from Puri Sea Beach and ~2 km from Sri Jagannath Temple.",
     url: RESORT_INFO.domain,
     telephone: RESORT_INFO.phone.primaryRaw,
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: RESORT_INFO.phone.primaryRaw,
+        contactType: "reservations",
+        areaServed: "IN",
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: RESORT_INFO.phone.secondaryRaw,
+        contactType: "customer service",
+        areaServed: "IN",
+      },
+    ],
     image: [
       `${RESORT_INFO.domain}/images/hero/annapurna-hero-1.webp`,
       `${RESORT_INFO.domain}/images/resort/exterior/resort-exterior-01.webp`,
+      `${RESORT_INFO.domain}/images/resort/rooms/9767a278-ce9c-4593-a12b-9700b48818e1.webp`,
       `${RESORT_INFO.domain}/images/resort/rooms/resort-room-01.webp`,
       `${RESORT_INFO.domain}/images/resort/surroundings/resort-beach-view-01.webp`,
     ],
@@ -64,6 +80,7 @@ export function buildWebSiteSchema() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${RESORT_INFO.domain}/#website`,
+    inLanguage: "en-IN",
     name: RESORT_INFO.name,
     url: RESORT_INFO.domain,
     publisher: {
@@ -88,6 +105,7 @@ export function buildWebPageSchema({
     "@context": "https://schema.org",
     "@type": type,
     "@id": `${url}#webpage`,
+    inLanguage: "en-IN",
     url,
     name,
     description,
@@ -173,8 +191,47 @@ export function buildArticleSchema(post: BlogPost) {
       logo: {
         "@type": "ImageObject",
         url: `${RESORT_INFO.domain}/images/hero/annapurna-hero-1.webp`,
+        width: 1344,
+        height: 756,
       },
     },
+  };
+}
+
+export function buildRoomOffersSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `Room Categories & Indicative Tariffs at ${RESORT_INFO.name}`,
+    url: `${RESORT_INFO.domain}/room-prices`,
+    numberOfItems: ROOM_PRICE_CATEGORIES.length,
+    itemListElement: ROOM_PRICE_CATEGORIES.map((room, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "HotelRoom",
+        name: room.name,
+        description: room.shortSummary,
+        image: `${RESORT_INFO.domain}${room.image}`,
+        url: `${RESORT_INFO.domain}/room-prices#${room.id}`,
+        bed: {
+          "@type": "BedDetails",
+          typeOfBed: room.mattressConfig,
+        },
+        amenityFeature: room.verifiedFeatures.map((feature) => ({
+          "@type": "LocationFeatureSpecification",
+          name: feature,
+          value: true,
+        })),
+        offers: {
+          "@type": "Offer",
+          price: room.indicativeRate,
+          priceCurrency: "INR",
+          description: `${room.rateBasis}. ${room.taxNote}`,
+          url: `${RESORT_INFO.domain}/room-prices#${room.id}`,
+        },
+      },
+    })),
   };
 }
 

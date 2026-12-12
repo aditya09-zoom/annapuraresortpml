@@ -28,7 +28,6 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
-  buildResortSchema,
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
@@ -56,7 +55,6 @@ export default function ContactPage() {
     description:
       "Reach our 24-hour Puri front desk by phone, WhatsApp, or stay enquiry form, and view Google Maps directions to Baliapanda.",
   });
-  const resortLocalBusinessSchema = buildResortSchema();
   const faqSchema = buildFaqSchema(CONTACT_FAQS);
 
   const whatsappUrl = `https://wa.me/${RESORT_INFO.phone.whatsappRaw}?text=${encodeURIComponent(
@@ -115,7 +113,6 @@ export default function ContactPage() {
       <JsonLd
         data={[
           contactPageSchema,
-          resortLocalBusinessSchema,
           breadcrumbSchema,
           faqSchema,
         ]}
@@ -223,7 +220,7 @@ export default function ContactPage() {
                       <p className="text-xs font-semibold uppercase tracking-wider text-[var(--navy)]">
                         Telephone Numbers
                       </p>
-                      <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                      <div className="mt-1 flex flex-col items-start gap-1 text-sm">
                         <a
                           href={`tel:${RESORT_INFO.phone.primaryRaw}`}
                           className="font-semibold text-[var(--teal)] hover:underline"

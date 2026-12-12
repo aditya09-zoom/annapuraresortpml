@@ -59,7 +59,10 @@ export default async function BlogDetailPage({ params }: BlogPostPageProps) {
     { name: post.title, path: `/blog/${post.slug}` },
   ]);
 
-  const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const relatedPosts = [
+    ...BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category === post.category),
+    ...BLOG_POSTS.filter((p) => p.slug !== post.slug && p.category !== post.category),
+  ].slice(0, 2);
 
   return (
     <>
@@ -124,6 +127,10 @@ export default async function BlogDetailPage({ params }: BlogPostPageProps) {
             </p>
             <p className="mt-2 text-sm sm:text-base text-[var(--slate)] leading-relaxed">
               Explore our{" "}
+              <Link href="/room-prices" className="text-[var(--teal)] font-semibold hover:underline">
+                AC &amp; Non-AC room prices
+              </Link>
+              , view{" "}
               <Link href="/about" className="text-[var(--teal)] font-semibold hover:underline">
                 Baliapanda resort amenities
               </Link>
@@ -193,7 +200,14 @@ export default async function BlogDetailPage({ params }: BlogPostPageProps) {
 
       <RelatedPages currentPath="/blog" bgSand={false} />
 
-      <FinalCtaSection />
+      <FinalCtaSection
+        showContent
+        overlay="none"
+        eyebrow="Annapurna Resort by PML"
+        title="Plan Your Relaxing Stay in Puri"
+        description="Experience warm hospitality just a 2–3 minute walk from Puri Sea Beach and minutes from Shree Jagannath Temple."
+        ctaLabel="Book Your Stay"
+      />
     </>
   );
 }

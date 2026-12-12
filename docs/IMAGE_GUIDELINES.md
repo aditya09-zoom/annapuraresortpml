@@ -9,6 +9,10 @@ When actual resort photographs from the owner or verified GMB export are supplie
 - `public/images/hero-resort-desktop.webp` (1344x756, 16:9 landscape) — Desktop hero (`hidden md:block`, `priority`, `fetchPriority="high"`).
 - `public/images/hero-resort-mobile.webp` (756x1344, 9:16 portrait) — Dedicated mobile hero (`block md:hidden`, `priority`, `fetchPriority="high"`). Not a crop of the desktop image.
 - `public/images/resort-cta.webp` (1344x756, 16:9 twilight landscape) — Used in `FinalCtaSection` and Contact hero.
+- `public/images/gallery/gallery-hero-desktop.webp` (1344x756, 16:9 twilight landscape) — Gallery page desktop hero.
+- `public/images/gallery/gallery-hero-mobile.webp` (756x1344, 9:16 twilight portrait) — Gallery page mobile hero.
+- `public/images/puri-tourism/puri-hero-desktop.webp` (1344x756, 16:9 twilight landscape) — Things to Do in Puri desktop hero.
+- `public/images/puri-tourism/puri-hero-mobile.webp` (756x1344, 9:16 twilight portrait) — Things to Do in Puri mobile hero.
 - `public/images/gallery/resort-exterior.webp` (1152x864, 4:3) — Resort exterior & entrance courtyard.
 - `public/images/gallery/resort-interior.webp` (1152x864, 4:3) — Guest room interior.
 - `public/images/gallery/resort-property.webp` (1152x864, 4:3) — Garden pathway & courtyard seating.

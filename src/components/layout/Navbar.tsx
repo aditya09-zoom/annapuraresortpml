@@ -208,7 +208,7 @@ export function Navbar() {
                   trackResortEvent("booking_modal_open", { placement: "navbar" });
                   openBookingModal();
                 }}
-                className="btn-primary !rounded-[6px] !py-3 !px-5 text-xs uppercase tracking-[0.14em] whitespace-nowrap"
+                className="btn-primary !py-3 !px-5 text-xs uppercase tracking-[0.14em] whitespace-nowrap"
               >
                 <FaRegCalendarAlt className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Book Your Stay</span>
@@ -221,7 +221,7 @@ export function Navbar() {
               aria-label={drawerOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
-              className={`lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-[8px] transition-colors duration-200 cursor-pointer active:scale-95 ${
+              className={`lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl transition-colors duration-200 cursor-pointer active:scale-95 ${
                 useSolidLightNav
                   ? "text-[var(--navy)] bg-[var(--sand)]/55 border border-[var(--sand-border)] hover:bg-[var(--sand)]"
                   : "text-[var(--white)] bg-[rgba(18,54,74,0.42)] border border-[rgba(245,235,221,0.3)] hover:bg-[rgba(18,54,74,0.65)]"
@@ -292,7 +292,7 @@ export function Navbar() {
                 onClick={closeDrawer}
                 autoFocus
                 aria-label="Close navigation menu"
-                className="inline-flex items-center justify-center w-11 h-11 rounded-[8px] text-[var(--navy)] hover:bg-[var(--white)] active:scale-95 transition-all cursor-pointer"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-xl text-[var(--navy)] hover:bg-[var(--white)] active:scale-95 transition-all cursor-pointer"
               >
                 <HiOutlineX className="w-6 h-6" aria-hidden="true" />
               </button>
@@ -353,7 +353,7 @@ export function Navbar() {
                   trackResortEvent("whatsapp_click", { placement: "mobile_drawer" });
                   closeDrawer();
                 }}
-                className="inline-flex items-center justify-center gap-1.5 w-full min-h-[48px] px-3 py-3 rounded-[8px] bg-[#25D366] text-[var(--white)] font-semibold text-[13px] sm:text-sm whitespace-nowrap shadow-xs hover:brightness-95 active:scale-[0.98] transition-all"
+                className="inline-flex items-center justify-center gap-1.5 w-full min-h-[48px] px-3 py-3 rounded-full bg-[#25D366] text-[var(--white)] font-semibold text-[13px] sm:text-sm whitespace-nowrap shadow-xs hover:brightness-95 active:scale-[0.98] transition-all"
               >
                 <FaWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>WhatsApp Us</span>
@@ -364,7 +364,7 @@ export function Navbar() {
                   trackResortEvent("phone_click", { placement: "mobile_drawer" });
                   closeDrawer();
                 }}
-                className="inline-flex items-center justify-center gap-1.5 w-full min-h-[48px] px-3 py-3 rounded-[8px] bg-[var(--navy)] text-[var(--white)] font-semibold text-[13px] sm:text-sm whitespace-nowrap shadow-xs hover:bg-[var(--teal)] active:scale-[0.98] transition-all"
+                className="inline-flex items-center justify-center gap-1.5 w-full min-h-[48px] px-3 py-3 rounded-full bg-[var(--navy)] text-[var(--white)] font-semibold text-[13px] sm:text-sm whitespace-nowrap shadow-xs hover:bg-[var(--teal)] active:scale-[0.98] transition-all"
               >
                 <FaPhoneAlt className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span>Call Now</span>

@@ -7,6 +7,7 @@ interface PageHeroProps {
   title: string;
   description: string;
   imageSrc: string;
+  mobileImageSrc?: string;
   imageAlt: string;
   breadcrumbLabel: string;
   compact?: boolean;
@@ -20,6 +21,7 @@ export function PageHero({
   title,
   description,
   imageSrc,
+  mobileImageSrc,
   imageAlt,
   breadcrumbLabel,
   compact = false,
@@ -35,18 +37,45 @@ export function PageHero({
           : "min-h-[92svh] lg:min-h-[100svh] pt-20 pb-20"
       }`}
     >
-      {/* Single Full-Bleed Background Image (No Slider/Scroll Controls) */}
+      {/* Full-Bleed Background Image (Optional dedicated mobile portrait image) */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute inset-0 hero-slide-zoom">
-          <Image
-            src={imageSrc}
-            alt={imageAlt}
-            fill
-            priority
-            fetchPriority="high"
-            sizes="100vw"
-            className="object-cover"
-          />
+          {mobileImageSrc ? (
+            <>
+              <div className="hidden md:block absolute inset-0">
+                <Image
+                  src={imageSrc}
+                  alt={imageAlt}
+                  fill
+                  priority
+                  fetchPriority="high"
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="block md:hidden absolute inset-0">
+                <Image
+                  src={mobileImageSrc}
+                  alt={imageAlt}
+                  fill
+                  priority
+                  fetchPriority="high"
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              </div>
+            </>
+          ) : (
+            <Image
+              src={imageSrc}
+              alt={imageAlt}
+              fill
+              priority
+              fetchPriority="high"
+              sizes="100vw"
+              className="object-cover"
+            />
+          )}
         </div>
         <div
           className={`absolute inset-0 ${

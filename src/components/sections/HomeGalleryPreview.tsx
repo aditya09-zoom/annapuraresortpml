@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { FaChevronLeft, FaChevronRight, FaExpandAlt, FaTimes } from "react-icons/fa";
 import { GALLERY_ITEMS, type GalleryItem } from "@/data/resort";
 import { StaggerContainer, StaggerItem } from "@/components/common/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export function HomeGalleryPreview() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -97,11 +97,12 @@ export function HomeGalleryPreview() {
                 className="resort-card flex flex-col w-full h-full text-left overflow-hidden group cursor-pointer"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--sand)]">
-                  <Image
+                  <OptimizedImage
                     src={item.src}
                     alt={item.alt}
                     fill
                     loading="lazy"
+                    quality={75}
                     sizes="(max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -166,11 +167,14 @@ export function HomeGalleryPreview() {
             </div>
 
             <div className="relative aspect-[4/3] w-full bg-[var(--navy)]">
-              <Image
+              <OptimizedImage
                 src={activeItem.src}
                 alt={activeItem.alt}
                 fill
+                loading="eager"
+                quality={90}
                 sizes="92vw"
+                skeletonClassName="!bg-[rgba(255,253,249,0.08)]"
                 className="object-contain"
               />
             </div>

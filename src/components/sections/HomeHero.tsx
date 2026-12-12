@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { FaChevronDown, FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import { useReducedMotion } from "framer-motion";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { HERO_SLIDES } from "@/data/resort";
 import { HeroSequence } from "@/components/common/MotionPrimitives";
 
@@ -21,13 +21,6 @@ export function HomeHero() {
 
   const totalSlides = HERO_SLIDES.length;
   const isPaused = isHovered || isTabHidden;
-
-  const goToSlide = useCallback(
-    (index: number) => {
-      setActiveSlide(((index % totalSlides) + totalSlides) % totalSlides);
-    },
-    [totalSlides]
-  );
 
   const goNext = useCallback(() => {
     setActiveSlide((prev) => (prev + 1) % totalSlides);
@@ -120,10 +113,6 @@ export function HomeHero() {
       goNext();
     }
   };
-
-  const formattedCounter = `${String(activeSlide + 1).padStart(2, "0")} / ${String(
-    totalSlides
-  ).padStart(2, "0")}`;
 
   return (
     <section
@@ -245,94 +234,6 @@ export function HomeHero() {
             Experience warm hospitality, comfortable accommodation and memorable moments at Annapurna Resort by PML.
           </p>
         </HeroSequence>
-      </div>
-
-      {/* Bottom Controls: Counter + Animated Pagination Progress + Mobile Arrows + Scroll */}
-      <div className="absolute bottom-5 sm:bottom-7 inset-x-0 z-20 max-w-7xl mx-auto px-4 sm:px-8 sm:pr-40 flex flex-col sm:flex-row items-center justify-between gap-4">
-        {/* Slide Counter + Mobile Prev/Next */}
-        <div className="flex items-center gap-4">
-          <div className="flex md:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={goPrev}
-              aria-label="Previous hero slide"
-              className="w-10 h-10 rounded-full border border-[rgba(245,235,221,0.4)] bg-[rgba(18,54,74,0.75)] text-[var(--white)] flex items-center justify-center hover:bg-[var(--teal)] transition-colors cursor-pointer"
-            >
-              <FaChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={goNext}
-              aria-label="Next hero slide"
-              className="w-10 h-10 rounded-full border border-[rgba(245,235,221,0.4)] bg-[rgba(18,54,74,0.75)] text-[var(--white)] flex items-center justify-center hover:bg-[var(--teal)] transition-colors cursor-pointer"
-            >
-              <FaChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <span
-            aria-live="polite"
-            className="px-3 py-1 rounded-full bg-[rgba(18,54,74,0.75)] text-xs sm:text-sm font-semibold tracking-[0.2em] text-[var(--sand)] tabular-nums"
-          >
-            {formattedCounter}
-          </span>
-        </div>
-
-        {/* Pagination Dots with Active Progress Bar */}
-        <div
-          role="tablist"
-          aria-label="Select hero slide"
-          className="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[rgba(18,54,74,0.75)]"
-        >
-          {HERO_SLIDES.map((slide, idx) => {
-            const isActive = idx === activeSlide;
-            return (
-              <button
-                key={slide.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                aria-label={`Show slide ${idx + 1}: ${slide.label}`}
-                onClick={() => goToSlide(idx)}
-                className={`relative h-2 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? "w-10 bg-[rgba(245,235,221,0.3)]"
-                    : "w-2.5 bg-[rgba(245,235,221,0.45)] hover:bg-[var(--sand)]"
-                }`}
-              >
-                {isActive && (
-                  <span
-                    key={`progress-${activeSlide}`}
-                    className={`block h-full w-full bg-[var(--coral)] ${
-                      prefersReduced
-                        ? ""
-                        : `hero-dot-progress ${isPaused ? "hero-dot-paused" : ""}`
-                    }`}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Scroll Indicator */}
-        <a
-          href="#welcome"
-          aria-label="Scroll to welcome introduction"
-          className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[rgba(18,54,74,0.75)] text-xs uppercase tracking-[0.22em] text-[var(--sand)] hover:text-[var(--white)] transition-colors"
-        >
-          <span>Scroll</span>
-          {prefersReduced ? (
-            <FaChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-          ) : (
-            <motion.span
-              animate={{ y: [0, 4, 0] }}
-              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-            >
-              <FaChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
-            </motion.span>
-          )}
-        </a>
       </div>
     </section>
   );

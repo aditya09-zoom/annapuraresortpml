@@ -1,26 +1,16 @@
-"use client";
-
-import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { BLOG_CATEGORIES, BLOG_POSTS } from "@/data/blog";
+import { BLOG_POSTS } from "@/data/blog";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export function BlogListClient() {
-  const [selectedCategory, setSelectedCategory] =
-    useState<(typeof BLOG_CATEGORIES)[number]>("All");
-
   const featuredPost = BLOG_POSTS.find((p) => p.featured) ?? BLOG_POSTS[0];
-  const filteredPosts =
-    selectedCategory === "All"
-      ? BLOG_POSTS
-      : BLOG_POSTS.filter((p) => p.category === selectedCategory);
 
   return (
     <>
       {/* Featured Article */}
-      <div className="mb-16 resort-panel !bg-[var(--sand)] grid grid-cols-1 lg:grid-cols-2">
+      <div className="mb-10 sm:mb-14 resort-panel !bg-[var(--sand)] grid grid-cols-1 lg:grid-cols-2">
         <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[340px]">
-          <Image
+          <OptimizedImage
             src={featuredPost.featuredImage}
             alt={featuredPost.featuredImageAlt}
             fill
@@ -52,55 +42,29 @@ export function BlogListClient() {
         </div>
       </div>
 
-      {/* Category Filter */}
-      <div
-        role="group"
-        aria-label="Filter articles by category"
-        className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-8 sm:mb-10"
-      >
-        {BLOG_CATEGORIES.map((category) => {
-          const isSelected = selectedCategory === category;
-          return (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setSelectedCategory(category)}
-              aria-pressed={isSelected}
-              className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-[6px] text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                isSelected
-                  ? "bg-[var(--navy)] text-[var(--white)]"
-                  : "bg-[var(--sand)] text-[var(--navy)] border border-[var(--sand-border)] hover:border-[var(--teal)]"
-              }`}
-            >
-              {category}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Article Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {filteredPosts.map((post) => (
+      {/* Article Cards (2-Column Grid on Mobile/Tablet, 3-Column Grid on Desktop) */}
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8">
+        {BLOG_POSTS.map((post) => (
           <article
             key={post.slug}
-            className="resort-card flex flex-col group"
+            className="resort-card overflow-hidden flex flex-col group"
           >
             <Link href={`/blog/${post.slug}`} className="block relative aspect-[4/3] overflow-hidden">
-              <Image
+              <OptimizedImage
                 src={post.featuredImage}
                 alt={post.featuredImageAlt}
                 fill
                 loading="lazy"
-                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                sizes="(max-width: 1024px) 50vw, 33vw"
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </Link>
-            <div className="p-6 flex-1 flex flex-col justify-between">
+            <div className="p-3.5 sm:p-6 flex-1 flex flex-col justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--teal)]">
+                <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em] text-[var(--teal)] line-clamp-1">
                   {post.category}
                 </p>
-                <h3 className="text-2xl font-semibold text-[var(--navy)] mt-2">
+                <h3 className="text-base sm:text-xl lg:text-2xl font-semibold text-[var(--navy)] mt-1.5 sm:mt-2 leading-snug line-clamp-2 sm:line-clamp-none">
                   <Link
                     href={`/blog/${post.slug}`}
                     className="hover:text-[var(--teal)] transition-colors"
@@ -108,15 +72,15 @@ export function BlogListClient() {
                     {post.title}
                   </Link>
                 </h3>
-                <p className="mt-3 text-sm text-[var(--slate)] leading-relaxed">
+                <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-[var(--slate)] leading-relaxed line-clamp-2 sm:line-clamp-3">
                   {post.excerpt}
                 </p>
               </div>
-              <div className="mt-5 pt-4 border-t border-[var(--sand-border)] flex items-center justify-between text-xs text-[var(--slate)]">
+              <div className="mt-3 sm:mt-5 pt-2.5 sm:pt-4 border-t border-[var(--sand-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2 text-[11px] sm:text-xs text-[var(--slate)]">
                 <time dateTime={post.publishedAt}>{post.publishedAt}</time>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="font-semibold text-[var(--teal)] hover:underline"
+                  className="font-semibold text-[var(--teal)] hover:underline whitespace-nowrap"
                 >
                   Read Article &rarr;
                 </Link>

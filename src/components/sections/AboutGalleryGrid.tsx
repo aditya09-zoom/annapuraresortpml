@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import { StaggerContainer, StaggerItem } from "@/components/common/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 interface AboutGalleryItem {
   id: string;
@@ -82,7 +82,7 @@ export function AboutGalleryGrid() {
                 className="resort-card relative block w-full h-full overflow-hidden group"
                 aria-label={`${item.title} — View in full photo gallery`}
               >
-                <Image
+                <OptimizedImage
                   src={item.src}
                   alt={item.alt}
                   fill

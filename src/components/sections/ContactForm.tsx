@@ -312,7 +312,7 @@ export function ContactForm() {
             href={submittedUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-[8px] bg-[#25D366] text-[var(--white)] font-semibold text-sm hover:brightness-95 transition-all"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2 rounded-full bg-[#25D366] text-[var(--white)] font-semibold text-sm hover:brightness-95 transition-all"
           >
             <FaWhatsapp className="w-4 h-4" aria-hidden="true" />
             <span>Open WhatsApp Enquiry</span>
@@ -576,7 +576,7 @@ export function ContactForm() {
           className="btn-primary w-full sm:w-auto min-h-[50px] group"
         >
           <FaWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Submit Enquiry via WhatsApp</span>
+          <span>Submit Enquiry</span>
           <FaArrowRight
             className="w-3.5 h-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
             aria-hidden="true"

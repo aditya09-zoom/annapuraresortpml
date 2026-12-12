@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { FaWhatsapp } from "react-icons/fa";
 import {
   FiArrowRight,
@@ -24,13 +24,13 @@ import {
   StaggerItem,
 } from "@/components/common/MotionPrimitives";
 import { BookingTriggerButton } from "@/components/common/BookingTriggerButton";
+import { JsonLd } from "@/components/common/JsonLd";
 import { RESORT_INFO } from "@/data/resort";
 import {
   CLEARTRIP_SNAPSHOT_META,
   CLEARTRIP_SNAPSHOT_ROWS,
   MAKEMYTRIP_REFERENCE_CATEGORIES,
   ROOM_PRICE_CATEGORIES,
-  ROOM_PRICE_CTA_IMAGE,
   ROOM_PRICE_FAQS,
   ROOM_PRICE_HERO_IMAGE,
 } from "@/data/roomPrices";
@@ -39,6 +39,7 @@ import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
+  buildRoomOffersSchema,
   buildWebPageSchema,
 } from "@/lib/seo/schema";
 
@@ -97,16 +98,12 @@ export default function RoomPricesPage() {
     { name: "Home", path: "/" },
     { name: "Room Prices", path: "/room-prices" },
   ]);
+  const roomOffersSchema = buildRoomOffersSchema();
   const faqSchema = buildFaqSchema(ROOM_PRICE_FAQS);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify([webPageSchema, breadcrumbSchema, faqSchema]),
-        }}
-      />
+      <JsonLd data={[webPageSchema, breadcrumbSchema, roomOffersSchema, faqSchema]} />
 
       {/* Section 1: Hero */}
       <PageHero
@@ -121,8 +118,8 @@ export default function RoomPricesPage() {
       />
 
       {/* Section 2: Available Room Categories */}
-      <section className="section-pad bg-[var(--white)]">
-        <div className="container-page">
+      <section className="py-16 sm:py-24 bg-[var(--white)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               eyebrow="AC & NON-AC ACCOMMODATION"
@@ -132,7 +129,7 @@ export default function RoomPricesPage() {
           </Reveal>
 
           <Reveal delay={0.05}>
-            <div className="max-w-4xl mx-auto mb-10 rounded-xl border border-[var(--sand-border)] bg-[var(--sand)]/70 px-4 py-3.5 sm:px-6 sm:py-4 flex items-start gap-3">
+            <div className="max-w-4xl mx-auto mb-10 rounded-[14px] border border-[var(--sand-border)] bg-[var(--sand)]/70 px-4 py-3.5 sm:px-6 sm:py-4 flex items-start gap-3">
               <FiInfo className="w-5 h-5 text-[var(--teal)] shrink-0 mt-0.5" aria-hidden="true" />
               <p className="text-xs sm:text-sm text-[var(--slate)] leading-relaxed">
                 <strong className="text-[var(--navy)] font-semibold">
@@ -150,7 +147,7 @@ export default function RoomPricesPage() {
             </div>
           </Reveal>
 
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {ROOM_PRICE_CATEGORIES.map((room) => {
               const whatsappUrl = `https://wa.me/${RESORT_INFO.phone.whatsappRaw}?text=${encodeURIComponent(
                 `Hello Annapurna Resort by PML team, I would like to enquire about live availability and current tariff for the "${room.name}" category.`
@@ -163,11 +160,12 @@ export default function RoomPricesPage() {
                     className="resort-card scroll-mt-24 flex flex-col w-full bg-[var(--card)]"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-[var(--sand)]">
-                      <Image
+                      <OptimizedImage
                         src={room.image}
                         alt={room.imageAlt}
                         fill
-                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                        loading="lazy"
+                        sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                         className="object-cover transition-transform duration-700 hover:scale-105"
                       />
                       <span
@@ -183,10 +181,10 @@ export default function RoomPricesPage() {
                     </div>
 
                     <div className="p-5 sm:p-6 flex flex-col flex-1">
-                      <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--navy)] leading-snug mb-2">
+                      <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--navy)] leading-snug mb-2 lg:min-h-[3.75rem]">
                         {room.name}
                       </h3>
-                      <p className="text-sm text-[var(--slate)] leading-relaxed mb-4">
+                      <p className="text-sm text-[var(--slate)] leading-relaxed mb-4 lg:min-h-[4.25rem]">
                         {room.shortSummary}
                       </p>
 
@@ -209,7 +207,7 @@ export default function RoomPricesPage() {
                       </div>
 
                       {/* Verified Features */}
-                      <ul className="space-y-2 mb-5">
+                      <ul className="space-y-2 mb-5 flex-1">
                         {room.verifiedFeatures.map((feature) => (
                           <li
                             key={feature}
@@ -258,7 +256,7 @@ export default function RoomPricesPage() {
                       </details>
 
                       {/* Action Buttons */}
-                      <div className="mt-auto grid grid-cols-2 gap-2.5 pt-2">
+                      <div className="grid grid-cols-2 gap-2.5 pt-2">
                         <BookingTriggerButton
                           preset={{ roomCategory: room.name }}
                           placement="room_prices_card"
@@ -270,7 +268,7 @@ export default function RoomPricesPage() {
                           href={whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#25D366] hover:bg-[#1FB857] text-white text-xs sm:text-sm font-medium min-h-[46px] px-3 transition-colors"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#25D366] hover:bg-[#1FB857] text-white text-xs sm:text-sm font-medium min-h-[46px] px-3 transition-colors"
                         >
                           <FaWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>WhatsApp</span>
@@ -286,8 +284,8 @@ export default function RoomPricesPage() {
       </section>
 
       {/* Section 3: Compare Room Categories */}
-      <section className="section-pad bg-[var(--sand)]">
-        <div className="container-page">
+      <section className="py-16 sm:py-24 bg-[var(--sand)] border-y border-[var(--sand-border)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               eyebrow="SIDE-BY-SIDE OVERVIEW"
@@ -401,7 +399,7 @@ export default function RoomPricesPage() {
                         <td className="py-4 px-5 text-right whitespace-nowrap">
                           <Link
                             href="/contact"
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--navy)] hover:bg-[var(--teal)] text-white text-xs font-medium px-3.5 py-2 transition-colors"
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--navy)] hover:bg-[var(--teal)] text-white text-xs font-medium px-3.5 py-2 transition-colors"
                           >
                             <span>Enquire</span>
                             <FiArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -421,8 +419,8 @@ export default function RoomPricesPage() {
       </section>
 
       {/* Section 4: Booking Plans & Third-Party Snapshot Context */}
-      <section className="section-pad bg-[var(--white)]">
-        <div className="container-page">
+      <section className="py-16 sm:py-24 bg-[var(--white)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               eyebrow="PLANS & HISTORICAL PORTAL SNAPSHOTS"
@@ -431,10 +429,10 @@ export default function RoomPricesPage() {
             />
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
             {/* Booking Plans Explanation */}
-            <Reveal className="lg:col-span-5">
-              <div className="resort-panel p-6 sm:p-7 space-y-5 bg-[var(--card)]">
+            <Reveal className="lg:col-span-5 min-w-0">
+              <div className="resort-panel h-full p-6 sm:p-7 space-y-5 bg-[var(--card)] flex flex-col justify-between">
                 <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--navy)]">
                   Room Only vs. Room With Breakfast
                 </h3>
@@ -470,8 +468,8 @@ export default function RoomPricesPage() {
             </Reveal>
 
             {/* Cleartrip & MakeMyTrip Reference Table */}
-            <Reveal delay={0.08} className="lg:col-span-7">
-              <div className="resort-panel p-6 sm:p-7 bg-[var(--card)] space-y-4">
+            <Reveal delay={0.08} className="lg:col-span-7 min-w-0">
+              <div className="resort-panel h-full p-6 sm:p-7 bg-[var(--card)] space-y-4 flex flex-col justify-between">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <div>
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--teal)]">
@@ -537,8 +535,8 @@ export default function RoomPricesPage() {
       </section>
 
       {/* Section 5: Why Book / Enquire Directly */}
-      <section className="section-pad bg-[var(--sand)]">
-        <div className="container-page">
+      <section className="py-16 sm:py-24 bg-[var(--sand)] border-y border-[var(--sand-border)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               eyebrow="TRANSPARENT COMMUNICATION"
@@ -547,16 +545,16 @@ export default function RoomPricesPage() {
             />
           </Reveal>
 
-          <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+          <StaggerContainer className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
             {DIRECT_ENQUIRY_BENEFITS.map((item) => {
               const Icon = item.icon;
               return (
                 <StaggerItem key={item.title} className="flex">
-                  <div className="resort-card p-5 sm:p-6 bg-[var(--card)] flex flex-col w-full">
-                    <div className="w-11 h-11 rounded-xl bg-[var(--sand)] border border-[var(--sand-border)] flex items-center justify-center text-[var(--teal)] mb-4">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
+                  <div className="resort-card p-4 sm:p-6 bg-[var(--card)] flex flex-col w-full">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[var(--sand)] border border-[var(--sand-border)] flex items-center justify-center text-[var(--teal)] mb-3 sm:mb-4">
+                      <Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
                     </div>
-                    <h3 className="font-serif text-lg sm:text-xl font-medium text-[var(--navy)] mb-2">
+                    <h3 className="font-serif text-base sm:text-xl font-medium text-[var(--navy)] mb-1.5 sm:mb-2 leading-snug">
                       {item.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-[var(--slate)] leading-relaxed">
@@ -569,7 +567,7 @@ export default function RoomPricesPage() {
           </StaggerContainer>
 
           <Reveal delay={0.1}>
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-xs sm:max-w-none mx-auto">
               <a
                 href={`tel:${RESORT_INFO.phone.primaryRaw}`}
                 className="btn-primary w-full sm:w-auto justify-center min-h-[46px]"
@@ -590,8 +588,8 @@ export default function RoomPricesPage() {
       </section>
 
       {/* Section 6: FAQ */}
-      <section className="section-pad bg-[var(--white)]">
-        <div className="container-page max-w-4xl">
+      <section className="py-16 sm:py-24 bg-[var(--white)]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
               eyebrow="ROOM TARIFF FAQ"
@@ -609,12 +607,12 @@ export default function RoomPricesPage() {
 
       {/* Section 7: Final Booking CTA */}
       <FinalCtaSection
-        eyebrow="PLAN YOUR PURI STAY"
+        showContent
+        overlay="none"
+        eyebrow="Annapurna Resort by PML"
         title="Find the Right Room for Your Stay"
         description="Contact our 24-hour front desk by phone or WhatsApp to verify live AC and Non-AC room availability, current tariffs, and family accommodation options in Baliapanda, Puri."
-        ctaLabel="WhatsApp Enquire"
-        imageSrc={ROOM_PRICE_CTA_IMAGE.src}
-        imageAlt={ROOM_PRICE_CTA_IMAGE.alt}
+        ctaLabel="Book Your Stay"
       />
     </>
   );

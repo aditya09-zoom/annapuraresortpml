@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import {
   FaArrowRight,
   FaBed,
@@ -162,7 +162,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Reveal direction="left" className="lg:col-span-6">
               <div className="relative aspect-[3/2] rounded-[16px] overflow-hidden border border-[var(--sand-border)] shadow-[0_14px_36px_rgba(18,54,74,0.08)] group">
-                <Image
+                <OptimizedImage
                   src="/images/about/resort-story.webp"
                   alt="Sunlit coastal resort entrance pathway and warm veranda atmosphere in Baliapanda, Puri"
                   fill
@@ -328,7 +328,7 @@ export default function AboutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
                 {/* Genuine AC Guest Room Photograph */}
                 <div className="sm:col-span-12 resort-card relative aspect-[16/10] group">
-                  <Image
+                  <OptimizedImage
                     src="/images/resort/rooms/resort-room-01.webp"
                     alt="Actual AC guest room interior with double bed and crisp bedding at Annapurna Resort by PML"
                     fill
@@ -348,7 +348,7 @@ export default function AboutPage() {
 
                 {/* Supporting Hospitality Detail Image */}
                 <div className="sm:col-span-7 resort-card relative aspect-[4/3] group">
-                  <Image
+                  <OptimizedImage
                     src="/images/about/hospitality-experience.webp"
                     alt="In-room electric kettle tea tray and fresh towels beside sunlit coastal window"
                     fill
@@ -440,7 +440,7 @@ export default function AboutPage() {
             <Reveal direction="left" className="lg:col-span-7">
               <div className="space-y-4">
                 <div className="resort-card relative aspect-[16/10] group">
-                  <Image
+                  <OptimizedImage
                     src="/images/resort/exterior/resort-exterior-01.webp"
                     alt="Actual building exterior and Annapurna Resort entrance sign on Himmat Singh Park Lane, Puri"
                     fill
@@ -460,12 +460,12 @@ export default function AboutPage() {
 
                 <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div className="resort-card relative aspect-[4/3] group">
-                    <Image
+                    <OptimizedImage
                       src="/images/about/property-overview.webp"
                       alt="Coastal balconies and shaded ground veranda surrounded by palms and greenery"
                       fill
                       loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 28vw"
+                      sizes="(max-width: 1024px) 50vw, 28vw"
                       className="object-cover"
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.84)] to-transparent px-4 py-3">
@@ -476,12 +476,12 @@ export default function AboutPage() {
                   </div>
 
                   <div className="resort-card relative aspect-[4/3] group">
-                    <Image
+                    <OptimizedImage
                       src="/images/gallery/resort-property.webp"
                       alt="Relaxed courtyard pathways and outdoor seating at Annapurna Resort by PML"
                       fill
                       loading="lazy"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 28vw"
+                      sizes="(max-width: 1024px) 50vw, 28vw"
                       className="object-cover"
                     />
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.84)] to-transparent px-4 py-3">
@@ -602,7 +602,7 @@ export default function AboutPage() {
                 <div>
                   {/* Supporting Surroundings Photograph */}
                   <div className="relative aspect-[16/9] overflow-hidden border-b border-[var(--sand-border)] group">
-                    <Image
+                    <OptimizedImage
                       src="/images/resort/surroundings/resort-beach-view-01.webp"
                       alt="Actual coastal view toward Puri Golden Beach from Annapurna Resort by PML"
                       fill
@@ -765,7 +765,7 @@ export default function AboutPage() {
                 <article className="resort-card overflow-hidden h-full flex flex-col justify-between group">
                   <div>
                     <div className="relative aspect-[4/3] overflow-hidden bg-[var(--sand)]">
-                      <Image
+                      <OptimizedImage
                         src={place.image!}
                         alt={place.imageAlt ?? place.name}
                         fill

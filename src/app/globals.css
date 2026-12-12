@@ -68,7 +68,7 @@
   gap: 0.5rem;
   background-color: var(--coral);
   color: var(--navy);
-  border-radius: 6px;
+  border-radius: 9999px;
   padding: 14px 28px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -91,7 +91,7 @@
   background-color: transparent;
   color: var(--white);
   border: 1.5px solid var(--white);
-  border-radius: 6px;
+  border-radius: 9999px;
   padding: 14px 28px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -115,7 +115,7 @@
   background-color: transparent;
   color: var(--teal);
   border: 1.5px solid var(--teal);
-  border-radius: 6px;
+  border-radius: 9999px;
   padding: 14px 28px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -138,7 +138,7 @@
   gap: 0.5rem;
   background-color: var(--white);
   color: var(--jagannath-red);
-  border-radius: 6px;
+  border-radius: 9999px;
   padding: 14px 28px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -284,6 +284,27 @@
   animation-play-state: paused;
 }
 
+@keyframes imageSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.image-skeleton-shimmer {
+  background-color: var(--sand);
+  background-image: linear-gradient(
+    110deg,
+    var(--sand) 25%,
+    rgba(255, 253, 249, 0.72) 45%,
+    var(--sand) 65%
+  );
+  background-size: 200% 100%;
+  animation: imageSkeletonShimmer 1.6s ease-in-out infinite;
+}
+
 /* Smooth Native <details> Accordion Transition (Progressive Enhancement) */
 @supports (interpolate-size: allow-keywords) {
   .faq-details {
@@ -360,7 +381,7 @@ dialog.mobile-drawer[open] {
     min-height: 46px;
     padding: 12px 22px;
     font-size: 0.9375rem;
-    border-radius: 8px;
+    border-radius: 9999px;
   }
 }
 
@@ -383,7 +404,8 @@ dialog.mobile-drawer[open] {
   }
 
   .hero-slide-zoom,
-  .hero-dot-progress {
+  .hero-dot-progress,
+  .image-skeleton-shimmer {
     animation: none !important;
   }
 

@@ -1,8 +1,8 @@
-import Image from "next/image";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { RESORT_INFO } from "@/data/resort";
 import { Reveal } from "@/components/common/MotionPrimitives";
 import { BookingTriggerButton } from "@/components/common/BookingTriggerButton";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export function DirectBookingBanner() {
   return (
@@ -10,11 +10,12 @@ export function DirectBookingBanner() {
       aria-label="Direct Booking Banner"
       className="relative overflow-hidden bg-[var(--navy)] text-[var(--white)] py-20 sm:py-24"
     >
-      <Image
+      <OptimizedImage
         src="/images/direct-booking-banner.webp"
         alt="Twilight stone courtyard pathway overlooking the Puri coastline at Annapurna Resort by PML"
         fill
         loading="lazy"
+        disableSkeleton
         sizes="100vw"
         className="object-cover"
       />

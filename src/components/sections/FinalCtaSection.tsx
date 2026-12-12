@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { RESORT_INFO } from "@/data/resort";
 import { Reveal } from "@/components/common/MotionPrimitives";
 import { BookingTriggerButton } from "@/components/common/BookingTriggerButton";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 interface FinalCtaSectionProps {
   eyebrow?: string;
@@ -28,24 +28,15 @@ export function FinalCtaSection({
 }: FinalCtaSectionProps) {
   return (
     <section className="relative py-24 sm:py-32 overflow-hidden bg-[var(--navy)]">
-      <Image
+      <OptimizedImage
         src={imageSrc}
         alt={imageAlt}
         fill
         sizes="100vw"
         loading="lazy"
+        disableSkeleton
         className="object-cover"
       />
-      {showContent && overlay !== "none" && (
-        <div
-          className={`absolute inset-0 ${
-            overlay === "solid"
-              ? "bg-[rgba(18,54,74,0.52)]"
-              : "bg-gradient-to-b from-[rgba(18,54,74,0.58)] via-[rgba(18,54,74,0.68)] to-[rgba(18,54,74,0.78)]"
-          }`}
-          aria-hidden="true"
-        />
-      )}
       <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <Reveal>
           <div className="px-4 py-8 sm:px-10 sm:py-12">

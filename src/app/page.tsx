@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import {
   FaArrowRight,
   FaBed,
@@ -122,7 +122,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Reveal direction="left" className="lg:col-span-7">
               <div className="relative aspect-[3/2] rounded-[14px] overflow-hidden border border-[var(--sand-border)] shadow-[0_12px_32px_rgba(18,54,74,0.08)] group">
-                <Image
+                <OptimizedImage
                   src="/images/resort/exterior/resort-exterior-01.webp"
                   alt="Exterior facade and entrance signage of Annapurna Resort by PML in Baliapanda, Puri"
                   fill
@@ -302,11 +302,11 @@ export default function HomePage() {
             {/* Right: 1 + 2 Bento Visual Showcase */}
             <Reveal direction="right" className="lg:col-span-6 order-1 lg:order-2">
               <div className="grid grid-cols-2 gap-3.5 sm:gap-5">
-                {/* Featured Wide Ground/Courtyard Card */}
+                {/* Featured Wide Reception & Hospitality Card */}
                 <div className="col-span-2 resort-card relative aspect-[16/10] group">
-                  <Image
-                    src="/images/gallery/resort-property.webp"
-                    alt="Landscaped walkway and tranquil courtyard at Annapurna Resort by PML"
+                  <OptimizedImage
+                    src="/images/resort/rooms/9767a278-ce9c-4593-a12b-9700b48818e1.webp"
+                    alt="24-hour front desk reception counter and guest lounge at Annapurna Resort by PML in Puri"
                     fill
                     loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 50vw"
@@ -315,10 +315,10 @@ export default function HomePage() {
                   <div className="absolute inset-x-0 bottom-0 bg-[rgba(18,54,74,0.82)] px-5 py-3.5 flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--sand)]">
-                        Peaceful Atmosphere
+                        Warm Hospitality
                       </p>
                       <p className="font-[family-name:var(--font-cormorant)] text-xl font-semibold text-[var(--white)]">
-                        Tranquil Baliapanda Courtyard &amp; Grounds
+                        24-Hour Front Desk &amp; Guest Lounge
                       </p>
                     </div>
                   </div>
@@ -326,12 +326,12 @@ export default function HomePage() {
 
                 {/* Supporting Frame 1: Genuine AC Guest Room */}
                 <div className="resort-card relative aspect-[3/2] group">
-                  <Image
+                  <OptimizedImage
                     src="/images/resort/rooms/resort-room-01.webp"
                     alt="Clean AC guest room interior at Annapurna Resort by PML in Puri"
                     fill
                     loading="lazy"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-[rgba(18,54,74,0.82)] px-4 py-2.5">
@@ -343,12 +343,12 @@ export default function HomePage() {
 
                 {/* Supporting Frame 2: Genuine Golden Beach View */}
                 <div className="resort-card relative aspect-[4/3] sm:aspect-[3/2] group">
-                  <Image
+                  <OptimizedImage
                     src="/images/resort/surroundings/resort-beach-view-01.webp"
                     alt="View of Puri Golden Beach and Bay of Bengal from Annapurna Resort by PML"
                     fill
                     loading="lazy"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-[rgba(18,54,74,0.82)] px-4 py-2.5">
@@ -434,10 +434,11 @@ export default function HomePage() {
               <StaggerItem key={room.id} className="h-full">
                 <article className="resort-card overflow-hidden flex flex-col h-full group bg-[var(--card)]">
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--sand)]">
-                    <Image
+                    <OptimizedImage
                       src={room.image}
                       alt={room.imageAlt}
                       fill
+                      loading="lazy"
                       sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
@@ -510,7 +511,7 @@ export default function HomePage() {
               <StaggerItem key={exp.title} className="h-full">
                 <article className="resort-card overflow-hidden h-full flex flex-col group">
                   <div className="relative aspect-[4/3] overflow-hidden bg-[var(--sand)]">
-                    <Image
+                    <OptimizedImage
                       src={exp.image}
                       alt={exp.alt}
                       fill
@@ -665,7 +666,7 @@ export default function HomePage() {
               <StaggerItem key={post.slug} className="h-full">
                 <article className="resort-card overflow-hidden h-full flex flex-col group">
                   <Link href={`/blog/${post.slug}`} className="block relative aspect-[4/3] overflow-hidden bg-[var(--sand)]">
-                    <Image
+                    <OptimizedImage
                       src={post.featuredImage}
                       alt={post.featuredImageAlt}
                       fill
@@ -784,7 +785,7 @@ export default function HomePage() {
                 <article className="resort-card overflow-hidden h-full flex flex-col justify-between group">
                   <div>
                     <div className="relative aspect-[4/3] overflow-hidden bg-[var(--sand)]">
-                      <Image
+                      <OptimizedImage
                         src={place.image!}
                         alt={place.imageAlt ?? place.name}
                         fill
