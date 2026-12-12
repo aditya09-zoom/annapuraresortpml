@@ -1,0 +1,65 @@
+import type { MetadataRoute } from "next";
+import { RESORT_INFO } from "@/data/resort";
+import { BLOG_POSTS } from "@/data/blog";
+
+const STATIC_SITE_UPDATED_AT = new Date("2026-12-12");
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = RESORT_INFO.domain;
+
+  const staticImages: Record<string, string[]> = {
+    "": [
+      `${baseUrl}/images/hero/annapurna-hero-1.webp`,
+      `${baseUrl}/images/resort/exterior/resort-exterior-01.webp`,
+      `${baseUrl}/images/resort/rooms/resort-room-01.webp`,
+      `${baseUrl}/images/resort/surroundings/resort-beach-view-01.webp`,
+    ],
+    "/things-to-do-in-puri": [
+      `${baseUrl}/images/puri-tourism/golden-beach.webp`,
+      `${baseUrl}/images/puri-tourism/jagannath-temple.webp`,
+      `${baseUrl}/images/puri-tourism/puri-lighthouse.webp`,
+      `${baseUrl}/images/about/about-gallery-02.webp`,
+    ],
+    "/about": [
+      `${baseUrl}/images/about/about-hero.webp`,
+      `${baseUrl}/images/resort/exterior/resort-exterior-01.webp`,
+      `${baseUrl}/images/resort/rooms/resort-room-01.webp`,
+    ],
+    "/gallery": [
+      `${baseUrl}/images/resort/exterior/resort-exterior-01.webp`,
+      `${baseUrl}/images/resort/rooms/resort-room-01.webp`,
+      `${baseUrl}/images/resort/surroundings/resort-beach-view-01.webp`,
+    ],
+    "/blog": [
+      `${baseUrl}/images/gallery/resort-surroundings.webp`,
+      `${baseUrl}/images/direct-booking-banner.webp`,
+    ],
+    "/contact": [`${baseUrl}/images/contact/contact-cta.webp`],
+  };
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    "",
+    "/room-prices",
+    "/things-to-do-in-puri",
+    "/about",
+    "/gallery",
+    "/blog",
+    "/contact",
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: STATIC_SITE_UPDATED_AT,
+    changeFrequency: route === "" || route === "/things-to-do-in-puri" ? ("weekly" as const) : ("monthly" as const),
+    priority: route === "" ? 1.0 : route === "/things-to-do-in-puri" ? 0.9 : 0.8,
+    images: staticImages[route],
+  }));
+
+  const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.publishedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    images: [`${baseUrl}${post.featuredImage}`],
+  }));
+
+  return [...staticRoutes, ...blogRoutes];
+}

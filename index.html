@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annapurna Resort by PML | Baliapanda, Puri, Odisha</title>
+  <meta
+    name="description"
+    content="Annapurna Resort by PML in Baliapanda, Puri, Odisha — a peaceful coastal stay near Puri Light House and Puri Sea Beach."
+  />
+
+  <!-- Google Fonts: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- =====================================================================
+       CENTRALIZED IMAGE & PLACEHOLDER CONFIG (Edit paths here easily)
+       ===================================================================== -->
+  <script>
+    const RESORT_CONFIG = {
+      images: {
+        logo: "images/logo.png",
+        hero: "images/hero-exterior.jpg",
+        aboutBeach: "images/beach-view.jpg",
+        aboutReception: "images/reception.jpg",
+        rooms: {
+          standard: "images/room-standard.jpg",
+          deluxe: "images/room-deluxe.jpg",
+          family: "images/room-family.jpg",
+          seabreeze: "images/room-seabreeze.jpg",
+        },
+        gallery: [
+          "images/gallery-1.jpg",
+          "images/gallery-2.jpg",
+          "images/gallery-3.jpg",
+          "images/gallery-4.jpg",
+          "images/gallery-5.jpg",
+          "images/gallery-6.jpg",
+          "images/gallery-7.jpg",
+          "images/gallery-8.jpg",
+        ],
+        nearby: {
+          beach: "images/nearby-beach.jpg",
+          jagannath: "images/nearby-jagannath.jpg",
+          lighthouse: "images/nearby-lighthouse.jpg",
+          konark: "images/nearby-konark.jpg",
+          chilika: "images/nearby-chilika.jpg",
+        },
+      },
+      contact: {
+        phone: "[PHONE]",
+        email: "[EMAIL]",
+        whatsappNumber: "[PHONE]",
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       1. DESIGN SYSTEM & CSS VARIABLES
+       ===================================================================== */
+    :root {
+      --navy: #0F2E45;
+      --teal: #2F7F82;
+      --white: #FFFFFF;
+      --sand: #F4EBDD;
+      --sand-border: #E8D9BF;
+      --coral: #E07A5F;
+      --coral-hover: #C9664D;
+      --jagannath-red: #9E2B25;
+      --slate: #3A4F5E;
+
+      --font-heading: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+      --radius-card: 16px;
+      --radius-btn: 30px;
+      --shadow-card: 0 10px 30px rgba(15, 46, 69, 0.08);
+      --shadow-card-hover: 0 18px 42px rgba(15, 46, 69, 0.14);
+      --transition-smooth: 0.3s ease;
+    }
+
+    /* =====================================================================
+       2. RESET & BASE STYLES
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--navy);
+      background-color: var(--white);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      color: var(--navy);
+      line-height: 1.18;
+      font-weight: 600;
+    }
+
+    h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+    h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+    h3 { font-size: clamp(1.35rem, 2vw, 1.65rem); }
+
+    p {
+      color: var(--slate);
+    }
+
+    a {
+      color: var(--teal);
+      text-decoration: none;
+      transition: color var(--transition-smooth);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Accessible Keyboard Focus Outline */
+    :focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 88px 0;
+    }
+
+    .section-sand {
+      background-color: var(--sand);
+      border-top: 1px solid var(--sand-border);
+      border-bottom: 1px solid var(--sand-border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 52px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+
+    .section-sand .section-eyebrow {
+      color: var(--navy);
+    }
+
+    .section-header p {
+      margin-top: 14px;
+      font-size: 1.02rem;
+    }
+
+    /* Image fallback placeholder styling */
+    .img-fallback {
+      background-color: var(--sand);
+      color: var(--slate);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 16px;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* =====================================================================
+       3. BUTTONS (Pill-shaped, Ripple/Shine, Accessible Contrast)
+       ===================================================================== */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-btn);
+      padding: 14px 30px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: transform var(--transition-smooth), background-color var(--transition-smooth),
+        color var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--coral);
+      color: var(--navy);
+      border-color: var(--coral);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--coral-hover);
+      border-color: var(--coral-hover);
+      color: var(--navy);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(224, 122, 95, 0.35);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--navy);
+      border-color: var(--teal);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(47, 127, 130, 0.25);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .btn-outline-light:hover {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 0.875rem;
+    }
+
+    /* Button Ripple Effect */
+    .btn .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transform: scale(0);
+      animation: btn-ripple 0.6s linear;
+      pointer-events: none;
+    }
+
+    @keyframes btn-ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       4. PREMIUM CARDS
+       ===================================================================== */
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--sand);
+      border-radius: var(--radius-card) var(--radius-card) 0 0;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.06);
+    }
+
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =====================================================================
+       5. STICKY NAVBAR
+       ===================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: background-color 0.35s ease, backdrop-filter 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+      background-color: rgba(15, 46, 69, 0.35);
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(15, 46, 69, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 24px rgba(15, 46, 69, 0.18);
+      padding: 11px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--white);
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      font-size: 0.94rem;
+      font-weight: 500;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--coral);
+      transition: width var(--transition-smooth);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      border-radius: 10px;
+      color: var(--white);
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 16px;
+      right: 16px;
+      background-color: var(--navy);
+      border: 1px solid rgba(232, 217, 191, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      z-index: 999;
+      box-shadow: 0 20px 40px rgba(15, 46, 69, 0.35);
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .mobile-menu a {
+      color: var(--white);
+      font-size: 1.05rem;
+      font-weight: 500;
+      display: block;
+      padding: 6px 0;
+    }
+
+    /* =====================================================================
+       6. HERO SECTION (Ken Burns Zoom + Staggered Load + Booking Bar)
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 0 80px;
+      background-color: var(--navy);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-color: var(--navy);
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      animation: ken-burns 14s ease-in-out infinite alternate;
+      transform-origin: center center;
+    }
+
+    @keyframes ken-burns {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.08) translate3d(-1%, -1%, 0); }
+    }
+
+    .hero-overlay {
+      display: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 920px;
+      margin: 0 auto;
+      background-color: rgba(15, 46, 69, 0.72);
+      border: 1px solid rgba(232, 217, 191, 0.28);
+      border-radius: 16px;
+      padding: 36px 28px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: hero-fade-up 0.8s ease forwards 0.1s;
+    }
+
+    .hero h1 {
+      color: var(--white);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: hero-fade-up 0.85s ease forwards 0.25s;
+    }
+
+    .hero-sub {
+      color: var(--sand);
+      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
+      max-width: 660px;
+      margin: 0 auto 32px;
+      opacity: 0;
+      animation: hero-fade-up 0.85s ease forwards 0.4s;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 44px;
+      opacity: 0;
+      animation: hero-fade-up 0.85s ease forwards 0.55s;
+    }
+
+    @keyframes hero-fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Booking Bar */
+    .booking-bar {
+      background-color: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--sand-border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: 0 20px 50px rgba(15, 46, 69, 0.28);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 16px;
+      align-items: end;
+      text-align: left;
+      opacity: 0;
+      animation: hero-fade-up 0.9s ease forwards 0.7s;
+    }
+
+    .booking-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      margin-bottom: 6px;
+    }
+
+    .booking-field input,
+    .booking-field select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--sand-border);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: var(--navy);
+      background-color: var(--white);
+    }
+
+    .booking-feedback {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--sand);
+      min-height: 22px;
+    }
+
+    /* =====================================================================
+       7. HIGHLIGHTS STRIP
+       ===================================================================== */
+    .highlights-strip {
+      background-color: var(--sand);
+      border-bottom: 1px solid var(--sand-border);
+      padding: 36px 0;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background-color: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 14px rgba(15, 46, 69, 0.04);
+    }
+
+    .highlight-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--sand);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .highlight-item span {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    /* =====================================================================
+       8. ABOUT SECTION
+       ===================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .about-photo-box {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid var(--sand-border);
+      box-shadow: var(--shadow-card);
+      background-color: var(--sand);
+    }
+
+    .about-photo-box:first-child {
+      transform: translateY(-10px);
+    }
+
+    .about-photo-box:last-child {
+      transform: translateY(10px);
+    }
+
+    .about-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-text h2 {
+      margin-bottom: 18px;
+    }
+
+    .about-text p + p {
+      margin-top: 14px;
+    }
+
+    .about-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* =====================================================================
+       9. ROOMS SECTION (4 Cards)
+       ===================================================================== */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .room-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--navy);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 30px;
+      z-index: 2;
+    }
+
+    .room-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .room-price {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1.08rem;
+      white-space: nowrap;
+    }
+
+    .room-desc {
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .room-amenities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+      list-style: none;
+    }
+
+    .room-amenities li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--slate);
+      background-color: var(--sand);
+      border: 1px solid var(--sand-border);
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+
+    .room-amenities svg {
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .room-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       10. AMENITIES SECTION (Grid of 8)
+       ===================================================================== */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .amenity-card {
+      background-color: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .amenity-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .amenity-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background-color: var(--sand);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .amenity-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .amenity-card p {
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================================
+       11. GALLERY SECTION (Masonry Grid + Lightbox)
+       ===================================================================== */
+    .gallery-masonry {
+      columns: 3 280px;
+      column-gap: 20px;
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 20px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid var(--sand-border);
+      box-shadow: var(--shadow-card);
+      background-color: var(--sand);
+      cursor: pointer;
+      position: relative;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item:nth-child(odd) img {
+      aspect-ratio: 4 / 3;
+    }
+
+    .gallery-item:nth-child(even) img {
+      aspect-ratio: 3 / 4;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background-color: rgba(15, 46, 69, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      transform: scale(0.94);
+      transition: transform 0.3s ease;
+      text-align: center;
+    }
+
+    .lightbox.open .lightbox-inner {
+      transform: scale(1);
+    }
+
+    .lightbox-media {
+      background-color: var(--sand);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      max-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-media img {
+      max-height: 78vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .lightbox-caption {
+      color: var(--sand);
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    .lightbox-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background-color: rgba(15, 46, 69, 0.75);
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: background-color var(--transition-smooth);
+    }
+
+    .lightbox-btn:hover {
+      background-color: var(--teal);
+    }
+
+    .lightbox-prev { left: 14px; }
+    .lightbox-next { right: 14px; }
+
+    .lightbox-close {
+      position: fixed;
+      top: 22px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background-color: rgba(15, 46, 69, 0.8);
+      color: var(--white);
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       12. NEARBY ATTRACTIONS
+       ===================================================================== */
+    .nearby-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .distance-badge {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      background-color: var(--sand);
+      border: 1px solid var(--sand-border);
+      padding: 4px 12px;
+      border-radius: 20px;
+      align-self: flex-start;
+    }
+
+    /* =====================================================================
+       13. GUEST REVIEWS (Placeholders Only)
+       ===================================================================== */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .review-card {
+      background-color: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    .review-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .review-quote {
+      font-size: 0.96rem;
+      color: var(--slate);
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    /* =====================================================================
+       14. LOCATION & MAP EMBED PLACEHOLDER
+       ===================================================================== */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .location-info {
+      background-color: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .map-placeholder {
+      background-color: var(--sand);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      min-height: 320px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       15. DIRECT BOOKING BANNER (Jagannath Red)
+       ===================================================================== */
+    .direct-banner {
+      background-color: var(--jagannath-red);
+      color: var(--white);
+      padding: 68px 0;
+      text-align: center;
+    }
+
+    .direct-banner h2 {
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .direct-banner p {
+      color: var(--sand);
+      max-width: 600px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+    }
+
+    .direct-banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* =====================================================================
+       16. FAQ ACCORDION
+       ===================================================================== */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background-color: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 24px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      font-size: 1.25rem;
+      color: var(--teal);
+      transition: transform var(--transition-smooth);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+
+    .faq-panel-inner {
+      padding: 0 24px 22px;
+      color: var(--slate);
+      font-size: 0.96rem;
+    }
+
+    /* =====================================================================
+       17. FOOTER
+       ===================================================================== */
+    .footer {
+      background-color: var(--navy);
+      color: var(--sand);
+      padding: 68px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(232, 217, 191, 0.2);
+    }
+
+    .footer h3, .footer h4 {
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .footer p, .footer li {
+      color: var(--sand);
+      font-size: 0.94rem;
+    }
+
+    .footer ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer a {
+      color: var(--sand);
+    }
+
+    .footer a:hover {
+      color: var(--coral);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .social-link {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 217, 191, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+    }
+
+    .social-link:hover {
+      background-color: var(--teal);
+      border-color: var(--teal);
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(244, 235, 221, 0.8);
+    }
+
+    /* =====================================================================
+       18. FLOATING WHATSAPP BUTTON
+       ===================================================================== */
+    .floating-whatsapp {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 950;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--teal);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(15, 46, 69, 0.28);
+      border: 2px solid var(--white);
+      transition: transform var(--transition-smooth), background-color var(--transition-smooth);
+    }
+
+    .floating-whatsapp:hover {
+      transform: translateY(-3px) scale(1.05);
+      background-color: var(--navy);
+      color: var(--white);
+    }
+
+    /* =====================================================================
+       19. ROOM DETAILS MODAL
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2100;
+      background-color: rgba(15, 46, 69, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-card);
+      max-width: 540px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(15, 46, 69, 0.3);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--sand-border);
+      background: var(--sand);
+      color: var(--navy);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       20. SCROLL REVEAL ANIMATIONS
+       ===================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       21. RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .highlights-grid,
+      .amenities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nearby-grid,
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 64px 0;
+      }
+
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .rooms-grid,
+      .nearby-grid,
+      .reviews-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .highlights-grid,
+      .amenities-grid,
+      .booking-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo-box:first-child,
+      .about-photo-box:last-child {
+        transform: none;
+      }
+    }
+
+    /* =====================================================================
+       22. REDUCED MOTION PREFERENCE
+       ===================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .reveal,
+      .hero-label,
+      .hero h1,
+      .hero-sub,
+      .hero-cta-group,
+      .booking-bar {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- =====================================================================
+       1. STICKY NAVBAR
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Annapurna Resort by PML Home">
+        <img
+          src="images/logo.png"
+          alt="Annapurna Resort by PML logo"
+          data-config-img="logo"
+          onerror="this.style.display='none'; document.getElementById('brand-text-fallback').style.display='inline';"
+        />
+        <span id="brand-text-fallback">Annapurna Resort by PML</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#nearby">Nearby</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#direct-booking" class="btn btn-primary btn-sm">Book Direct</a>
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu">
+      <ul>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#nearby">Nearby</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#direct-booking" class="btn btn-primary" style="width: 100%;">Book Direct</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION
+         ===================================================================== -->
+    <section class="hero" id="hero" aria-label="Hero">
+      <div class="hero-bg">
+        <img
+          src="images/hero-exterior.jpg"
+          alt="Exterior view of Annapurna Resort by PML in Baliapanda, Puri"
+          data-config-img="hero"
+          onerror="handleImageError(this)"
+        />
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <span class="hero-label">PURI, ODISHA</span>
+        <h1>Samundar ke paas, sukoon bhara thikana</h1>
+        <p class="hero-sub">
+          Annapurna Resort by PML — a calm coastal retreat in Baliapanda, steps from Puri Sea Beach and behind the Puri Light House.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#rooms" class="btn btn-primary">Check Availability</a>
+          <a href="tel:[PHONE]" class="btn btn-outline-light">Call Now</a>
+        </div>
+
+        <!-- Booking Availability Bar -->
+        <form class="booking-bar" id="booking-form" aria-label="Check Room Availability">
+          <div class="booking-field">
+            <label for="checkin">Check-in</label>
+            <input type="date" id="checkin" name="checkin" required />
+          </div>
+          <div class="booking-field">
+            <label for="checkout">Check-out</label>
+            <input type="date" id="checkout" name="checkout" required />
+          </div>
+          <div class="booking-field">
+            <label for="guests">Guests</label>
+            <select id="guests" name="guests">
+              <option value="1 Adult">1 Guest</option>
+              <option value="2 Adults" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4+ Family">4+ Guests (Family)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <p class="booking-feedback" id="booking-feedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. HIGHLIGHTS STRIP
+         ===================================================================== -->
+    <section class="highlights-strip" aria-label="Resort Highlights">
+      <div class="container">
+        <div class="highlights-grid">
+          <div class="highlight-item reveal">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                <path d="M2 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+                <circle cx="12" cy="7" r="3"/>
+              </svg>
+            </div>
+            <span>Near Puri Beach</span>
+          </div>
+
+          <div class="highlight-item reveal">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21h6"/>
+                <path d="M10 21l1-12h2l1 12"/>
+                <path d="M9 9h6l-1-4h-4z"/>
+                <path d="M12 2v3"/>
+              </svg>
+            </div>
+            <span>Behind Light House</span>
+          </div>
+
+          <div class="highlight-item reveal">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>
+              </svg>
+            </div>
+            <span>Free Parking</span>
+          </div>
+
+          <div class="highlight-item reveal">
+            <div class="highlight-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l3 5h5l-4 4 1 10H7l1-10-4-4h5z"/>
+              </svg>
+            </div>
+            <span>Easy Jagannath Darshan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. ABOUT SECTION
+         ===================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photos reveal">
+            <div class="about-photo-box">
+              <img
+                src="images/beach-view.jpg"
+                alt="Scenic Puri Sea Beach view near Annapurna Resort by PML"
+                loading="lazy"
+                data-config-img="aboutBeach"
+                onerror="handleImageError(this)"
+              />
+            </div>
+            <div class="about-photo-box">
+              <img
+                src="images/reception.jpg"
+                alt="Welcoming reception desk at Annapurna Resort by PML"
+                loading="lazy"
+                data-config-img="aboutReception"
+                onerror="handleImageError(this)"
+              />
+            </div>
+          </div>
+
+          <div class="about-text reveal">
+            <span class="section-eyebrow">Welcome to Annapurna Resort by PML</span>
+            <h2>Coastal Hospitality in Baliapanda, Puri</h2>
+            <p>
+              [Welcome text placeholder: Situated on Himmat Singh Park Lane behind the Puri Light House, Annapurna Resort by PML offers families, pilgrims, and coastal travellers a peaceful stay just moments from Puri Sea Beach.]
+            </p>
+            <p>
+              [Secondary welcome placeholder: Enjoy clean, comfortable rooms, courteous 24x7 front-desk assistance, and convenient access to Sri Jagannath Temple and Puri's coastal landmarks.]
+            </p>
+            <div class="about-actions">
+              <a href="#rooms" class="btn btn-primary">Explore Rooms</a>
+              <a href="#contact" class="btn btn-outline">Get Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. ROOMS SECTION (4 Cards)
+         ===================================================================== -->
+    <section class="section section-sand" id="rooms">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Accommodations</span>
+          <h2>Comfortable Rooms for Every Stay</h2>
+          <p>Thoughtfully maintained rooms designed for restful nights after a day by the Bay of Bengal.</p>
+        </div>
+
+        <div class="rooms-grid">
+          <!-- Room 1: Standard -->
+          <article class="card reveal">
+            <div class="card-media">
+              <span class="room-tag">Value Stay</span>
+              <img
+                src="images/room-standard.jpg"
+                alt="Standard Room at Annapurna Resort by PML"
+                loading="lazy"
+                data-config-img="rooms.standard"
+                onerror="handleImageError(this)"
+              />
+            </div>
+            <div class="card-body">
+              <div class="room-header">
+                <h3>Standard Room</h3>
+                <span class="room-price">[PRICE] / night</span>
+              </div>
+              <p class="room-desc">Cozy, well-kept accommodation ideal for solo travellers and couples seeking a peaceful Puri stay.</p>
+              <ul class="room-amenities">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>AC</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>Wi-Fi</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>TV</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6v12M15 6v12M4 12h16"/></svg>Attached Bath</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Hot Water</li>
+              </ul>
+              <div class="room-actions">
+                <button type="button" class="btn btn-outline btn-sm view-room-btn" data-room="Standard Room">View Details</button>
+                <a href="#direct-booking" class="btn btn-primary btn-sm">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Room 2: Deluxe -->
+          <article class="card reveal">
+            <div class="card-media">
+              <span class="room-tag">Popular</span>
+              <img
+                src="images/room-deluxe.jpg"
+                alt="Deluxe Room at Annapurna Resort by PML"
+                loading="lazy"
+                data-config-img="rooms.deluxe"
+                onerror="handleImageError(this)"
+              />
+            </div>
+            <div class="card-body">
+              <div class="room-header">
+                <h3>Deluxe Room</h3>
+                <span class="room-price">[PRICE] / night</span>
+              </div>
+              <p class="room-desc">Spacious interiors with modern essentials and relaxing seating for an unhurried coastal getaway.</p>
+              <ul class="room-amenities">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>AC</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>Wi-Fi</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>TV</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6v12M15 6v12M4 12h16"/></svg>Attached Bath</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Hot Water</li>
+              </ul>
+              <div class="room-actions">
+                <button type="button" class="btn btn-outline btn-sm view-room-btn" data-room="Deluxe Room">View Details</button>
+                <a href="#direct-booking" class="btn btn-primary btn-sm">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Room 3: Family -->
+          <article class="card reveal">
+            <div class="card-media">
+              <span class="room-tag">Best for families</span>
+              <img
+                src="images/room-family.jpg"
+                alt="Family Room at Annapurna Resort by PML"
+                loading="lazy"
+                data-config-img="rooms.family"
+                onerror="handleImageError(this)"
+              />
+            </div>
+            <div class="card-body">
+              <div class="room-header">
+                <h3>Family Room</h3>
+                <span class="room-price">[PRICE] / night</span>
+              </div>
+              <p class="room-desc">Generous floor space and comfortable bedding tailored for families visiting Puri Beach and Jagannath Temple.</p>
+              <ul class="room-amenities">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>AC</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>Wi-Fi</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>TV</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6v12M15 6v12M4 12h16"/></svg>Attached Bath</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Hot Water</li>
+              </ul>
+              <div class="room-actions">
+                <button type="button" class="btn btn-outline btn-sm view-room-btn" data-room="Family Room">View Details</button>
+                <a href="#direct-booking" class="btn btn-primary btn-sm">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Room 4: Sea-Breeze -->
+          <article class="card reveal">
+            <div class="card-media">
+              <span class="room-tag">Coastal Comfort</span>
+              <img
+                src="images/room-seabreeze.jpg"
+                alt="Sea-Breeze Room at Annapurna Resort by PML"
+                loading="lazy"
+                data-config-img="rooms.seabreeze"
+                onerror="handleImageError(this)"
+              />
+            </div>
+            <div class="card-body">
+              <div class="room-header">
+                <h3>Sea-Breeze Room</h3>
+                <span class="room-price">[PRICE] / night</span>
+              </div>
+              <p class="room-desc">Bright, airy room designed to let in the refreshing coastal breeze of Baliapanda.</p>
+              <ul class="room-amenities">
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>AC</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>Wi-Fi</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>TV</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6v12M15 6v12M4 12h16"/></svg>Attached Bath</li>
+                <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>Hot Water</li>
+              </ul>
+              <div class="room-actions">
+                <button type="button" class="btn btn-outline btn-sm view-room-btn" data-room="Sea-Breeze Room">View Details</button>
+                <a href="#direct-booking" class="btn btn-primary btn-sm">Book Now</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. AMENITIES SECTION (Grid of 8)
+         ===================================================================== -->
+    <section class="section" id="amenities">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Guest Services</span>
+          <h2>Essential Resort Amenities</h2>
+          <p>Everything needed for a smooth, comfortable, and worry-free stay in Puri.</p>
+        </div>
+
+        <div class="amenities-grid">
+          <div class="amenity-card reveal">
+            <div class="amenity-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>
+            </div>
+            <h3>Free Parking</h3>
+            <p>Convenient on-site parking space for guests arriving by car.</p>
+          </div>
+
+          <div class="amenity-card reveal">
+            <div class="amenity-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </div>
+            <h3>24x7 Reception</h3>
+            <p>Round-the-clock front desk support for smooth check-ins and assistance.</p>
+          </div>
+
+          <div class="amenity-card reveal">
+            <div class="amenity-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17h18M5 17a7 7 0 0 1 14 0M12 7v3"/></svg>
+            </div>
+            <h3>Room Service</h3>
+            <p>Prompt in-room dining and guest support whenever you need it.</p>
+          </div>
+
+          <div class="amenity-card reveal">
+            <div class="amenity-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
+            </div>
+            <h3>Wi-Fi</h3>
+            <p>Reliable wireless connectivity throughout your stay.</p>
+          </div>
+
+          <div class="amenity-card reveal">
+            <div class="amenity-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>Power Backup</h3>
+            <p>Uninterrupted power supply for continuous comfort day and night.</p>
+          </div>
+
+          <div class="amenity-card reveal">
+            <div class="amenity-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            </div>
+            <h3>Travel Desk</h3>
+            <p>Local guidance for temple darshan, sightseeing, and transfers.</p>
+          </div>
+
+          <div class="amenity-card reveal">
+            <div class="amenity-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/><path d="M5 17l1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3z"/></svg>
+            </div>
+            <h3>Housekeeping</h3>
+            <p>Daily room care and fresh linens for a clean, welcoming environment.</p>
+          </div>
+
+          <div class="amenity-card reveal">
+            <div class="amenity-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Family Friendly</h3>
+            <p>Safe, quiet residential setting suited for families and elders.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         7. GALLERY SECTION (Masonry + Lightbox)
+         ===================================================================== -->
+    <section class="section section-sand" id="gallery">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Visual Tour</span>
+          <h2>Moments Around the Resort</h2>
+          <p>Click any photograph to view it in full-screen lightbox mode.</p>
+        </div>
+
+        <div class="gallery-masonry" id="gallery-grid">
+          <figure class="gallery-item reveal" tabindex="0" data-index="0">
+            <img src="images/gallery-1.jpg" alt="Annapurna Resort by PML property view 1" loading="lazy" data-config-img="gallery.0" onerror="handleImageError(this)" />
+          </figure>
+          <figure class="gallery-item reveal" tabindex="0" data-index="1">
+            <img src="images/gallery-2.jpg" alt="Annapurna Resort by PML property view 2" loading="lazy" data-config-img="gallery.1" onerror="handleImageError(this)" />
+          </figure>
+          <figure class="gallery-item reveal" tabindex="0" data-index="2">
+            <img src="images/gallery-3.jpg" alt="Annapurna Resort by PML property view 3" loading="lazy" data-config-img="gallery.2" onerror="handleImageError(this)" />
+          </figure>
+          <figure class="gallery-item reveal" tabindex="0" data-index="3">
+            <img src="images/gallery-4.jpg" alt="Annapurna Resort by PML property view 4" loading="lazy" data-config-img="gallery.3" onerror="handleImageError(this)" />
+          </figure>
+          <figure class="gallery-item reveal" tabindex="0" data-index="4">
+            <img src="images/gallery-5.jpg" alt="Annapurna Resort by PML property view 5" loading="lazy" data-config-img="gallery.4" onerror="handleImageError(this)" />
+          </figure>
+          <figure class="gallery-item reveal" tabindex="0" data-index="5">
+            <img src="images/gallery-6.jpg" alt="Annapurna Resort by PML property view 6" loading="lazy" data-config-img="gallery.5" onerror="handleImageError(this)" />
+          </figure>
+          <figure class="gallery-item reveal" tabindex="0" data-index="6">
+            <img src="images/gallery-7.jpg" alt="Annapurna Resort by PML property view 7" loading="lazy" data-config-img="gallery.6" onerror="handleImageError(this)" />
+          </figure>
+          <figure class="gallery-item reveal" tabindex="0" data-index="7">
+            <img src="images/gallery-8.jpg" alt="Annapurna Resort by PML property view 8" loading="lazy" data-config-img="gallery.7" onerror="handleImageError(this)" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         8. NEARBY ATTRACTIONS
+         ===================================================================== -->
+    <section class="section" id="nearby">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Explore Puri</span>
+          <h2>Nearby Attractions &amp; Landmarks</h2>
+          <p>Conveniently positioned in Baliapanda for beaches, temples, and coastal excursions.</p>
+        </div>
+
+        <div class="nearby-grid">
+          <article class="card reveal">
+            <div class="card-media">
+              <img src="images/nearby-beach.jpg" alt="Puri Sea Beach near Annapurna Resort by PML" loading="lazy" data-config-img="nearby.beach" onerror="handleImageError(this)" />
+            </div>
+            <div class="card-body">
+              <h3>Puri Sea Beach</h3>
+              <p>Golden sandy shoreline on the Bay of Bengal for sunrise walks and evening sea breezes.</p>
+              <span class="distance-badge">[X km]</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-media">
+              <img src="images/nearby-jagannath.jpg" alt="Sri Jagannath Temple in Puri" loading="lazy" data-config-img="nearby.jagannath" onerror="handleImageError(this)" />
+            </div>
+            <div class="card-body">
+              <h3>Sri Jagannath Temple</h3>
+              <p>Sacred 12th-century Char Dham pilgrimage shrine in the heart of Puri.</p>
+              <span class="distance-badge">[X km]</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-media">
+              <img src="images/nearby-lighthouse.jpg" alt="Puri Light House near Baliapanda" loading="lazy" data-config-img="nearby.lighthouse" onerror="handleImageError(this)" />
+            </div>
+            <div class="card-body">
+              <h3>Puri Light House</h3>
+              <p>Iconic coastal landmark situated right beside our Baliapanda neighbourhood.</p>
+              <span class="distance-badge">[X km]</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-media">
+              <img src="images/nearby-konark.jpg" alt="Konark Sun Temple excursion from Puri" loading="lazy" data-config-img="nearby.konark" onerror="handleImageError(this)" />
+            </div>
+            <div class="card-body">
+              <h3>Konark Sun Temple</h3>
+              <p>UNESCO World Heritage stone chariot temple along the scenic Marine Drive.</p>
+              <span class="distance-badge">[X km]</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-media">
+              <img src="images/nearby-chilika.jpg" alt="Chilika Lake coastal lagoon excursion" loading="lazy" data-config-img="nearby.chilika" onerror="handleImageError(this)" />
+            </div>
+            <div class="card-body">
+              <h3>Chilika Lake</h3>
+              <p>Asia's largest brackish water lagoon, famous for boating and migratory birds.</p>
+              <span class="distance-badge">[X km]</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         9. GUEST REVIEWS (Placeholders Only)
+         ===================================================================== -->
+    <section class="section section-sand" id="reviews">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Guest Experiences</span>
+          <h2>Words From Our Guests</h2>
+          <p>Genuine feedback shared by visitors who stayed at Annapurna Resort by PML.</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal">
+            <p class="review-quote">“[Review text]”</p>
+            <p class="review-author">— [Guest name]</p>
+          </article>
+
+          <article class="review-card reveal">
+            <p class="review-quote">“[Review text]”</p>
+            <p class="review-author">— [Guest name]</p>
+          </article>
+
+          <article class="review-card reveal">
+            <p class="review-quote">“[Review text]”</p>
+            <p class="review-author">— [Guest name]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         10. LOCATION & MAP EMBED PLACEHOLDER
+         ===================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Find Us</span>
+          <h2>Location &amp; Directions</h2>
+          <p>Easy to reach in Baliapanda, Puri, just behind the Puri Light House.</p>
+        </div>
+
+        <div class="location-grid">
+          <div class="location-info reveal">
+            <h3>Annapurna Resort by PML</h3>
+            <p>
+              <strong>Address:</strong><br />
+              Himmat Singh Park Lane, Baliapanda, Puri, Odisha 752001
+            </p>
+            <p>
+              <strong>Phone:</strong> <a href="tel:[PHONE]">[PHONE]</a><br />
+              <strong>Email:</strong> <a href="mailto:[EMAIL]">[EMAIL]</a>
+            </p>
+            <div>
+              <a href="tel:[PHONE]" class="btn btn-primary btn-sm">Call Front Desk</a>
+            </div>
+          </div>
+
+          <div class="map-placeholder reveal" aria-label="Google Map Embed Placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" style="margin-bottom: 12px;">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <h3>Google Map Embed Placeholder</h3>
+            <p style="max-width: 380px; margin-top: 8px;">
+              Himmat Singh Park Lane, Baliapanda, Puri, Odisha 752001
+            </p>
+            <p style="font-size: 0.85rem; margin-top: 10px;">
+              Replace this block with your verified Google Maps &lt;iframe&gt; embed code when publishing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         11. DIRECT BOOKING BANNER (Jagannath Red)
+         ===================================================================== -->
+    <section class="direct-banner" id="direct-booking">
+      <div class="container reveal">
+        <h2>Book direct and get the best rate</h2>
+        <p>
+          Speak directly with our Puri front desk for instant availability, family room arrangements, and transparent direct-booking rates.
+        </p>
+        <div class="direct-banner-actions">
+          <a href="tel:[PHONE]" class="btn btn-primary">Call [PHONE]</a>
+          <a
+            href="https://wa.me/[PHONE]"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-light"
+          >
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         12. FAQ ACCORDION
+         ===================================================================== -->
+    <section class="section section-sand" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Helpful Answers</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers for planning your stay at Annapurna Resort by PML.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What are the check-in and check-out times?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                [Placeholder answer: Standard check-in and check-out timings are available on request at our 24x7 reception. Please call [PHONE] for early check-in or late check-out availability.]
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Is parking available at the resort?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                [Placeholder answer: Yes, complimentary on-site parking is available for staying guests. Please inform our desk in advance if you are arriving with a larger vehicle.]
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How far is the resort from Puri Sea Beach and Sri Jagannath Temple?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                [Placeholder answer: Puri Sea Beach is [X km] away and Sri Jagannath Temple is [X km] from the property in Baliapanda.]
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What is the cancellation policy?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                [Placeholder answer: Cancellation and rescheduling terms depend on your booking dates and room type. Contact [PHONE] or [EMAIL] for full details.]
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       13. FOOTER
+       ===================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Annapurna Resort by PML</h3>
+          <p>
+            Himmat Singh Park Lane, Baliapanda,<br />
+            Puri, Odisha 752001
+          </p>
+          <div class="social-row" aria-label="Social Media Links">
+            <a href="#contact" class="social-link" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#contact" class="social-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://wa.me/[PHONE]" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="WhatsApp">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#nearby">Nearby Attractions</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>Phone: <a href="tel:[PHONE]">[PHONE]</a></li>
+            <li>Email: <a href="mailto:[EMAIL]">[EMAIL]</a></li>
+            <li>Front Desk: 24x7 Assistance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; <span id="year"></span> Annapurna Resort by PML, Puri. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       14. FLOATING WHATSAPP BUTTON
+       ===================================================================== -->
+  <a
+    href="https://wa.me/[PHONE]"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-whatsapp"
+    aria-label="Chat on WhatsApp"
+  >
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+    </svg>
+  </a>
+
+  <!-- =====================================================================
+       GALLERY LIGHTBOX
+       ===================================================================== -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">&times;</button>
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-btn lightbox-prev" id="lightbox-prev" aria-label="Previous image">&#8249;</button>
+      <div class="lightbox-media" id="lightbox-media">
+        <img src="" alt="" id="lightbox-img" onerror="handleImageError(this)" />
+      </div>
+      <button type="button" class="lightbox-btn lightbox-next" id="lightbox-next" aria-label="Next image">&#8250;</button>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ROOM DETAILS MODAL
+       ===================================================================== -->
+  <div class="modal-backdrop" id="room-modal" role="dialog" aria-modal="true" aria-labelledby="room-modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="room-modal-close" aria-label="Close room details">&times;</button>
+      <h3 id="room-modal-title">Room Details</h3>
+      <p id="room-modal-desc" style="margin: 12px 0 18px;">
+        Clean, comfortable room with AC, Wi-Fi, TV, attached bathroom, and hot water. Rate: [PRICE] / night.
+      </p>
+      <a href="#direct-booking" class="btn btn-primary" id="room-modal-book">Book Direct Now</a>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       INLINE JAVASCRIPT
+       ===================================================================== -->
+  <script>
+    // Sand-colored fallback when any local image is missing
+    function handleImageError(img) {
+      if (img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = "true";
+      const parent = img.parentElement;
+      if (!parent) return;
+
+      // For hero background, keep navy overlay fallback
+      if (parent.classList.contains("hero-bg")) {
+        img.style.display = "none";
+        return;
+      }
+
+      const fallback = document.createElement("div");
+      fallback.className = "img-fallback";
+      fallback.textContent = img.alt || "Annapurna Resort by PML";
+      img.style.display = "none";
+      parent.appendChild(fallback);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Apply centralized RESORT_CONFIG image paths
+      const resolveConfigPath = (key) =>
+        key.split(".").reduce((acc, part) => (acc ? acc[part] : undefined), RESORT_CONFIG.images);
+
+      document.querySelectorAll("[data-config-img]").forEach((img) => {
+        const path = resolveConfigPath(img.dataset.configImg);
+        if (path) img.src = path;
+      });
+
+      // Set current year in footer
+      const yearEl = document.getElementById("year");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 2. Sticky Navbar scroll state
+      const navbar = document.getElementById("navbar");
+      const onScroll = () => {
+        if (window.scrollY > 40) {
+          navbar.classList.add("scrolled");
+        } else {
+          navbar.classList.remove("scrolled");
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      // 3. Mobile Hamburger Menu
+      const hamburgerBtn = document.getElementById("hamburger-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      hamburgerBtn.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("open");
+        hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          hamburgerBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      // 4. Button Ripple Effect (respects reduced motion)
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!prefersReducedMotion) {
+        document.querySelectorAll(".btn").forEach((btn) => {
+          btn.addEventListener("click", function (e) {
+            const rect = this.getBoundingClientRect();
+            const circle = document.createElement("span");
+            const diameter = Math.max(rect.width, rect.height);
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${e.clientX - rect.left - diameter / 2}px`;
+            circle.style.top = `${e.clientY - rect.top - diameter / 2}px`;
+            circle.classList.add("ripple");
+            const existing = this.querySelector(".ripple");
+            if (existing) existing.remove();
+            this.appendChild(circle);
+          });
+        });
+      }
+
+      // 5. Scroll Reveal via IntersectionObserver
+      const reveals = document.querySelectorAll(".reveal");
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry, idx) => {
+              if (entry.isIntersecting) {
+                entry.target.style.transitionDelay = `${Math.min(idx * 60, 240)}ms`;
+                entry.target.classList.add("visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        );
+        reveals.forEach((el) => observer.observe(el));
+      }
+
+      // 6. Booking Bar Handler
+      const bookingForm = document.getElementById("booking-form");
+      const bookingFeedback = document.getElementById("booking-feedback");
+      bookingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const checkin = document.getElementById("checkin").value;
+        const checkout = document.getElementById("checkout").value;
+        const guests = document.getElementById("guests").value;
+        bookingFeedback.textContent = `Checking availability for ${guests} (${checkin} to ${checkout}). Please call [PHONE] or scroll down to book direct.`;
+        document.getElementById("rooms").scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      });
+
+      // 7. Gallery Lightbox
+      const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const lightboxCaption = document.getElementById("lightbox-caption");
+      const lightboxMedia = document.getElementById("lightbox-media");
+      let currentGalleryIndex = 0;
+
+      const openLightbox = (index) => {
+        currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+        const sourceImg = galleryItems[currentGalleryIndex].querySelector("img");
+
+        // Reset any previous fallback in lightbox
+        const prevFallback = lightboxMedia.querySelector(".img-fallback");
+        if (prevFallback) prevFallback.remove();
+        delete lightboxImg.dataset.fallbackApplied;
+        lightboxImg.style.display = "block";
+
+        lightboxImg.src = sourceImg.getAttribute("src");
+        lightboxImg.alt = sourceImg.alt;
+        lightboxCaption.textContent = sourceImg.alt;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      };
+
+      const closeLightbox = () => {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      };
+
+      galleryItems.forEach((item, idx) => {
+        item.addEventListener("click", () => openLightbox(idx));
+        item.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-prev").addEventListener("click", () => openLightbox(currentGalleryIndex - 1));
+      document.getElementById("lightbox-next").addEventListener("click", () => openLightbox(currentGalleryIndex + 1));
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") openLightbox(currentGalleryIndex - 1);
+        if (e.key === "ArrowRight") openLightbox(currentGalleryIndex + 1);
+      });
+
+      // 8. Room Details Modal
+      const roomModal = document.getElementById("room-modal");
+      const roomModalTitle = document.getElementById("room-modal-title");
+      const roomModalDesc = document.getElementById("room-modal-desc");
+
+      document.querySelectorAll(".view-room-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const roomName = btn.dataset.room;
+          roomModalTitle.textContent = roomName;
+          roomModalDesc.textContent = `${roomName} at Annapurna Resort by PML includes AC, Wi-Fi, TV, attached bathroom, and hot water. Rate: [PRICE] / night. Call [PHONE] to reserve directly.`;
+          roomModal.classList.add("open");
+        });
+      });
+
+      const closeRoomModal = () => roomModal.classList.remove("open");
+      document.getElementById("room-modal-close").addEventListener("click", closeRoomModal);
+      document.getElementById("room-modal-book").addEventListener("click", closeRoomModal);
+      roomModal.addEventListener("click", (e) => {
+        if (e.target === roomModal) closeRoomModal();
+      });
+
+      // 9. FAQ Accordion
+      document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".faq-item");
+          const panel = item.querySelector(".faq-panel");
+          const isOpen = item.classList.toggle("open");
+          trigger.setAttribute("aria-expanded", String(isOpen));
+          panel.style.maxHeight = isOpen ? `${panel.scrollHeight}px` : "0px";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

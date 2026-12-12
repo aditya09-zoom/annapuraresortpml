@@ -1,0 +1,63 @@
+# Annapurna Resort by PML — Full Public Reference
+
+## Identity & Verified Contact
+- Business Name: Annapurna Resort by PML
+- Category: Resort & Coastal Accommodation
+- Official Domain: https://annapurnaresortbypml.com
+- Address: 118, Himmat Singh Park Lane, Backside of Lighthouse, Near Prachi Chowk, Baliapanda Housing Board Colony, Puri, Odisha 752001, India
+- Geo Coordinates: 19.7902243, 85.8059492
+- Primary Phone / WhatsApp: +91 90318 62064
+- Secondary Phone: +91 95216 07240
+- Front Desk Hours: 24-Hour Front Desk & Guest Assistance
+- Google Maps: https://www.google.com/maps/place/Annapurna+resort+by+Pml/@19.7845302,85.7993768,3001m/data=!3m1!1e3!4m21!1m11!3m10!1s0x3a19c50006aedb83:0xc6d7f43aad85e90f!2sAnnapurna+resort+by+Pml!5m2!4m1!1i2!8m2!3d19.7902243!4d85.8059492!10e7!16s%2Fg%2F11vy_8kvyt!3m8!1s0x3a19c50006aedb83:0xc6d7f43aad85e90f!5m2!4m1!1i2!8m2!3d19.7902243!4d85.8059492!16s%2Fg%2F11vy_8kvyt?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D
+- Google Directions: https://www.google.com/maps/dir/?api=1&destination=19.7902243,85.8059492
+
+## Verified Stay & Property Amenities
+- AC & Non-AC guest stay options for families, couples, pilgrims, and solo travellers
+- Clean guest rooms with television, electric kettle, geyser (hot water), and fresh linens
+- Complimentary Wi-Fi connectivity
+- 24-hour front desk and lobby support
+- Power backup for uninterrupted comfort
+- Common-area CCTV surveillance
+- Air-conditioned dining room, food options, and convenient in-room dining
+
+## Verified Nearby Landmarks & Puri Attractions
+- Puri Sea Beach (Golden Beach): ~100–200 m (2–3 minute walk); includes the Blue Flag certified section along Puri's coastline
+- Puri Lighthouse: Adjacent (backside of Lighthouse on Himmat Singh Park Lane)
+- Prachi Chowk: Nearby transit junction connecting Baliapanda to Puri markets
+- Shree Jagannath Temple: ~2 km (12th-century Char Dham shrine, accessible by auto-rickshaw or local cab)
+- Swargadwar Beach: Cultural coastal stretch and evening market in Puri
+- Gundicha Temple: Northern end of Bada Danda (Grand Road), Puri
+- Konark Sun Temple (Day Trip): ~35–36 km along Puri–Konark Marine Drive (UNESCO World Heritage Site)
+- Chilika Lake / Satapada (Day Trip): ~45–50 km from Puri (brackish lagoon known for Irrawaddy dolphins and migratory birds)
+
+## Page Directory
+- `/` — Homepage featuring 3-slide resort showcase, Welcome introduction, Highlights, Story & Hospitality, Stay Comforts, Explore Our Rooms (3 room cards), Resort Experiences, Photo Gallery preview, Nearby Landmarks, Why Choose Us, Google Map & Contact, Guest Impressions, Puri Travel Guides, Explore the Best of Puri, Discover Places Near Annapurna Resort, and FAQs.
+- `/room-prices` — Dedicated Room Categories & Indicative Tariffs guide comparing Standard Double Bed Room Non AC, Deluxe Double Bed Room AC, and Deluxe Double Bed Room AC with Mattress, alongside historical portal reference snapshots, Room Only vs With Breakfast explanations, and 10 Room Pricing FAQs.
+- `/things-to-do-in-puri` — Complete Puri sightseeing & travel guide covering Puri Beach, Golden Beach (Blue Flag), Shree Jagannath Temple, Puri Lighthouse, Swargadwar Beach, Gundicha Temple, Konark Sun Temple, Chilika Lake (Satapada), Beach & Spiritual experiences, Places Near Annapurna Resort, 1–2 day itinerary planning, and FAQs.
+- `/about` — Detailed overview of Our Story, hospitality essentials, property overview, gallery preview, guest commitments, Location & Map, Experience Puri Beyond Your Stay, guest impressions, and About FAQs.
+- `/gallery` — Filterable visual tour (`All`, `Exterior`, `Interiors`, `Property`, `Surroundings`) featuring 24 exterior, AC room, dining room, lobby, corridor, and Golden Beach photographs with accessible lightbox.
+- `/blog` — Puri Travel Journal index with category filters (`All`, `Stay Planning`, `Puri Travel`, `Local Guide`, `Family Travel`) and Blog FAQs.
+- `/contact` — Compact contact cards (`Call Us`, `WhatsApp Us`, `24-Hour Front Desk`, `Find Our Location`), full-detail WhatsApp stay enquiry form, interactive Google Map, verified landmark distances, and 7 Contact FAQs.
+
+## Public FAQs
+1. Where is Annapurna Resort by PML located in Puri?
+   118, Himmat Singh Park Lane, Backside of Lighthouse, Near Prachi Chowk, Baliapanda Housing Board Colony, Puri, Odisha 752001.
+2. How far is the resort from Puri Sea Beach (Golden Beach)?
+   Approximately 100 to 200 metres—about a 2 to 3-minute walk from the resort.
+3. How far is Shree Jagannath Temple from Annapurna Resort by PML?
+   Roughly 2 km, easily reachable by auto-rickshaw or local cab.
+4. What are the best things to do in Puri?
+   Sunrise walks at Puri Sea Beach and Blue Flag Golden Beach, darshan at Shree Jagannath Temple, visiting Puri Lighthouse, evening strolls at Swargadwar, and day trips to Konark Sun Temple (~35–36 km) or Chilika Lake at Satapada (~45–50 km).
+5. What is the best time to visit Puri?
+   October to March is widely preferred for pleasant coastal weather, sightseeing, and winter birding at Chilika Lake.
+6. How can guests enquire or book a room?
+   Call +91 90318 62064, message via WhatsApp on the website, or submit the stay enquiry form on `/contact`.
+
+## Blog Articles
+- [How to Plan a Relaxing Resort Stay in Puri](https://annapurnaresortbypml.com/blog/how-to-plan-a-relaxing-resort-stay-in-puri) (2026-11-15)
+- [Places to Explore Around Puri](https://annapurnaresortbypml.com/blog/places-to-explore-around-puri) (2026-11-08)
+- [Travel Guide for Visiting Puri, Odisha](https://annapurnaresortbypml.com/blog/travel-guide-for-visiting-puri-odisha) (2026-10-25)
+- [Tips for Planning a Comfortable Family Stay](https://annapurnaresortbypml.com/blog/tips-for-planning-a-comfortable-family-stay) (2026-10-14)
+- [Things to Know Before Booking a Resort in Puri](https://annapurnaresortbypml.com/blog/things-to-know-before-booking-a-resort-in-puri) (2026-10-02)
+- [Sunrise Walks and Evening Calm at Puri Golden Beach](https://annapurnaresortbypml.com/blog/sunrise-walks-and-evening-calm-at-puri-golden-beach) (2026-09-22)

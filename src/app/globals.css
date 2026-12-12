@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+:root {
+  --navy: #12364A;
+  --teal: #347F7A;
+  --white: #FFFDF9;
+  --card: #FFFFFF;
+  --sand: #F5EBDD;
+  --sand-border: #E5D6C0;
+  --coral: #D97852;
+  --jagannath-red: #9E2B25;
+  --slate: #53636A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--navy);
+    background-color: var(--white);
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+    color: var(--navy);
+    background-color: var(--white);
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-cormorant), Georgia, serif;
+    color: var(--navy);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 4.6vw, 4rem);
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+  }
+
+  h3 {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--coral);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+/* Primary & Secondary Button Tokens */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--coral);
+  color: var(--navy);
+  border-radius: 6px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease;
+  cursor: pointer;
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-secondary-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--white);
+  border: 1.5px solid var(--white);
+  border-radius: 6px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    color 0.35s ease;
+  cursor: pointer;
+}
+
+.btn-secondary-light:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-secondary-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--teal);
+  border: 1.5px solid var(--teal);
+  border-radius: 6px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    color 0.35s ease;
+  cursor: pointer;
+}
+
+.btn-secondary-teal:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-red-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--white);
+  color: var(--jagannath-red);
+  border-radius: 6px;
+  padding: 14px 28px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.btn-red-banner:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Standardized Premium Resort Card */
+.resort-card {
+  position: relative;
+  background-color: var(--card);
+  border: 1px solid rgba(229, 214, 192, 0.85);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(18, 54, 74, 0.04),
+    0 6px 16px rgba(18, 54, 74, 0.05),
+    0 16px 32px rgba(18, 54, 74, 0.04);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resort-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(52, 127, 122, 0.55),
+    rgba(229, 214, 192, 0.7),
+    rgba(217, 120, 82, 0.45)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.resort-card img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resort-panel {
+  background-color: var(--card);
+  border: 1px solid rgba(229, 214, 192, 0.85);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 2px rgba(18, 54, 74, 0.04),
+    0 6px 16px rgba(18, 54, 74, 0.05),
+    0 16px 32px rgba(18, 54, 74, 0.04);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 14px rgba(18, 54, 74, 0.12),
+      0 12px 26px rgba(217, 120, 82, 0.34);
+  }
+
+  .btn-secondary-light:hover {
+    background-color: rgba(255, 253, 249, 0.14);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(18, 54, 74, 0.24);
+  }
+
+  .btn-secondary-teal:hover {
+    background-color: var(--teal);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 14px rgba(18, 54, 74, 0.1),
+      0 12px 26px rgba(52, 127, 122, 0.28);
+  }
+
+  .btn-red-banner:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(18, 54, 74, 0.24);
+  }
+
+  .resort-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(52, 127, 122, 0.45);
+    box-shadow:
+      0 4px 10px rgba(18, 54, 74, 0.06),
+      0 14px 28px rgba(18, 54, 74, 0.1),
+      0 24px 48px rgba(52, 127, 122, 0.14);
+  }
+
+  .resort-card:hover::before {
+    opacity: 1;
+  }
+
+  .resort-card:hover img {
+    transform: scale(1.05);
+  }
+}
+}
+
+/* Subtle Hero Ken Burns Zoom (1 -> 1.05 over 8s) */
+@keyframes heroSlideZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.hero-slide-zoom {
+  animation: heroSlideZoom 8s ease-out forwards;
+  will-change: transform;
+}
+
+@keyframes heroDotProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.hero-dot-progress {
+  transform-origin: left center;
+  animation: heroDotProgress 8s linear forwards;
+}
+
+.hero-dot-paused {
+  animation-play-state: paused;
+}
+
+/* Smooth Native <details> Accordion Transition (Progressive Enhancement) */
+@supports (interpolate-size: allow-keywords) {
+  .faq-details {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 0.32s ease, opacity 0.28s ease, content-visibility 0.32s allow-discrete;
+  }
+
+  .faq-details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/* Native <dialog> modal scroll containment & entrance transition */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog {
+  transition: opacity 0.25s ease, transform 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(18, 54, 74, 0.8);
+}
+
+/* Mobile Slide-In Navigation Drawer */
+dialog.mobile-drawer {
+  transform: translateX(100%);
+  opacity: 0;
+  transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), display 0.28s allow-discrete, overlay 0.28s allow-discrete;
+}
+
+dialog.mobile-drawer[open] {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.mobile-drawer[open] {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Mobile-only button & typography refinements (Desktop >= 768px unchanged) */
+@media (max-width: 767px) {
+  .btn-primary,
+  .btn-secondary-light,
+  .btn-secondary-teal,
+  .btn-red-banner {
+    min-height: 46px;
+    padding: 12px 22px;
+    font-size: 0.9375rem;
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 639px) {
+  h1 {
+    font-size: clamp(2.05rem, 8vw, 2.55rem);
+  }
+}
+
+@media (hover: none) {
+  .resort-card:active {
+    transform: scale(0.985);
+  }
+}
+
+/* Respect reduced motion globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-slide-zoom,
+  .hero-dot-progress {
+    animation: none !important;
+  }
+
+  .resort-card:hover,
+  .resort-card:hover img,
+  .btn-primary:hover,
+  .btn-secondary-light:hover,
+  .btn-secondary-teal:hover,
+  .btn-red-banner:hover {
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
