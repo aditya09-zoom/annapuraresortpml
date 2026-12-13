@@ -41,6 +41,8 @@ import {
 import { JsonLd } from "@/components/common/JsonLd";
 import { QuickFactsTable } from "@/components/seo/QuickFactsTable";
 import { RelatedPages } from "@/components/seo/RelatedPages";
+import { RelatedArticles } from "@/components/seo/RelatedArticles";
+import { getRelatedArticlesForTopic } from "@/lib/seo/internalLinks";
 import { KEYWORD_MAP } from "@/data/seo/keywordMap";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
@@ -829,8 +831,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 13. Related Pages */}
-      <RelatedPages currentPath="/about" bgSand={true} />
+      {/* 13. Related Travel Guides & Pages */}
+      <RelatedArticles
+        articles={getRelatedArticlesForTopic(["Stay Planning", "Family Travel", "Local Guide"])}
+        bgSand={true}
+      />
+      <RelatedPages currentPath="/about" bgSand={false} />
 
       {/* 13. Final Booking CTA */}
       <FinalCtaSection

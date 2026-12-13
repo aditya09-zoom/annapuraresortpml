@@ -23,7 +23,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Read practical travel guides, family stay tips, and local Puri insights from Annapurna Resort by PML in Baliapanda, Odisha.",
   path: "/blog",
-  image: "/images/gallery/resort-surroundings.webp",
+  image: "/images/hero/annapurna-hero-3.webp",
   imageAlt: "Morning shoreline at Puri Golden Beach near Annapurna Resort by PML",
   keywords: [blogSeo.primaryKeyword, ...blogSeo.secondaryKeywords],
 });
@@ -50,7 +50,8 @@ export default function BlogPage() {
         eyebrow="Puri Travel Journal"
         title="Travel Guides & Stay Tips"
         description="Helpful insights for planning a relaxing beachside stay, family holiday, or temple visit in Puri, Odisha."
-        imageSrc="/images/gallery/resort-surroundings.webp"
+        imageSrc="/images/hero/annapurna-hero-3.webp"
+        mobileImageSrc="/images/hero/annapurna-hero-3-mobile.webp"
         imageAlt="Morning shoreline at Puri Golden Beach near Annapurna Resort by PML"
         breadcrumbLabel="Blog"
       />

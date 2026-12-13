@@ -1,9 +1,13 @@
 import type { MetadataRoute } from "next";
-import { RESORT_INFO } from "@/data/resort";
-import { ROOM_PRICE_CATEGORIES, ROOM_PRICE_HERO_IMAGE } from "@/data/roomPrices";
+import { RESORT_INFO, STAY_COMFORTS } from "@/data/resort";
+import {
+  ROOM_GALLERY_CATEGORIES,
+  ROOM_PRICE_CATEGORIES,
+  ROOM_PRICE_HERO_IMAGE,
+} from "@/data/roomPrices";
 import { BLOG_POSTS } from "@/data/blog";
 
-const STATIC_SITE_UPDATED_AT = new Date("2026-12-12");
+const STATIC_SITE_UPDATED_AT = new Date("2026-12-13");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = RESORT_INFO.domain;
@@ -16,10 +20,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       `${baseUrl}/images/resort/rooms/9767a278-ce9c-4593-a12b-9700b48818e1.webp`,
       `${baseUrl}/images/resort/rooms/resort-room-01.webp`,
       `${baseUrl}/images/resort/surroundings/resort-beach-view-01.webp`,
+      ...STAY_COMFORTS.map((comfort) => `${baseUrl}${comfort.image}`),
     ],
     "/room-prices": [
       `${baseUrl}${ROOM_PRICE_HERO_IMAGE.src}`,
       ...ROOM_PRICE_CATEGORIES.map((room) => `${baseUrl}${room.image}`),
+      ...ROOM_GALLERY_CATEGORIES.flatMap((cat) =>
+        cat.images.map((img) => `${baseUrl}${img.src}`)
+      ),
     ],
     "/things-to-do-in-puri": [
       `${baseUrl}/images/puri-tourism/puri-hero-desktop.webp`,
@@ -39,10 +47,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       `${baseUrl}/images/resort/surroundings/resort-beach-view-01.webp`,
     ],
     "/blog": [
-      `${baseUrl}/images/gallery/resort-surroundings.webp`,
+      `${baseUrl}/images/hero/annapurna-hero-3.webp`,
       `${baseUrl}/images/direct-booking-banner.webp`,
     ],
-    "/contact": [`${baseUrl}/images/contact/contact-cta.webp`],
+    "/contact": [
+      `${baseUrl}/images/hero/contact-hero-hd.jpg`,
+      `${baseUrl}/images/contact/contact-cta.webp`,
+    ],
   };
 
   const staticRoutes: MetadataRoute.Sitemap = [

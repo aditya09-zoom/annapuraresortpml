@@ -13,6 +13,13 @@ export function buildResortSchema() {
       "Coastal resort and accommodation in Baliapanda Housing Board Colony, Puri, Odisha—a 2 to 3-minute walk from Puri Sea Beach and ~2 km from Sri Jagannath Temple.",
     url: RESORT_INFO.domain,
     telephone: RESORT_INFO.phone.primaryRaw,
+    priceRange: "₹₹",
+    currenciesAccepted: "INR",
+    areaServed: {
+      "@type": "City",
+      name: "Puri",
+    },
+    sameAs: [RESORT_INFO.googleMapsUrl],
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -29,8 +36,9 @@ export function buildResortSchema() {
     ],
     image: [
       `${RESORT_INFO.domain}/images/hero/annapurna-hero-1.webp`,
+      `${RESORT_INFO.domain}/images/hero/room-prices-hero-hd.jpg`,
+      `${RESORT_INFO.domain}/images/hero/contact-hero-hd.jpg`,
       `${RESORT_INFO.domain}/images/resort/exterior/resort-exterior-01.webp`,
-      `${RESORT_INFO.domain}/images/resort/rooms/9767a278-ce9c-4593-a12b-9700b48818e1.webp`,
       `${RESORT_INFO.domain}/images/resort/rooms/resort-room-01.webp`,
       `${RESORT_INFO.domain}/images/resort/surroundings/resort-beach-view-01.webp`,
     ],
@@ -190,9 +198,9 @@ export function buildArticleSchema(post: BlogPost) {
       url: RESORT_INFO.domain,
       logo: {
         "@type": "ImageObject",
-        url: `${RESORT_INFO.domain}/images/hero/annapurna-hero-1.webp`,
-        width: 1344,
-        height: 756,
+        url: `${RESORT_INFO.domain}/apple-icon`,
+        width: 180,
+        height: 180,
       },
     },
   };

@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
-import { getRelatedPages } from "@/data/seo/internalLinkMap";
+import {
+  getRelatedPages,
+  getRemainingSiloPages,
+  RECOMMENDED_TOPIC_LINKS,
+} from "@/data/seo/internalLinkMap";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StaggerContainer, StaggerItem } from "@/components/common/MotionPrimitives";
 
@@ -11,6 +15,10 @@ interface RelatedPagesProps {
 
 export function RelatedPages({ currentPath, bgSand = false }: RelatedPagesProps) {
   const pages = getRelatedPages(currentPath);
+  const additionalPages = getRemainingSiloPages(currentPath);
+  const topicLinks = RECOMMENDED_TOPIC_LINKS.filter(
+    (link) => link.href.split("#")[0] !== currentPath
+  );
 
   return (
     <section
@@ -57,6 +65,35 @@ export function RelatedPages({ currentPath, bgSand = false }: RelatedPagesProps)
             </StaggerItem>
           ))}
         </StaggerContainer>
+
+        {(additionalPages.length > 0 || topicLinks.length > 0) && (
+          <nav
+            aria-label="Recommended pages and local guides"
+            className="mt-8 pt-6 border-t border-[var(--sand-border)] flex flex-wrap items-center justify-center gap-2.5"
+          >
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--teal)] mr-1">
+              Recommended:
+            </span>
+            {additionalPages.map((page) => (
+              <Link
+                key={page.href}
+                href={page.href}
+                className="px-3 py-1.5 rounded-full bg-[var(--white)] border border-[var(--sand-border)] text-xs font-medium text-[var(--navy)] hover:border-[var(--teal)] hover:text-[var(--teal)] transition-colors"
+              >
+                {page.ctaLabel}
+              </Link>
+            ))}
+            {topicLinks.map((topic) => (
+              <Link
+                key={topic.href}
+                href={topic.href}
+                className="px-3 py-1.5 rounded-full bg-[var(--sand)]/70 border border-[var(--sand-border)] text-xs font-medium text-[var(--slate)] hover:border-[var(--teal)] hover:text-[var(--navy)] transition-colors"
+              >
+                {topic.label}
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
     </section>
   );

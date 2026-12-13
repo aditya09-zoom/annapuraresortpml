@@ -47,6 +47,7 @@ export function PageHero({
                   fill
                   priority
                   fetchPriority="high"
+                  quality={90}
                   sizes="100vw"
                   className="object-cover"
                 />
@@ -58,6 +59,7 @@ export function PageHero({
                   fill
                   priority
                   fetchPriority="high"
+                  quality={90}
                   sizes="100vw"
                   className="object-cover"
                 />
@@ -70,6 +72,7 @@ export function PageHero({
               fill
               priority
               fetchPriority="high"
+              quality={90}
               sizes="100vw"
               className="object-cover"
             />

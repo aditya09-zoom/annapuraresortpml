@@ -130,7 +130,19 @@ export default function HomePage() {
                   Quiet Coastal Comfort Moments from Golden Beach
                 </h3>
                 <p className="text-[var(--slate)] text-base leading-relaxed">
-                  Just a two to three-minute walk (100–200 m) from Puri Sea Beach and roughly two kilometres from Sri Jagannath Temple, our property offers clean, comfortable rooms, a 24-hour front desk, and unhurried coastal serenity.
+                  Just a two to three-minute walk (100–200 m) from{" "}
+                  <Link href="/things-to-do-in-puri#places-near-resort" className="text-[var(--teal)] font-medium hover:underline">
+                    Puri Sea Beach
+                  </Link>{" "}
+                  and roughly two kilometres from{" "}
+                  <Link href="/things-to-do-in-puri" className="text-[var(--teal)] font-medium hover:underline">
+                    Sri Jagannath Temple
+                  </Link>
+                  , our property offers{" "}
+                  <Link href="/room-prices" className="text-[var(--teal)] font-medium hover:underline">
+                    clean, comfortable AC &amp; Non-AC rooms
+                  </Link>
+                  , a 24-hour front desk, and unhurried coastal serenity.
                 </p>
 
                 <ul className="space-y-3 pt-2 text-sm text-[var(--navy)] text-left max-w-md mx-auto lg:mx-0">
@@ -230,7 +242,15 @@ export default function HomePage() {
 
                 <div className="space-y-4 text-[var(--slate)] text-base leading-relaxed">
                   <p>
-                    Whether your journey brings you to Puri for sunrise walks along the Bay of Bengal or sacred darshan at Sri Jagannath Temple, {RESORT_INFO.name} provides a welcoming home base away from crowded main roads.
+                    Whether your journey brings you to Puri for sunrise walks along the Bay of Bengal or sacred darshan at Sri Jagannath Temple, {RESORT_INFO.name} provides a welcoming home base away from crowded main roads. Browse our{" "}
+                    <Link href="/gallery" className="text-[var(--teal)] font-medium hover:underline">
+                      resort photo gallery
+                    </Link>{" "}
+                    or{" "}
+                    <Link href="/room-prices" className="text-[var(--teal)] font-medium hover:underline">
+                      room categories &amp; tariffs
+                    </Link>
+                    .
                   </p>
                   <p>
                     Set behind the iconic Puri Lighthouse near Prachi Chowk, our property focuses on honest hospitality—clean, restful rooms supported by round-the-clock front desk care.

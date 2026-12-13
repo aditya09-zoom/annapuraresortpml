@@ -13,7 +13,7 @@
 
 ## Main Pages
 - [Home](https://annapurnaresortbypml.com/): Overview of coastal stays, highlights, verified amenities, room categories preview, gallery preview, Puri sightseeing highlights, nearby landmarks, guest impressions, map, and FAQs.
-- [Room Prices](https://annapurnaresortbypml.com/room-prices): Room categories (Standard Double Bed Room Non AC, Deluxe Double Bed Room AC, Deluxe Double Bed Room AC with Mattress), indicative snapshot reference tariffs, plan comparisons, and direct front-desk enquiry details.
+- [Room Prices](https://annapurnaresortbypml.com/room-prices): Room categories (Standard Double Bed Room Non AC, Deluxe Double Bed Room AC, Deluxe Double Bed Room AC with Mattress), category-wise room photo gallery (including Single Bed Room views), indicative snapshot reference tariffs, plan comparisons, and direct front-desk enquiry details.
 - [Things to Do in Puri](https://annapurnaresortbypml.com/things-to-do-in-puri): Comprehensive Puri tourism and sightseeing guide covering Puri Beach, Blue Flag Golden Beach, Shree Jagannath Temple, Puri Lighthouse, Swargadwar Beach, Gundicha Temple, Konark Sun Temple, Chilika Lake (Satapada), and places near Annapurna Resort.
 - [About](https://annapurnaresortbypml.com/about): Hospitality approach, room essentials, property overview, guest commitments, Puri coastal exploration, and landmark distances.
 - [Gallery](https://annapurnaresortbypml.com/gallery): Photographs of the resort exterior, AC guest rooms, dining room, reception lobby, corridors, and Puri Golden Beach surroundings.

@@ -65,6 +65,21 @@ const ALL_SILO_PAGES: Record<string, RelatedPageLink> = {
   },
 };
 
+export interface RecommendedTopicLink {
+  href: string;
+  label: string;
+}
+
+export const RECOMMENDED_TOPIC_LINKS: readonly RecommendedTopicLink[] = [
+  { href: "/room-prices#deluxe-double-ac", label: "Deluxe AC Rooms in Puri" },
+  { href: "/room-prices#standard-double-non-ac", label: "Non-AC Rooms in Puri" },
+  { href: "/room-prices#room-gallery", label: "Room Photos by Category" },
+  { href: "/things-to-do-in-puri#places-near-resort", label: "Places Near Puri Golden Beach" },
+  { href: "/blog/how-to-plan-a-relaxing-resort-stay-in-puri", label: "Plan a Relaxing Puri Stay" },
+  { href: "/blog/places-to-explore-around-puri", label: "Places to Explore Around Puri" },
+  { href: "/blog/sunrise-walks-and-evening-calm-at-puri-golden-beach", label: "Puri Golden Beach Sunrise Guide" },
+];
+
 export function getRelatedPages(currentPath: string): RelatedPageLink[] {
   const orderMap: Record<string, string[]> = {
     "/about": ["/room-prices", "/things-to-do-in-puri", "/contact"],
@@ -77,4 +92,11 @@ export function getRelatedPages(currentPath: string): RelatedPageLink[] {
 
   const keys = orderMap[currentPath] ?? ["/", "/things-to-do-in-puri", "/contact"];
   return keys.map((key) => ALL_SILO_PAGES[key]).filter(Boolean);
+}
+
+export function getRemainingSiloPages(currentPath: string): RelatedPageLink[] {
+  const featured = new Set(getRelatedPages(currentPath).map((item) => item.href));
+  return Object.values(ALL_SILO_PAGES).filter(
+    (item) => item.href !== currentPath && !featured.has(item.href)
+  );
 }

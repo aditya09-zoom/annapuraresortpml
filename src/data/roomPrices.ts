@@ -110,7 +110,7 @@ export const ROOM_GALLERY_CATEGORIES: readonly RoomGalleryCategory[] = [
 ] as const;
 
 export const ROOM_PRICE_HERO_IMAGE = {
-  src: "/images/resort/rooms/93e2f195-12a2-41d8-97a6-a125562cea49.webp",
+  src: "/images/hero/room-prices-hero-hd.jpg",
   alt: "AC double guest room with upholstered headboard, blue bed runner, and vanity dresser at Annapurna Resort by PML in Puri",
 } as const;
 

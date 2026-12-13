@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { RESORT_INFO } from "@/data/resort";
 
 const QUICK_FACTS = [
@@ -11,19 +12,46 @@ const QUICK_FACTS = [
   },
   {
     label: "Distance to Puri Sea Beach (Golden Beach)",
-    value: "Approximately 100–200 m (2–3 minute walk)",
+    value: (
+      <>
+        Approximately 100–200 m (2–3 minute walk) &mdash;{" "}
+        <Link
+          href="/things-to-do-in-puri#places-near-resort"
+          className="text-[var(--teal)] font-medium hover:underline"
+        >
+          Explore nearby attractions
+        </Link>
+      </>
+    ),
   },
   {
     label: "Distance to Sri Jagannath Temple",
     value: "Approximately 2 km (short auto-rickshaw or cab ride)",
   },
   {
-    label: "Verified Amenities",
-    value: "Wi-Fi, TV, electric kettle, geyser, 24-hour front desk, power backup, CCTV security, in-room dining",
+    label: "Verified Rooms & Amenities",
+    value: (
+      <>
+        <Link
+          href="/room-prices"
+          className="text-[var(--teal)] font-medium hover:underline"
+        >
+          AC &amp; Non-AC rooms
+        </Link>{" "}
+        with Wi-Fi, TV, electric kettle, geyser, 24-hour front desk, power backup, CCTV security, and in-room dining
+      </>
+    ),
   },
   {
     label: "Direct Reservations & Front Desk",
-    value: `${RESORT_INFO.phone.primary} (${RESORT_INFO.hours})`,
+    value: (
+      <Link
+        href="/contact"
+        className="text-[var(--teal)] font-medium hover:underline"
+      >
+        {RESORT_INFO.phone.primary} ({RESORT_INFO.hours})
+      </Link>
+    ),
   },
 ] as const;
 

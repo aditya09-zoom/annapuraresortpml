@@ -165,6 +165,7 @@ export function HomeHero() {
                   priority={idx === 0}
                   fetchPriority={idx === 0 ? "high" : "auto"}
                   loading={imgLoading}
+                  quality={90}
                   sizes="100vw"
                   className="object-cover"
                 />
@@ -184,6 +185,7 @@ export function HomeHero() {
                   priority={idx === 0}
                   fetchPriority={idx === 0 ? "high" : "auto"}
                   loading={imgLoading}
+                  quality={90}
                   sizes="100vw"
                   className="object-cover"
                 />

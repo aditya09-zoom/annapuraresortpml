@@ -8,6 +8,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { JsonLd } from "@/components/common/JsonLd";
 import { RelatedPages } from "@/components/seo/RelatedPages";
+import { RelatedArticles } from "@/components/seo/RelatedArticles";
+import { getRelatedArticlesForTopic } from "@/lib/seo/internalLinks";
 import { KEYWORD_MAP } from "@/data/seo/keywordMap";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
@@ -104,8 +106,12 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* 8. Related Pages */}
-      <RelatedPages currentPath="/gallery" bgSand={true} />
+      {/* 8. Related Travel Guides & Pages */}
+      <RelatedArticles
+        articles={getRelatedArticlesForTopic(["Puri Travel", "Stay Planning"])}
+        bgSand={true}
+      />
+      <RelatedPages currentPath="/gallery" bgSand={false} />
 
       {/* 9. Final CTA */}
       <FinalCtaSection

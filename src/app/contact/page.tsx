@@ -23,6 +23,8 @@ import {
 } from "@/components/common/MotionPrimitives";
 import { JsonLd } from "@/components/common/JsonLd";
 import { RelatedPages } from "@/components/seo/RelatedPages";
+import { RelatedArticles } from "@/components/seo/RelatedArticles";
+import { getRelatedArticlesForTopic } from "@/lib/seo/internalLinks";
 import { KEYWORD_MAP } from "@/data/seo/keywordMap";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import {
@@ -38,8 +40,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Contact Annapurna Resort by PML at 118, Himmat Singh Park Lane, Baliapanda, Puri. Send a WhatsApp stay enquiry, call +91 90318 62064, or open Google Maps directions.",
   path: "/contact",
-  image: "/images/contact/contact-cta.webp",
-  imageAlt: "Dusk courtyard and veranda view of Annapurna Resort by PML in Puri",
+  image: "/images/hero/contact-hero-hd.jpg",
+  imageAlt: "24-hour front desk reception counter and guest lounge at Annapurna Resort by PML in Puri",
   keywords: [contactSeo.primaryKeyword, ...contactSeo.secondaryKeywords],
 });
 
@@ -123,7 +125,7 @@ export default function ContactPage() {
         eyebrow="Get In Touch"
         title="We'd Love to Hear From You"
         description="Have questions about room availability, family stays, or reaching Baliapanda in Puri? Reach our 24-hour front desk directly."
-        imageSrc="/images/resort/rooms/9767a278-ce9c-4593-a12b-9700b48818e1.webp"
+        imageSrc="/images/hero/contact-hero-hd.jpg"
         imageAlt="24-hour front desk reception counter and guest lounge at Annapurna Resort by PML in Puri"
         breadcrumbLabel="Contact Us"
       />
@@ -440,8 +442,12 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* 7. Related Pages */}
-      <RelatedPages currentPath="/contact" bgSand={true} />
+      {/* 7. Related Travel Guides & Pages */}
+      <RelatedArticles
+        articles={getRelatedArticlesForTopic(["Local Guide", "Stay Planning", "Family Travel"])}
+        bgSand={true}
+      />
+      <RelatedPages currentPath="/contact" bgSand={false} />
 
       {/* 8. Contact Final CTA (Using shared Home CTA component with unique Contact image) */}
       <FinalCtaSection

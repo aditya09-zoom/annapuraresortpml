@@ -18,6 +18,8 @@ import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { RelatedPages } from "@/components/seo/RelatedPages";
+import { RelatedArticles } from "@/components/seo/RelatedArticles";
+import { getRelatedArticlesForTopic } from "@/lib/seo/internalLinks";
 import {
   Reveal,
   StaggerContainer,
@@ -646,7 +648,13 @@ export default function RoomPricesPage() {
         </div>
       </section>
 
-      <RelatedPages currentPath="/room-prices" />
+      <RelatedArticles
+        articles={getRelatedArticlesForTopic(["Stay Planning", "Family Travel"])}
+        title="Stay Planning & Room Booking Guides"
+        bgSand={false}
+      />
+
+      <RelatedPages currentPath="/room-prices" bgSand={true} />
 
       {/* Section 7: Final Booking CTA */}
       <FinalCtaSection
