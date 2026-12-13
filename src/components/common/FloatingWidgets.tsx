@@ -2,15 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaBed, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { FaBed, FaPhoneAlt, FaRegCalendarCheck, FaWhatsapp } from "react-icons/fa";
+import { FiHome, FiPhone } from "react-icons/fi";
 import { RESORT_INFO } from "@/data/resort";
 import { trackResortEvent } from "@/lib/seo/analytics";
+import { useBookingModal } from "@/components/common/BookingModalProvider";
 
 export function FloatingWidgets() {
   const pathname = usePathname();
+  const { openBookingModal } = useBookingModal();
   const whatsappUrl = `https://wa.me/${RESORT_INFO.phone.whatsappRaw}?text=${encodeURIComponent(
     RESORT_INFO.whatsappDefaultMessage
   )}`;
+  const isHomeActive = pathname === "/";
   const isRoomsActive = pathname === "/room-prices";
 
   return (
@@ -47,45 +51,75 @@ export function FloatingWidgets() {
         </a>
       </div>
 
-      {/* Mobile-Native Sticky 3-Button Bottom Bar (< 768px only) */}
+      {/* Mobile-Native 5-Tab Bottom Bar with Elevated Center Book Now FAB (< 768px only) */}
       <nav
         aria-label="Mobile quick actions"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[rgba(255,253,249,0.96)] backdrop-blur-md border-t border-[var(--sand-border)] shadow-[0_-6px_22px_rgba(18,54,74,0.12)] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--white)] border-t border-[var(--sand-border)] shadow-[0_-6px_24px_rgba(18,54,74,0.1)] pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       >
-        <div className="grid grid-cols-3 gap-2 max-w-md mx-auto">
-          <a
-            href={`tel:${RESORT_INFO.phone.primaryRaw}`}
-            onClick={() => trackResortEvent("phone_click", { placement: "mobile_bottom_bar" })}
-            aria-label={`Call ${RESORT_INFO.name}`}
-            className="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-2.5 rounded-full bg-[var(--white)] text-[var(--navy)] border border-[var(--sand-border)] text-xs font-semibold whitespace-nowrap shadow-[0_2px_8px_rgba(18,54,74,0.08)] active:scale-[0.97] transition-all"
+        <div className="grid grid-cols-5 items-end max-w-lg mx-auto px-1 pt-2">
+          <Link
+            href="/"
+            aria-current={isHomeActive ? "page" : undefined}
+            className={`flex flex-col items-center justify-center gap-1 min-h-[46px] py-0.5 transition-colors active:scale-95 ${
+              isHomeActive
+                ? "text-[var(--teal)] font-semibold"
+                : "text-[var(--slate)] hover:text-[var(--navy)] font-medium"
+            }`}
           >
-            <FaPhoneAlt className="w-3.5 h-3.5 text-[var(--teal)] shrink-0" aria-hidden="true" />
-            <span>Call</span>
-          </a>
+            <FiHome className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span className="text-[11px] leading-none">Home</span>
+          </Link>
 
           <Link
             href="/room-prices"
-            aria-label="View room prices"
-            className={`inline-flex items-center justify-center gap-1.5 min-h-[46px] px-2.5 rounded-full text-xs font-semibold whitespace-nowrap active:scale-[0.97] transition-all ${
+            aria-current={isRoomsActive ? "page" : undefined}
+            className={`flex flex-col items-center justify-center gap-1 min-h-[46px] py-0.5 transition-colors active:scale-95 ${
               isRoomsActive
-                ? "bg-[var(--teal)] text-[var(--white)] shadow-[0_4px_12px_rgba(52,127,122,0.28)]"
-                : "bg-[var(--navy)] text-[var(--white)] shadow-[0_4px_12px_rgba(18,54,74,0.2)] hover:bg-[var(--teal)]"
+                ? "text-[var(--teal)] font-semibold"
+                : "text-[var(--slate)] hover:text-[var(--navy)] font-medium"
             }`}
           >
-            <FaBed className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Room Prices</span>
+            <FaBed className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span className="text-[11px] leading-none">Rooms</span>
           </Link>
+
+          <button
+            type="button"
+            onClick={() => {
+              trackResortEvent("booking_modal_open", { placement: "mobile_bottom_bar" });
+              openBookingModal();
+            }}
+            aria-label="Book Now"
+            className="flex flex-col items-center justify-end pb-0.5 cursor-pointer group active:scale-95 transition-transform"
+          >
+            <span className="w-13 h-13 -mt-6 rounded-full bg-gradient-to-br from-[var(--navy)] to-[var(--teal)] text-[var(--white)] ring-4 ring-[var(--white)] shadow-[0_6px_18px_rgba(18,54,74,0.28)] flex items-center justify-center group-hover:brightness-110 transition-all">
+              <FaRegCalendarCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
+            </span>
+            <span className="text-[11px] font-semibold text-[var(--navy)] mt-1 leading-none whitespace-nowrap">
+              Book Now
+            </span>
+          </button>
 
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackResortEvent("whatsapp_click", { placement: "mobile_bottom_bar" })}
-            aria-label="Book or enquire on WhatsApp"
-            className="inline-flex items-center justify-center gap-1.5 min-h-[46px] px-2.5 rounded-full bg-[#25D366] text-[var(--white)] text-xs font-semibold whitespace-nowrap shadow-[0_4px_12px_rgba(37,211,102,0.28)] hover:brightness-95 active:scale-[0.97] transition-all"
+            aria-label="Chat on WhatsApp"
+            className="flex flex-col items-center justify-center gap-1 min-h-[46px] py-0.5 text-[#1F9D55] hover:brightness-90 font-medium transition-all active:scale-95"
           >
-            <FaWhatsapp className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>WhatsApp</span>
+            <FaWhatsapp className="w-5 h-5 text-[#25D366] shrink-0" aria-hidden="true" />
+            <span className="text-[11px] leading-none">WhatsApp</span>
+          </a>
+
+          <a
+            href={`tel:${RESORT_INFO.phone.primaryRaw}`}
+            onClick={() => trackResortEvent("phone_click", { placement: "mobile_bottom_bar" })}
+            aria-label={`Call ${RESORT_INFO.name}`}
+            className="flex flex-col items-center justify-center gap-1 min-h-[46px] py-0.5 text-[var(--navy)] hover:text-[var(--teal)] font-medium transition-colors active:scale-95"
+          >
+            <FiPhone className="w-[18px] h-[18px] text-[var(--teal)] shrink-0" aria-hidden="true" />
+            <span className="text-[11px] leading-none">Call</span>
           </a>
         </div>
       </nav>

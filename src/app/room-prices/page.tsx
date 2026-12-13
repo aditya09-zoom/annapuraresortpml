@@ -30,6 +30,7 @@ import {
   CLEARTRIP_SNAPSHOT_META,
   CLEARTRIP_SNAPSHOT_ROWS,
   MAKEMYTRIP_REFERENCE_CATEGORIES,
+  ROOM_GALLERY_CATEGORIES,
   ROOM_PRICE_CATEGORIES,
   ROOM_PRICE_FAQS,
   ROOM_PRICE_HERO_IMAGE,
@@ -283,8 +284,50 @@ export default function RoomPricesPage() {
         </div>
       </section>
 
+      {/* Section 2B: Room Photos by Category */}
+      <section
+        id="room-gallery"
+        className="py-16 sm:py-24 bg-[var(--sand)] border-y border-[var(--sand-border)]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="ROOM PHOTO GALLERY"
+              title="Room Photos by Category"
+              subtitle="Browse guest room photographs organized by category."
+            />
+          </Reveal>
+
+          <div className="space-y-12">
+            {ROOM_GALLERY_CATEGORIES.map((category) => (
+              <div key={category.id} id={category.id} className="space-y-4 sm:space-y-5">
+                <h3 className="font-serif text-xl sm:text-2xl font-medium text-[var(--navy)]">
+                  {category.title}
+                </h3>
+                <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-5">
+                  {category.images.map((image) => (
+                    <StaggerItem key={image.src}>
+                      <div className="resort-card relative aspect-[4/3] overflow-hidden bg-[var(--white)]">
+                        <OptimizedImage
+                          src={image.src}
+                          alt={image.alt}
+                          fill
+                          loading="lazy"
+                          sizes="(max-width: 639px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-500 hover:scale-105"
+                        />
+                      </div>
+                    </StaggerItem>
+                  ))}
+                </StaggerContainer>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Section 3: Compare Room Categories */}
-      <section className="py-16 sm:py-24 bg-[var(--sand)] border-y border-[var(--sand-border)]">
+      <section className="py-16 sm:py-24 bg-[var(--white)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -419,7 +462,7 @@ export default function RoomPricesPage() {
       </section>
 
       {/* Section 4: Booking Plans & Third-Party Snapshot Context */}
-      <section className="py-16 sm:py-24 bg-[var(--white)]">
+      <section className="py-16 sm:py-24 bg-[var(--sand)] border-y border-[var(--sand-border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -535,7 +578,7 @@ export default function RoomPricesPage() {
       </section>
 
       {/* Section 5: Why Book / Enquire Directly */}
-      <section className="py-16 sm:py-24 bg-[var(--sand)] border-y border-[var(--sand-border)]">
+      <section className="py-16 sm:py-24 bg-[var(--white)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -588,7 +631,7 @@ export default function RoomPricesPage() {
       </section>
 
       {/* Section 6: FAQ */}
-      <section className="py-16 sm:py-24 bg-[var(--white)]">
+      <section className="py-16 sm:py-24 bg-[var(--sand)] border-t border-[var(--sand-border)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -603,7 +646,7 @@ export default function RoomPricesPage() {
         </div>
       </section>
 
-      <RelatedPages currentPath="/room-prices" bgSand />
+      <RelatedPages currentPath="/room-prices" />
 
       {/* Section 7: Final Booking CTA */}
       <FinalCtaSection

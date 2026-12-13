@@ -24,14 +24,6 @@ import { useBookingModal } from "@/components/common/BookingModalProvider";
 const NAV_LINKS = [
   { href: "/", label: "Home", icon: FaHome },
   { href: "/about", label: "About", icon: FaInfoCircle },
-  { href: "/gallery", label: "Gallery", icon: FaImages },
-  { href: "/blog", label: "Blog", icon: FaBookOpen },
-  { href: "/contact", label: "Contact", icon: FaPhoneAlt },
-] as const;
-
-const MOBILE_DRAWER_LINKS = [
-  { href: "/", label: "Home", icon: FaHome },
-  { href: "/about", label: "About", icon: FaInfoCircle },
   { href: "/room-prices", label: "Room Prices", icon: FaBed },
   { href: "/gallery", label: "Gallery", icon: FaImages },
   { href: "/things-to-do-in-puri", label: "Things to Do in Puri", icon: FaCompass },
@@ -172,8 +164,8 @@ export function Navbar() {
             </span>
           </Link>
 
-          {/* Center: Uppercase Desktop Navigation Links (Unchanged on Desktop) */}
-          <nav aria-label="Main navigation" className="hidden lg:flex items-center justify-center gap-7 xl:gap-9">
+          {/* Center: Uppercase Desktop Navigation Links */}
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center justify-center gap-4 xl:gap-6">
             {NAV_LINKS.map((item) => {
               const isActive =
                 item.href === "/"
@@ -183,7 +175,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-xs uppercase tracking-[0.16em] font-medium transition-colors duration-200 whitespace-nowrap ${
+                  className={`text-[11px] xl:text-xs uppercase tracking-[0.1em] xl:tracking-[0.14em] font-medium transition-colors duration-200 whitespace-nowrap ${
                     useSolidLightNav
                       ? isActive
                         ? "text-[var(--teal)] underline underline-offset-8 decoration-[var(--coral)] decoration-2"
@@ -300,7 +292,7 @@ export function Navbar() {
 
             {/* Vertical Navigation Links with React Icons & Separators */}
             <nav aria-label="Drawer navigation links" className="px-4 py-3 divide-y divide-[var(--sand-border)] overflow-y-auto">
-              {MOBILE_DRAWER_LINKS.map((item) => {
+              {NAV_LINKS.map((item) => {
                 const Icon = item.icon;
                 const isActive =
                   item.href === "/"

@@ -123,8 +123,8 @@ export default function ContactPage() {
         eyebrow="Get In Touch"
         title="We'd Love to Hear From You"
         description="Have questions about room availability, family stays, or reaching Baliapanda in Puri? Reach our 24-hour front desk directly."
-        imageSrc="/images/hero-resort-desktop.webp"
-        imageAlt="Coastal architecture and palm-lined courtyard at Annapurna Resort by PML in Baliapanda, Puri"
+        imageSrc="/images/resort/rooms/9767a278-ce9c-4593-a12b-9700b48818e1.webp"
+        imageAlt="24-hour front desk reception counter and guest lounge at Annapurna Resort by PML in Puri"
         breadcrumbLabel="Contact Us"
       />
 

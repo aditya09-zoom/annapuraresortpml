@@ -125,7 +125,7 @@ export function HomeHero() {
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
-      className="relative min-h-[92svh] lg:min-h-[100svh] flex flex-col justify-center items-center pt-20 pb-20 overflow-hidden bg-[var(--navy)] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--coral)]"
+      className="relative min-h-[92svh] lg:min-h-[100svh] flex flex-col justify-center items-center md:pt-20 md:pb-20 overflow-hidden bg-[var(--navy)] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--coral)]"
     >
       {/* Background Slides with Parallax & Active 8s Zoom */}
       <div
@@ -212,28 +212,30 @@ export function HomeHero() {
         <FaChevronRight className="w-4 h-4" aria-hidden="true" />
       </button>
 
-      {/* Centered Editorial Hero Content (Directly over hero photography, no dark card box) */}
-      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-12 text-center">
-        <HeroSequence delay={0.05}>
-          <p className="text-xs sm:text-sm uppercase tracking-[0.28em] text-[var(--white)] font-semibold mb-5 drop-shadow-[0_2px_8px_rgba(18,54,74,0.85)]">
-            WELCOME TO ANNAPURNA RESORT
-          </p>
-        </HeroSequence>
+      {/* Centered Editorial Hero Content (Hidden visually on mobile so image displays clearly) */}
+      <div className="sr-only md:not-sr-only w-full">
+        <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-12 text-center">
+          <HeroSequence delay={0.05}>
+            <p className="text-xs sm:text-sm uppercase tracking-[0.28em] text-[var(--white)] font-semibold mb-5 drop-shadow-[0_2px_8px_rgba(18,54,74,0.85)]">
+              WELCOME TO ANNAPURNA RESORT
+            </p>
+          </HeroSequence>
 
-        <HeroSequence delay={0.18}>
-          <h1 className="font-semibold text-[var(--white)] leading-[1.12] max-w-3xl mx-auto drop-shadow-[0_3px_14px_rgba(18,54,74,0.85)]">
-            A Relaxing Escape &amp;{" "}
-            <span className="italic font-medium text-[var(--sand)] block sm:inline">
-              Comfortable Stay
-            </span>
-          </h1>
-        </HeroSequence>
+          <HeroSequence delay={0.18}>
+            <h1 className="font-semibold text-[var(--white)] leading-[1.12] max-w-3xl mx-auto drop-shadow-[0_3px_14px_rgba(18,54,74,0.85)]">
+              A Relaxing Escape &amp;{" "}
+              <span className="italic font-medium text-[var(--sand)] block sm:inline">
+                Comfortable Stay
+              </span>
+            </h1>
+          </HeroSequence>
 
-        <HeroSequence delay={0.3}>
-          <p className="mt-6 text-base sm:text-lg lg:text-xl text-[var(--white)] max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(18,54,74,0.9)]">
-            Experience warm hospitality, comfortable accommodation and memorable moments at Annapurna Resort by PML.
-          </p>
-        </HeroSequence>
+          <HeroSequence delay={0.3}>
+            <p className="mt-6 text-base sm:text-lg lg:text-xl text-[var(--white)] max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(18,54,74,0.9)]">
+              Experience warm hospitality, comfortable accommodation and memorable moments at Annapurna Resort by PML.
+            </p>
+          </HeroSequence>
+        </div>
       </div>
     </section>
   );

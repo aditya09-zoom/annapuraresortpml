@@ -3,7 +3,6 @@ import Link from "next/link";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import {
   FaArrowRight,
-  FaBed,
   FaCheckCircle,
   FaClock,
   FaCompass,
@@ -12,10 +11,8 @@ import {
   FaHome,
   FaMapMarkerAlt,
   FaShieldAlt,
-  FaTv,
   FaUmbrellaBeach,
   FaUserFriends,
-  FaUtensils,
   FaWifi,
 } from "react-icons/fa";
 import {
@@ -69,15 +66,6 @@ const HIGHLIGHT_ICONS = {
   home: FaHome,
   compass: FaCompass,
   wifi: FaWifi,
-  shield: FaShieldAlt,
-};
-
-const COMFORT_ICONS = {
-  bed: FaBed,
-  tv: FaTv,
-  wifi: FaWifi,
-  clock: FaClock,
-  dining: FaUtensils,
   shield: FaShieldAlt,
 };
 
@@ -312,16 +300,6 @@ export default function HomePage() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-[rgba(18,54,74,0.82)] px-5 py-3.5 flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--sand)]">
-                        Warm Hospitality
-                      </p>
-                      <p className="font-[family-name:var(--font-cormorant)] text-xl font-semibold text-[var(--white)]">
-                        24-Hour Front Desk &amp; Guest Lounge
-                      </p>
-                    </div>
-                  </div>
                 </div>
 
                 {/* Supporting Frame 1: Genuine AC Guest Room */}
@@ -334,11 +312,6 @@ export default function HomePage() {
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-[rgba(18,54,74,0.82)] px-4 py-2.5">
-                    <p className="text-xs font-medium text-[var(--white)]">
-                      Clean AC Guest Rooms
-                    </p>
-                  </div>
                 </div>
 
                 {/* Supporting Frame 2: Genuine Golden Beach View */}
@@ -351,11 +324,6 @@ export default function HomePage() {
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-[rgba(18,54,74,0.82)] px-4 py-2.5">
-                    <p className="text-xs font-medium text-[var(--white)]">
-                      Puri Golden Beach View
-                    </p>
-                  </div>
                 </div>
               </div>
             </Reveal>
@@ -379,29 +347,33 @@ export default function HomePage() {
           />
 
           <StaggerContainer className="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
-            {STAY_COMFORTS.map((comfort) => {
-              const Icon = COMFORT_ICONS[comfort.icon];
-              return (
-                <StaggerItem key={comfort.title} className="h-full">
-                  <div className="resort-card p-4 sm:p-7 h-full flex flex-col group">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
-                      <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-[6px] bg-[var(--sand)] border border-[var(--sand-border)] flex items-center justify-center text-[var(--teal)] group-hover:bg-[var(--teal)] group-hover:text-[var(--white)] group-hover:border-[var(--teal)] transition-colors duration-300">
-                        <Icon className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
-                      </div>
-                      <span className="px-2 py-0.5 sm:px-2.5 rounded-[4px] bg-[var(--sand)] border border-[var(--sand-border)] text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[var(--teal)]">
-                        {comfort.tag}
-                      </span>
-                    </div>
-                    <h3 className="text-base sm:text-[clamp(1.35rem,2vw,1.75rem)] font-semibold text-[var(--navy)]">
+            {STAY_COMFORTS.map((comfort) => (
+              <StaggerItem key={comfort.title} className="h-full">
+                <div className="resort-card overflow-hidden h-full flex flex-col group">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--sand)]">
+                    <OptimizedImage
+                      src={comfort.image}
+                      alt={comfort.imageAlt}
+                      fill
+                      loading="lazy"
+                      sizes="(max-width: 1023px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-3.5 sm:p-6 flex-1 flex flex-col">
+                    <span className="self-start inline-block px-2 py-0.5 sm:px-2.5 rounded-[4px] bg-[var(--sand)] border border-[var(--sand-border)] text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-[var(--teal)]">
+                      {comfort.tag}
+                    </span>
+                    <h3 className="text-base sm:text-[clamp(1.35rem,2vw,1.75rem)] font-semibold text-[var(--navy)] mt-2.5">
                       {comfort.title}
                     </h3>
-                    <p className="mt-2 sm:mt-2.5 text-xs sm:text-sm text-[var(--slate)] leading-relaxed flex-1">
+                    <p className="mt-2 text-xs sm:text-sm text-[var(--slate)] leading-relaxed flex-1">
                       {comfort.description}
                     </p>
                   </div>
-                </StaggerItem>
-              );
-            })}
+                </div>
+              </StaggerItem>
+            ))}
           </StaggerContainer>
 
           <div className="mt-12 text-center">

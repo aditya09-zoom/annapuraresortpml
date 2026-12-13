@@ -23,9 +23,95 @@ export interface CleartripSnapshotRow {
   readonly taxesAndFees: string;
 }
 
+export interface RoomGalleryImage {
+  readonly src: string;
+  readonly alt: string;
+}
+
+export interface RoomGalleryCategory {
+  readonly id: string;
+  readonly title: string;
+  readonly images: readonly RoomGalleryImage[];
+}
+
+export const ROOM_GALLERY_CATEGORIES: readonly RoomGalleryCategory[] = [
+  {
+    id: "deluxe-double-ac-gallery",
+    title: "Deluxe Double Bed Room (AC)",
+    images: [
+      {
+        src: "/images/resort/rooms/resort-room-01.webp",
+        alt: "Clean AC double guest room interior at Annapurna Resort by PML",
+      },
+      {
+        src: "/images/resort/rooms/93e2f195-12a2-41d8-97a6-a125562cea49.webp",
+        alt: "Front view of AC double guest room with upholstered headboard and vanity dresser",
+      },
+      {
+        src: "/images/resort/rooms/c49e6a9e-1779-462a-810b-9f301762ce6c.webp",
+        alt: "AC guest room interior showing flat-screen TV, curtained window, and double bed",
+      },
+    ],
+  },
+  {
+    id: "deluxe-double-ac-mattress-gallery",
+    title: "Deluxe Double Bed Room AC with Mattress",
+    images: [
+      {
+        src: "/images/resort/rooms/030e08d6-c106-468e-9ef0-8f99b4c0daf0.webp",
+        alt: "AC double guest room with wall-mounted television, dressing mirror, and blue bed runner",
+      },
+      {
+        src: "/images/resort/rooms/a0af7af9-9880-481d-acbd-aeaa43dc7df7.webp",
+        alt: "AC bedroom with teal bed runner, open window, dressing mirror, and seating",
+      },
+      {
+        src: "/images/resort/rooms/d666de4d-96c0-4802-bf24-bc6a411f942a.webp",
+        alt: "Guest bedroom with teal bed runner, ottoman bench, and draped window curtains",
+      },
+    ],
+  },
+  {
+    id: "standard-double-non-ac-gallery",
+    title: "Standard Double Bed Room (Non AC)",
+    images: [
+      {
+        src: "/images/resort/rooms/202008141231082860-b86c03f4-3dc0-440c-85f6-f9dad5b05213.webp",
+        alt: "Guest bedroom with double bed, cushioned lounge settee sofa, and dressing mirror",
+      },
+      {
+        src: "/images/resort/rooms/dfff0a42-be1d-4913-8a6f-bf678dfdf78f.webp",
+        alt: "Sunlit guest room with pillows, glass coffee table, and coastal window view",
+      },
+      {
+        src: "/images/gallery/resort-interior.webp",
+        alt: "Guest room interior seating and comfort atmosphere at Annapurna Resort by PML",
+      },
+    ],
+  },
+  {
+    id: "single-bed-gallery",
+    title: "Single Bed Room",
+    images: [
+      {
+        src: "/images/rooms/single-bed-1.jpg",
+        alt: "Single bed guest room with crisp white linens, bedside lamp, and wall-mounted TV",
+      },
+      {
+        src: "/images/rooms/single-bed-2.jpg",
+        alt: "Single bed coastal room with AC unit, teak desk, electric kettle, and dressing mirror",
+      },
+      {
+        src: "/images/rooms/single-bed-3.jpg",
+        alt: "Sunlit single bed room with wooden ceiling rafters, armchair, and palm-view window",
+      },
+    ],
+  },
+] as const;
+
 export const ROOM_PRICE_HERO_IMAGE = {
-  src: "/images/gallery/resort-interior.webp",
-  alt: "Clean comfortable guest room interior at Annapurna Resort by PML in Puri",
+  src: "/images/resort/rooms/93e2f195-12a2-41d8-97a6-a125562cea49.webp",
+  alt: "AC double guest room with upholstered headboard, blue bed runner, and vanity dresser at Annapurna Resort by PML in Puri",
 } as const;
 
 export const ROOM_PRICE_CTA_IMAGE = {

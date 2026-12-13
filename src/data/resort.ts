@@ -106,42 +106,54 @@ export const STAY_COMFORTS = [
     title: "AC & Non-AC Stay Options",
     description:
       "Clean, practical guest rooms suited for couples, solo travellers, and families visiting Puri.",
-    icon: "bed",
+    image: "/images/facilities/ac-non-ac-rooms.jpg",
+    imageAlt:
+      "Bright coastal guest bedroom with split AC, crisp white bedding, and teak wood furniture at Annapurna Resort by PML",
   },
   {
     tag: "In-Room",
     title: "TV, Kettle & Geyser",
     description:
       "Everyday room essentials including television, electric kettle, and hot-water geyser.",
-    icon: "tv",
+    image: "/images/facilities/tv-kettle-geyser.jpg",
+    imageAlt:
+      "Wall-mounted flat-screen TV above a teak console with electric kettle and ceramic teacups in a guest room",
   },
   {
     tag: "Connectivity",
     title: "Complimentary Wi-Fi",
     description:
       "Stay connected during your coastal holiday or temple pilgrimage in Baliapanda.",
-    icon: "wifi",
+    image: "/images/facilities/complimentary-wifi.jpg",
+    imageAlt:
+      "Sunlit coastal resort room desk with laptop, tea mug, and dual-band Wi-Fi router on a wooden shelf",
   },
   {
     tag: "Service",
     title: "24-Hour Front Desk",
     description:
       "Round-the-clock lobby support for late arrivals, early check-ins, and travel queries.",
-    icon: "clock",
+    image: "/images/facilities/front-desk-24hr.jpg",
+    imageAlt:
+      "Welcoming coastal resort reception counter with smiling front-desk attendant ready for 24-hour guest support",
   },
   {
     tag: "Dining",
     title: "Food & In-Room Dining",
     description:
       "Convenient meal availability and attentive room service after beach or temple outings.",
-    icon: "dining",
+    image: "/images/facilities/in-room-dining.jpg",
+    imageAlt:
+      "Freshly prepared Indian in-room dining meal served on a wooden tray inside a sunlit guest room",
   },
   {
     tag: "Safety",
     title: "Power Backup & CCTV",
     description:
       "Dependable power backup and common-area CCTV surveillance for peace of mind.",
-    icon: "shield",
+    image: "/images/facilities/power-backup-cctv.jpg",
+    imageAlt:
+      "Well-lit resort corridor at twilight with warm wall lighting and discreet ceiling CCTV security camera",
   },
 ] as const;
 
