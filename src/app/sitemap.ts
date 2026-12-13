@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticImages: Record<string, string[]> = {
     "": [
-      `${baseUrl}/images/hero/annapurna-hero-1.webp`,
+      `${baseUrl}/images/hero/anupurna-facade-desktop.webp`,
       `${baseUrl}/images/hero/annapurna-hero-2.webp`,
       `${baseUrl}/images/hero/annapurna-hero-3.webp`,
       `${baseUrl}/images/resort/rooms/9767a278-ce9c-4593-a12b-9700b48818e1.webp`,

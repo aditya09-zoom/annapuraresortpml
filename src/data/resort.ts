@@ -46,10 +46,10 @@ export interface HeroSlide {
 export const HERO_SLIDES: readonly HeroSlide[] = [
   {
     id: "exterior",
-    desktopSrc: "/images/hero/annapurna-hero-1.webp",
-    mobileSrc: "/images/hero/annapurna-hero-1-mobile.webp",
-    alt: "Twilight courtyard and coastal facade at Annapurna Resort by PML in Baliapanda, Puri",
-    label: "Resort Exterior & Courtyard",
+    desktopSrc: "/images/hero/anupurna-facade-desktop.webp",
+    mobileSrc: "/images/hero/anupurna-facade-mobile.jpg",
+    alt: "Symmetrical exterior facade and entrance of Annapurna Resort by PML in Baliapanda, Puri",
+    label: "Annapurna Resort Exterior Facade",
   },
   {
     id: "rooms",

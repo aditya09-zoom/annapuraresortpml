@@ -116,23 +116,6 @@ export function Footer() {
             </div>
           </div>
         </div>
-
-        {/* 5. Copyright & Credit */}
-        <div className="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-[rgba(229,214,192,0.2)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-2.5 lg:gap-4 text-left text-xs text-[var(--sand)] opacity-85">
-          <p>&copy; {new Date().getFullYear()} {RESORT_INFO.name}. All rights reserved.</p>
-          <p>Baliapanda Housing Board Colony, Puri, Odisha 752001</p>
-          <p>
-            Design And Developed By -{" "}
-            <a
-              href="https://www.zoomdigital.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[var(--white)] hover:text-[var(--coral)] underline underline-offset-4 transition-colors"
-            >
-              Zoom Digital
-            </a>
-          </p>
-        </div>
       </div>
     </footer>
   );

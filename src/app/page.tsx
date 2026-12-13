@@ -55,8 +55,8 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Discover comfort and warm hospitality at Annapurna Resort by PML in Baliapanda, Puri, Odisha—a 2–3 minute walk from Puri Sea Beach and ~2 km from Sri Jagannath Temple.",
   path: "/",
-  image: "/images/hero/annapurna-hero-1.webp",
-  imageAlt: "Annapurna Resort by PML twilight courtyard in Baliapanda, Puri",
+  image: "/images/hero/anupurna-facade-desktop.webp",
+  imageAlt: "Symmetrical exterior facade and entrance of Annapurna Resort by PML in Baliapanda, Puri",
   keywords: [homeSeo.primaryKeyword, ...homeSeo.secondaryKeywords],
 });
 
