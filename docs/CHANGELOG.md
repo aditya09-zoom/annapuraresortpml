@@ -1,5 +1,10 @@
 # Changelog — Annapurna Resort by PML
 
+## 2026-12-14 — Google Site Verification & Google Tag Manager Integration
+### Updated
+- Added Google Search Console verification meta tag (`IO8UM7vRfbZ0U8HSZlBMxb3MbjMG2GtoHrchTHaFO3I`) and Google Tag Manager (`GTM-MDMTW9ZF`) + `dataLayer`/`gtag` scripts directly inside `src/app/layout.tsx` (and `index.html`) across all routes.
+- Removed `.env.example` and environment variable indirection so tags are embedded directly.
+
 ## 2026-12-11 — Homepage UI Redesign & Component Polish
 ### Added
 - Created `src/components/sections/HomeGalleryPreview.tsx` providing an interactive asymmetric gallery preview on the homepage with a native `<dialog>` lightbox (keyboard Left/Right/Escape, backdrop click, and link to `/gallery`).

@@ -6,7 +6,6 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWidgets } from "@/components/common/FloatingWidgets";
 import { BookingModalProvider } from "@/components/common/BookingModalProvider";
 import { JsonLd } from "@/components/common/JsonLd";
-import { Analytics } from "@/components/seo/Analytics";
 import { RESORT_INFO } from "@/data/resort";
 import { buildResortSchema, buildWebSiteSchema } from "@/lib/seo/schema";
 
@@ -23,9 +22,6 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
-
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
-const bingVerification = process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(RESORT_INFO.domain),
@@ -62,14 +58,9 @@ export const metadata: Metadata = {
       "Warm hospitality and peaceful coastal stays steps from Puri Sea Beach and ~2 km from Sri Jagannath Temple.",
     images: ["/images/hero/anupurna-facade-desktop.webp"],
   },
-  ...(googleVerification || bingVerification
-    ? {
-        verification: {
-          ...(googleVerification ? { google: googleVerification } : {}),
-          ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
-        },
-      }
-    : {}),
+  verification: {
+    google: "IO8UM7vRfbZ0U8HSZlBMxb3MbjMG2GtoHrchTHaFO3I",
+  },
   robots: {
     index: true,
     follow: true,
@@ -93,8 +84,20 @@ export default function RootLayout({
 
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
+      <head>
+        <script
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-MDMTW9ZF"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());`,
+          }}
+        />
+      </head>
       <body className="antialiased min-h-screen flex flex-col">
-        <Analytics />
         <JsonLd data={[resortSchema, websiteSchema]} />
         <BookingModalProvider>
           <Navbar />

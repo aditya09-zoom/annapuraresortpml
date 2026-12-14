@@ -23,11 +23,9 @@ Centralized builders in `src/lib/seo/schema.ts` rendered via `src/components/com
 - **GEO (`public/llms.txt` & `public/llms-full.txt`):** Standardized public Markdown summaries synced with `RESORT_INFO`, active pages, verified amenities, landmarks, FAQs, and `BLOG_POSTS` (with zero fabricated claims or private credentials).
 - **Internal Linking Silos (`internalLinkMap.ts` & `RelatedPages.tsx`):** Cross-links core pages cleanly before `FinalCtaSection` and adds contextual internal links inside every blog detail article.
 
-## 4. Analytics & Search Console Setup (`.env.example`)
-Optional public environment variables supported in `layout.tsx` and `src/components/seo/Analytics.tsx`:
-- `NEXT_PUBLIC_GA_MEASUREMENT_ID` (GA4)
-- `NEXT_PUBLIC_GTM_ID` (Google Tag Manager)
-- `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (Google Search Console HTML meta tag)
-- `NEXT_PUBLIC_BING_VERIFICATION` (Bing Webmaster Tools `msvalidate.01` meta tag)
+## 4. Analytics & Search Console Setup
+Configured directly in `src/app/layout.tsx`:
+- Google Search Console HTML verification meta tag: `IO8UM7vRfbZ0U8HSZlBMxb3MbjMG2GtoHrchTHaFO3I`
+- Google Tag Manager (`GTM-MDMTW9ZF`) and `dataLayer`/`gtag` initialization scripts inside `<head>`
 
 Non-PII conversion events (`phone_click`, `whatsapp_click`, `enquiry_submit`) are wired in `src/lib/seo/analytics.ts`.
