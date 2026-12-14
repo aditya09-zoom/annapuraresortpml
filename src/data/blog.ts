@@ -7,6 +7,8 @@ export interface BlogPost {
   readTime: string;
   featuredImage: string;
   featuredImageAlt: string;
+  ctaImage: string;
+  ctaImageAlt: string;
   featured?: boolean;
   sections: {
     heading: string;
@@ -25,6 +27,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "5 min read",
     featuredImage: "/images/gallery/resort-exterior.webp",
     featuredImageAlt: "Annapurna Resort by PML coastal courtyard in Baliapanda, Puri",
+    ctaImage: "/images/cta/blog-plan-stay-cta.webp",
+    ctaImageAlt: "Private coastal resort balcony overlooking coconut palms and the Bay of Bengal in morning light",
     featured: true,
     sections: [
       {
@@ -54,6 +58,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "6 min read",
     featuredImage: "/images/gallery/resort-surroundings.webp",
     featuredImageAlt: "Golden Beach shoreline near Annapurna Resort by PML in Puri",
+    ctaImage: "/images/cta/blog-explore-puri-cta.webp",
+    ctaImageAlt: "Scenic Puri–Konark coastal drive lined with palm trees and sparkling Bay of Bengal waves at golden hour",
     sections: [
       {
         heading: "Puri Sea Beach & Golden Beach",
@@ -82,6 +88,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "5 min read",
     featuredImage: "/images/gallery/resort-property.webp",
     featuredImageAlt: "Resort courtyard pathway at Annapurna Resort by PML in Puri",
+    ctaImage: "/images/cta/blog-travel-guide-cta.webp",
+    ctaImageAlt: "Sunlit Puri coastal promenade with sandstone pillar lamps, palm trees, and calm ocean horizon",
     sections: [
       {
         heading: "Getting Around Puri",
@@ -110,6 +118,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     featuredImage: "/images/gallery/resort-interior.webp",
     featuredImageAlt: "Comfortable family-friendly guest room at Annapurna Resort by PML",
+    ctaImage: "/images/cta/blog-family-stay-cta.webp",
+    ctaImageAlt: "Spacious sunlit family resort suite lounge opening onto a palm-lined private lawn",
     sections: [
       {
         heading: "Prioritise Walking Distance to the Beach",
@@ -138,6 +148,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     featuredImage: "/images/resort-cta.webp",
     featuredImageAlt: "Evening view of Annapurna Resort by PML near Puri Golden Beach",
+    ctaImage: "/images/cta/blog-booking-tips-cta.webp",
+    ctaImageAlt: "Boutique coastal resort reception desk with warm wooden paneling and sunlit courtyard view",
     sections: [
       {
         heading: "Verify Exact Beach & Temple Distances",
@@ -166,6 +178,8 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     featuredImage: "/images/hero-resort-desktop.webp",
     featuredImageAlt: "Palm courtyard at Annapurna Resort by PML steps from Puri Golden Beach",
+    ctaImage: "/images/cta/blog-golden-beach-cta.webp",
+    ctaImageAlt: "Serene sunrise over Puri Golden Beach with gentle Bay of Bengal waves reflecting warm sky light",
     sections: [
       {
         heading: "Step Onto the Sand in Minutes",

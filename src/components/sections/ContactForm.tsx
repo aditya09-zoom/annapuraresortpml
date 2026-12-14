@@ -238,12 +238,12 @@ export function ContactForm() {
   };
 
   const inputBaseClass =
-    "w-full min-h-[48px] px-4 py-2.5 rounded-[10px] bg-[var(--white)] border text-base text-[var(--navy)] placeholder:text-[var(--slate)]/70 transition-colors duration-200 focus:outline-2 focus:outline-[var(--teal)] focus:border-[var(--teal)]";
+    "w-full min-h-[48px] px-4 py-2.5 rounded-[10px] bg-[var(--card)] border text-base text-[var(--slate)] placeholder:text-[var(--muted)] transition-colors duration-200 focus:outline-2 focus:outline-[var(--teal)] focus:border-[var(--teal)]";
 
   const getFieldClass = (field: ValidatedField) =>
     `${inputBaseClass} ${
       errors[field]
-        ? "border-[var(--jagannath-red)] bg-[rgba(158,43,37,0.03)]"
+        ? "border-[var(--jagannath-red)] bg-[rgba(200,55,45,0.04)]"
         : "border-[var(--sand-border)] hover:border-[var(--teal)]/60"
     }`;
 
@@ -289,7 +289,7 @@ export function ContactForm() {
       {formError && (
         <div
           role="alert"
-          className="p-4 rounded-[10px] bg-[rgba(158,43,37,0.08)] border border-[var(--jagannath-red)] text-sm text-[var(--jagannath-red)] font-medium flex items-start gap-2.5"
+          className="p-4 rounded-[10px] bg-[rgba(200,55,45,0.08)] border border-[var(--jagannath-red)] text-sm text-[var(--jagannath-red)] font-medium flex items-start gap-2.5"
         >
           <FaExclamationCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{formError}</span>
@@ -300,7 +300,7 @@ export function ContactForm() {
         <div
           role="status"
           aria-live="polite"
-          className="p-4 sm:p-5 rounded-[12px] bg-[rgba(52,127,122,0.1)] border border-[var(--teal)] text-sm text-[var(--navy)] space-y-3"
+          className="p-4 sm:p-5 rounded-[12px] bg-[rgba(15,76,92,0.08)] border border-[var(--teal)] text-sm text-[var(--navy)] space-y-3"
         >
           <div className="flex items-start gap-2.5">
             <FaCheckCircle className="w-5 h-5 text-[var(--teal)] shrink-0 mt-0.5" aria-hidden="true" />

@@ -111,8 +111,8 @@ export function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-300 ${
           useSolidLightNav
-            ? "bg-[rgba(255,253,249,0.96)] backdrop-blur-md shadow-sm border-b border-[var(--sand-border)]"
-            : "bg-[rgba(18,54,74,0.28)] backdrop-blur-[2px] border-b border-[rgba(229,214,192,0.24)]"
+            ? "bg-[rgba(250,245,236,0.96)] backdrop-blur-md shadow-sm border-b border-[var(--sand-border)]"
+            : "bg-[rgba(15,76,92,0.36)] backdrop-blur-[2px] border-b border-[rgba(228,241,242,0.24)]"
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4 sm:gap-6">
@@ -216,7 +216,7 @@ export function Navbar() {
               className={`lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl transition-colors duration-200 cursor-pointer active:scale-95 ${
                 useSolidLightNav
                   ? "text-[var(--navy)] bg-[var(--sand)]/55 border border-[var(--sand-border)] hover:bg-[var(--sand)]"
-                  : "text-[var(--white)] bg-[rgba(18,54,74,0.42)] border border-[rgba(245,235,221,0.3)] hover:bg-[rgba(18,54,74,0.65)]"
+                  : "text-[var(--white)] bg-[rgba(15,76,92,0.48)] border border-[rgba(228,241,242,0.35)] hover:bg-[rgba(15,76,92,0.72)]"
               }`}
             >
               {drawerOpen ? (

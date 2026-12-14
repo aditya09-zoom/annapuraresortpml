@@ -298,9 +298,9 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
   };
 
   const inputClass = (field?: ValidatedField) =>
-    `w-full min-h-[42px] px-3 py-2 rounded-[9px] bg-[var(--white)] border text-sm text-[var(--navy)] placeholder:text-[var(--slate)]/70 transition-colors focus:outline-2 focus:outline-[var(--teal)] focus:border-[var(--teal)] ${
+    `w-full min-h-[42px] px-3 py-2 rounded-[9px] bg-[var(--card)] border text-sm text-[var(--slate)] placeholder:text-[var(--muted)] transition-colors focus:outline-2 focus:outline-[var(--teal)] focus:border-[var(--teal)] ${
       field && errors[field]
-        ? "border-[var(--jagannath-red)] bg-[rgba(158,43,37,0.03)]"
+        ? "border-[var(--jagannath-red)] bg-[rgba(200,55,45,0.04)]"
         : "border-[var(--sand-border)] hover:border-[var(--teal)]/60"
     }`;
 
@@ -363,7 +363,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
           {formError && (
             <div
               role="alert"
-              className="px-3 py-2.5 rounded-[9px] bg-[rgba(158,43,37,0.08)] border border-[var(--jagannath-red)] text-xs text-[var(--jagannath-red)] font-medium flex items-center gap-2"
+              className="px-3 py-2.5 rounded-[9px] bg-[rgba(200,55,45,0.08)] border border-[var(--jagannath-red)] text-xs text-[var(--jagannath-red)] font-medium flex items-center gap-2"
             >
               <FaExclamationCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span>{formError}</span>
@@ -373,7 +373,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
           {submittedUrl && (
             <div
               role="status"
-              className="p-3 rounded-[9px] bg-[rgba(52,127,122,0.1)] border border-[var(--teal)] text-xs text-[var(--navy)] space-y-2"
+              className="p-3 rounded-[9px] bg-[rgba(15,76,92,0.08)] border border-[var(--teal)] text-xs text-[var(--navy)] space-y-2"
             >
               <div className="flex items-start gap-2">
                 <FaCheckCircle className="w-4 h-4 text-[var(--teal)] shrink-0 mt-0.5" aria-hidden="true" />

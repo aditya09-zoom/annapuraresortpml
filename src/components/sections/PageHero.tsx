@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { HeroSequence } from "@/components/common/MotionPrimitives";
+import { BookingTriggerButton } from "@/components/common/BookingTriggerButton";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -23,7 +24,6 @@ export function PageHero({
   mobileImageSrc,
   imageAlt,
   compact = false,
-  overlay = "gradient",
 }: PageHeroProps) {
   return (
     <section
@@ -78,14 +78,6 @@ export function PageHero({
             />
           )}
         </div>
-        <div
-          className={`hidden md:block absolute inset-0 ${
-            overlay === "solid"
-              ? "bg-[rgba(18,54,74,0.68)]"
-              : "bg-gradient-to-b from-[rgba(18,54,74,0.34)] via-[rgba(18,54,74,0.22)] to-[rgba(18,54,74,0.36)]"
-          }`}
-          aria-hidden="true"
-        />
       </div>
 
       {/* Centered Editorial Hero Content (Hidden visually on mobile so image displays clearly) */}
@@ -96,21 +88,29 @@ export function PageHero({
           }`}
         >
           <HeroSequence delay={0.05}>
-            <p className="text-xs sm:text-sm uppercase tracking-[0.28em] text-[var(--white)] font-semibold mb-5 drop-shadow-[0_2px_8px_rgba(18,54,74,0.85)]">
+            <p className="text-xs sm:text-sm uppercase tracking-[0.28em] text-white font-semibold mb-5 drop-shadow-[0_2px_8px_rgba(15,76,92,0.9)]">
               {eyebrow}
             </p>
           </HeroSequence>
 
           <HeroSequence delay={0.18}>
-            <h1 className="font-semibold text-[var(--white)] leading-[1.12] max-w-3xl mx-auto drop-shadow-[0_3px_14px_rgba(18,54,74,0.85)]">
+            <h1 className="font-semibold text-white leading-[1.12] max-w-3xl mx-auto drop-shadow-[0_3px_14px_rgba(15,76,92,0.9)]">
               {title}
             </h1>
           </HeroSequence>
 
           <HeroSequence delay={0.3}>
-            <p className="mt-6 text-base sm:text-lg lg:text-xl text-[var(--white)] max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(18,54,74,0.9)]">
+            <p className="mt-6 text-base sm:text-lg lg:text-xl text-white max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(15,76,92,0.95)]">
               {description}
             </p>
+          </HeroSequence>
+
+          <HeroSequence delay={0.38}>
+            <div className="mt-8 flex justify-center">
+              <BookingTriggerButton placement="page_hero" className="btn-primary">
+                Book Your Stay
+              </BookingTriggerButton>
+            </div>
           </HeroSequence>
         </div>
       </div>

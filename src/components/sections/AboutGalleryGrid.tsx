@@ -91,20 +91,20 @@ export function AboutGalleryGrid() {
                   className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[rgba(18,54,74,0.88)] via-[rgba(18,54,74,0.22)] to-transparent opacity-85 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 bg-gradient-to-t from-[rgba(15,76,92,0.88)] via-[rgba(15,76,92,0.24)] to-transparent opacity-85 group-hover:opacity-100 transition-opacity duration-300"
                   aria-hidden="true"
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 sm:p-5 flex items-end justify-between gap-2 sm:gap-3">
                   <div>
-                    <span className="inline-block px-2 py-0.5 sm:px-2.5 rounded-[4px] bg-[rgba(255,253,249,0.16)] backdrop-blur-xs border border-[rgba(245,235,221,0.3)] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--sand)]">
+                    <span className="inline-block px-2 py-0.5 sm:px-2.5 rounded-[4px] bg-[rgba(250,245,236,0.16)] backdrop-blur-xs border border-[rgba(228,241,242,0.34)] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[var(--sand)]">
                       {item.category}
                     </span>
-                    <h3 className="text-sm sm:text-xl font-semibold text-[var(--white)] mt-1 sm:mt-1.5 leading-snug">
+                    <h3 className="text-sm sm:text-xl font-semibold text-white mt-1 sm:mt-1.5 leading-snug">
                       {item.title}
                     </h3>
                   </div>
                   <span
-                    className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[rgba(255,253,249,0.16)] border border-[rgba(245,235,221,0.35)] text-[var(--white)] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[var(--coral)] group-hover:border-[var(--coral)] group-hover:text-[var(--navy)] group-hover:translate-x-0.5"
+                    className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-[rgba(250,245,236,0.16)] border border-[rgba(228,241,242,0.38)] text-white flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[var(--coral)] group-hover:border-[var(--coral)] group-hover:text-[#1F2933] group-hover:translate-x-0.5"
                     aria-hidden="true"
                   >
                     <FaArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />

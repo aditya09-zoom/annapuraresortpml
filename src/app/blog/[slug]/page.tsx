@@ -202,7 +202,8 @@ export default async function BlogDetailPage({ params }: BlogPostPageProps) {
 
       <FinalCtaSection
         showContent
-        overlay="none"
+        imageSrc={post.ctaImage}
+        imageAlt={post.ctaImageAlt}
         eyebrow="Annapurna Resort by PML"
         title="Plan Your Relaxing Stay in Puri"
         description="Experience warm hospitality just a 2–3 minute walk from Puri Sea Beach and minutes from Shree Jagannath Temple."

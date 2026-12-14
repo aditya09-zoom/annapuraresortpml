@@ -6,6 +6,7 @@ import { useReducedMotion } from "framer-motion";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { HERO_SLIDES } from "@/data/resort";
 import { HeroSequence } from "@/components/common/MotionPrimitives";
+import { BookingTriggerButton } from "@/components/common/BookingTriggerButton";
 
 const SLIDE_DURATION_MS = 8000;
 
@@ -200,7 +201,7 @@ export function HomeHero() {
         type="button"
         onClick={goPrev}
         aria-label="Previous hero slide"
-        className="hidden md:flex absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-[rgba(245,235,221,0.4)] bg-[rgba(18,54,74,0.5)] text-[var(--white)] items-center justify-center hover:bg-[var(--teal)] hover:border-[var(--teal)] transition-colors duration-300 cursor-pointer"
+        className="hidden md:flex absolute left-6 lg:left-10 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-[rgba(228,241,242,0.45)] bg-[rgba(15,76,92,0.55)] text-white items-center justify-center hover:bg-[var(--coral)] hover:border-[var(--coral)] hover:text-[#1F2933] transition-colors duration-300 cursor-pointer"
       >
         <FaChevronLeft className="w-4 h-4" aria-hidden="true" />
       </button>
@@ -209,7 +210,7 @@ export function HomeHero() {
         type="button"
         onClick={goNext}
         aria-label="Next hero slide"
-        className="hidden md:flex absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-[rgba(245,235,221,0.4)] bg-[rgba(18,54,74,0.5)] text-[var(--white)] items-center justify-center hover:bg-[var(--teal)] hover:border-[var(--teal)] transition-colors duration-300 cursor-pointer"
+        className="hidden md:flex absolute right-6 lg:right-10 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full border border-[rgba(228,241,242,0.45)] bg-[rgba(15,76,92,0.55)] text-white items-center justify-center hover:bg-[var(--coral)] hover:border-[var(--coral)] hover:text-[#1F2933] transition-colors duration-300 cursor-pointer"
       >
         <FaChevronRight className="w-4 h-4" aria-hidden="true" />
       </button>
@@ -218,13 +219,13 @@ export function HomeHero() {
       <div className="sr-only md:not-sr-only w-full">
         <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-12 text-center">
           <HeroSequence delay={0.05}>
-            <p className="text-xs sm:text-sm uppercase tracking-[0.28em] text-[var(--white)] font-semibold mb-5 drop-shadow-[0_2px_8px_rgba(18,54,74,0.85)]">
+            <p className="text-xs sm:text-sm uppercase tracking-[0.28em] text-white font-semibold mb-5 drop-shadow-[0_2px_8px_rgba(15,76,92,0.9)]">
               WELCOME TO ANNAPURNA RESORT
             </p>
           </HeroSequence>
 
           <HeroSequence delay={0.18}>
-            <h1 className="font-semibold text-[var(--white)] leading-[1.12] max-w-3xl mx-auto drop-shadow-[0_3px_14px_rgba(18,54,74,0.85)]">
+            <h1 className="font-semibold text-white leading-[1.12] max-w-3xl mx-auto drop-shadow-[0_3px_14px_rgba(15,76,92,0.9)]">
               A Relaxing Escape &amp;{" "}
               <span className="italic font-medium text-[var(--sand)] block sm:inline">
                 Comfortable Stay
@@ -233,9 +234,17 @@ export function HomeHero() {
           </HeroSequence>
 
           <HeroSequence delay={0.3}>
-            <p className="mt-6 text-base sm:text-lg lg:text-xl text-[var(--white)] max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(18,54,74,0.9)]">
+            <p className="mt-6 text-base sm:text-lg lg:text-xl text-white max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_10px_rgba(15,76,92,0.95)]">
               Experience warm hospitality, comfortable accommodation and memorable moments at Annapurna Resort by PML.
             </p>
+          </HeroSequence>
+
+          <HeroSequence delay={0.38}>
+            <div className="mt-8 flex justify-center">
+              <BookingTriggerButton placement="home_hero" className="btn-primary">
+                Book Your Stay
+              </BookingTriggerButton>
+            </div>
           </HeroSequence>
         </div>
       </div>

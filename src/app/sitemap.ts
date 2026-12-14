@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       `${baseUrl}/images/hero/anupurna-facade-desktop.webp`,
       `${baseUrl}/images/hero/annapurna-hero-2.webp`,
       `${baseUrl}/images/hero/annapurna-hero-3.webp`,
+      `${baseUrl}/images/cta/home-cta.webp`,
       `${baseUrl}/images/resort/rooms/9767a278-ce9c-4593-a12b-9700b48818e1.webp`,
       `${baseUrl}/images/resort/rooms/resort-room-01.webp`,
       `${baseUrl}/images/resort/surroundings/resort-beach-view-01.webp`,
@@ -24,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ],
     "/room-prices": [
       `${baseUrl}${ROOM_PRICE_HERO_IMAGE.src}`,
+      `${baseUrl}/images/cta/room-prices-cta.webp`,
       ...ROOM_PRICE_CATEGORIES.map((room) => `${baseUrl}${room.image}`),
       ...ROOM_GALLERY_CATEGORIES.flatMap((cat) =>
         cat.images.map((img) => `${baseUrl}${img.src}`)
@@ -31,28 +33,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ],
     "/things-to-do-in-puri": [
       `${baseUrl}/images/puri-tourism/puri-hero-desktop.webp`,
+      `${baseUrl}/images/cta/things-to-do-cta.webp`,
       `${baseUrl}/images/puri-tourism/golden-beach.webp`,
       `${baseUrl}/images/puri-tourism/jagannath-temple.webp`,
       `${baseUrl}/images/puri-tourism/puri-lighthouse.webp`,
     ],
     "/about": [
       `${baseUrl}/images/about/about-hero.webp`,
+      `${baseUrl}/images/cta/about-cta.webp`,
       `${baseUrl}/images/resort/exterior/resort-exterior-01.webp`,
       `${baseUrl}/images/resort/rooms/resort-room-01.webp`,
     ],
     "/gallery": [
       `${baseUrl}/images/gallery/gallery-hero-desktop.webp`,
+      `${baseUrl}/images/cta/gallery-cta.webp`,
       `${baseUrl}/images/resort/exterior/resort-exterior-01.webp`,
       `${baseUrl}/images/resort/rooms/resort-room-01.webp`,
       `${baseUrl}/images/resort/surroundings/resort-beach-view-01.webp`,
     ],
     "/blog": [
       `${baseUrl}/images/hero/annapurna-hero-3.webp`,
+      `${baseUrl}/images/cta/blog-cta.webp`,
       `${baseUrl}/images/direct-booking-banner.webp`,
     ],
     "/contact": [
       `${baseUrl}/images/hero/contact-hero-hd.jpg`,
-      `${baseUrl}/images/contact/contact-cta.webp`,
+      `${baseUrl}/images/cta/contact-cta.webp`,
     ],
   };
 

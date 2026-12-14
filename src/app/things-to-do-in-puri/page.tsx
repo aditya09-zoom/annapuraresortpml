@@ -135,7 +135,7 @@ export default function ThingsToDoInPuriPage() {
                         sizes="(max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-[4px] bg-[rgba(18,54,74,0.85)] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[var(--sand)]">
+                      <span className="absolute top-2 left-2 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-[4px] bg-[rgba(15,76,92,0.86)] text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-[var(--sand)]">
                         {place.scope}
                       </span>
                     </div>
@@ -249,7 +249,7 @@ export default function ThingsToDoInPuriPage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.86)] to-transparent px-5 py-4">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(15,76,92,0.86)] to-transparent px-5 py-4">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--sand)]">
                     Bay of Bengal Coastline
                   </p>
@@ -364,7 +364,7 @@ export default function ThingsToDoInPuriPage() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.88)] to-transparent px-5 py-4">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(15,76,92,0.88)] to-transparent px-5 py-4">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--sand)]">
                     ~2 km from Baliapanda
                   </p>
@@ -575,6 +575,8 @@ export default function ThingsToDoInPuriPage() {
       {/* 9. Booking CTA */}
       <FinalCtaSection
         showContent
+        imageSrc="/images/cta/things-to-do-cta.webp"
+        imageAlt="Golden-hour coastline of Puri Golden Beach along the Bay of Bengal in Odisha"
         eyebrow="Plan Your Puri Trip"
         title="Experience Puri from a Calm Coastal Stay"
         description="Ready to explore Golden Beach and Shree Jagannath Temple? Contact our 24-hour front desk for room availability."

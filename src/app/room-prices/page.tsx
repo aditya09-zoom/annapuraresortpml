@@ -197,14 +197,14 @@ export default function RoomPricesPage() {
                           <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--teal)]">
                             Indicative Snapshot Rate
                           </span>
-                          <span className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--navy)]">
+                          <span className="font-serif text-xl sm:text-2xl font-semibold bg-[var(--coral)] text-[#1F2933] px-3 py-0.5 rounded-full">
                             {room.indicativeRateFormatted}
                           </span>
                         </div>
-                        <p className="text-xs font-medium text-[var(--navy)]/85 mt-1">
+                        <p className="text-xs font-medium text-[var(--navy)] mt-1.5">
                           {room.rateBasis}
                         </p>
-                        <p className="text-[11px] text-[var(--slate)] leading-relaxed mt-1.5">
+                        <p className="text-[11px] text-[var(--muted)] leading-relaxed mt-1.5">
                           {room.taxNote}
                         </p>
                       </div>
@@ -659,7 +659,8 @@ export default function RoomPricesPage() {
       {/* Section 7: Final Booking CTA */}
       <FinalCtaSection
         showContent
-        overlay="none"
+        imageSrc="/images/cta/room-prices-cta.webp"
+        imageAlt="Sunlit coastal resort suite bedroom with teak wood bed and crisp white cotton linens at Annapurna Resort by PML"
         eyebrow="Annapurna Resort by PML"
         title="Find the Right Room for Your Stay"
         description="Contact our 24-hour front desk by phone or WhatsApp to verify live AC and Non-AC room availability, current tariffs, and family accommodation options in Baliapanda, Puri."

@@ -83,7 +83,8 @@ export default function BlogPage() {
 
       <FinalCtaSection
         showContent
-        overlay="none"
+        imageSrc="/images/cta/blog-cta.webp"
+        imageAlt="Palm-shaded coastal resort veranda with cane lounge seating overlooking tropical gardens in Puri"
         eyebrow="Annapurna Resort by PML"
         title="Plan Your Relaxing Stay in Puri"
         description="Experience warm hospitality just a 2–3 minute walk from Puri Sea Beach and minutes from Shree Jagannath Temple."

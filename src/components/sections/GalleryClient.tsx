@@ -125,7 +125,7 @@ export function GalleryClient() {
       >
         {activeItem && (
           <div className="flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[rgba(229,214,192,0.2)]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[rgba(228,241,242,0.2)]">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-[var(--sand)]">
                   {activeItem.category}
@@ -139,7 +139,7 @@ export function GalleryClient() {
                 onClick={closeLightbox}
                 autoFocus
                 aria-label="Close photo lightbox"
-                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 rounded text-[var(--white)] hover:bg-[rgba(255,253,249,0.12)] cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 rounded text-[var(--white)] hover:bg-[rgba(250,245,236,0.12)] cursor-pointer"
               >
                 <FaTimes className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -153,12 +153,12 @@ export function GalleryClient() {
                 loading="eager"
                 quality={90}
                 sizes="92vw"
-                skeletonClassName="!bg-[rgba(255,253,249,0.08)]"
+                skeletonClassName="!bg-[rgba(250,245,236,0.08)]"
                 className="object-contain"
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 px-5 py-4 border-t border-[rgba(229,214,192,0.2)]">
+            <div className="flex items-center justify-between gap-4 px-5 py-4 border-t border-[rgba(228,241,242,0.2)]">
               <p className="text-sm text-[var(--sand)]">{activeItem.caption}</p>
               {GALLERY_ITEMS.length > 1 && (
                 <div className="flex items-center gap-2 shrink-0">
@@ -166,7 +166,7 @@ export function GalleryClient() {
                     type="button"
                     onClick={showPrev}
                     aria-label="Previous photograph"
-                    className="p-2.5 rounded-full border border-[var(--sand-border)] text-[var(--white)] hover:bg-[rgba(255,253,249,0.12)] cursor-pointer"
+                    className="p-2.5 rounded-full border border-[var(--sand-border)] text-[var(--white)] hover:bg-[rgba(250,245,236,0.12)] cursor-pointer"
                   >
                     <FaChevronLeft className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -174,7 +174,7 @@ export function GalleryClient() {
                     type="button"
                     onClick={showNext}
                     aria-label="Next photograph"
-                    className="p-2.5 rounded-full border border-[var(--sand-border)] text-[var(--white)] hover:bg-[rgba(255,253,249,0.12)] cursor-pointer"
+                    className="p-2.5 rounded-full border border-[var(--sand-border)] text-[var(--white)] hover:bg-[rgba(250,245,236,0.12)] cursor-pointer"
                   >
                     <FaChevronRight className="w-4 h-4" aria-hidden="true" />
                   </button>

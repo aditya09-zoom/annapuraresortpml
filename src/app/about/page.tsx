@@ -163,7 +163,7 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Reveal direction="left" className="lg:col-span-6">
-              <div className="relative aspect-[3/2] rounded-[16px] overflow-hidden border border-[var(--sand-border)] shadow-[0_14px_36px_rgba(18,54,74,0.08)] group">
+              <div className="relative aspect-[3/2] rounded-[16px] overflow-hidden border border-[var(--sand-border)] shadow-[0_14px_36px_rgba(15,76,92,0.08)] group">
                 <OptimizedImage
                   src="/images/about/resort-story.webp"
                   alt="Sunlit coastal resort entrance pathway and warm veranda atmosphere in Baliapanda, Puri"
@@ -173,7 +173,7 @@ export default function AboutPage() {
                   className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                 />
                 <div
-                  className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.82)] to-transparent px-5 py-4"
+                  className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(15,76,92,0.84)] to-transparent px-5 py-4"
                   aria-hidden="true"
                 >
                   <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--sand)]">
@@ -293,7 +293,7 @@ export default function AboutPage() {
                     return (
                       <li
                         key={item.title}
-                        className="rounded-[14px] bg-[var(--sand)] border border-[var(--sand-border)] p-4 flex items-start gap-3.5 group transition-colors duration-300 hover:border-[rgba(52,127,122,0.5)]"
+                        className="rounded-[14px] bg-[var(--sand)] border border-[var(--sand-border)] p-4 flex items-start gap-3.5 group transition-colors duration-300 hover:border-[rgba(15,76,92,0.5)]"
                       >
                         <span className="w-10 h-10 rounded-[10px] bg-[var(--white)] border border-[var(--sand-border)] text-[var(--teal)] flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-[var(--teal)] group-hover:text-[var(--white)] group-hover:border-[var(--teal)]">
                           <Icon className="w-4 h-4" aria-hidden="true" />
@@ -338,7 +338,7 @@ export default function AboutPage() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.86)] to-transparent px-5 py-4">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(15,76,92,0.86)] to-transparent px-5 py-4">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--sand)]">
                       Genuine Property Photograph
                     </p>
@@ -450,8 +450,8 @@ export default function AboutPage() {
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover"
                   />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.88)] via-[rgba(18,54,74,0.35)] to-transparent px-5 py-4">
-                    <span className="inline-block px-2.5 py-0.5 rounded-[4px] bg-[rgba(255,253,249,0.16)] border border-[rgba(245,235,221,0.3)] text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--sand)]">
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(15,76,92,0.88)] via-[rgba(15,76,92,0.35)] to-transparent px-5 py-4">
+                    <span className="inline-block px-2.5 py-0.5 rounded-[4px] bg-[rgba(250,245,236,0.16)] border border-[rgba(228,241,242,0.34)] text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--sand)]">
                       Actual Property Exterior
                     </span>
                     <p className="font-[family-name:var(--font-cormorant)] text-xl sm:text-2xl font-semibold text-[var(--white)] mt-1">
@@ -470,7 +470,7 @@ export default function AboutPage() {
                       sizes="(max-width: 1024px) 50vw, 28vw"
                       className="object-cover"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.84)] to-transparent px-4 py-3">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(15,76,92,0.84)] to-transparent px-4 py-3">
                       <p className="text-xs font-semibold text-[var(--white)]">
                         Breezy Balconies &amp; Veranda
                       </p>
@@ -486,7 +486,7 @@ export default function AboutPage() {
                       sizes="(max-width: 1024px) 50vw, 28vw"
                       className="object-cover"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.84)] to-transparent px-4 py-3">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(15,76,92,0.84)] to-transparent px-4 py-3">
                       <p className="text-xs font-semibold text-[var(--white)]">
                         Tranquil Courtyard Seating
                       </p>
@@ -612,7 +612,7 @@ export default function AboutPage() {
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(18,54,74,0.82)] to-transparent px-5 py-3">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(15,76,92,0.82)] to-transparent px-5 py-3">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--sand)]">
                         Surroundings &bull; 100–200 m to Sea Beach
                       </p>
@@ -841,6 +841,8 @@ export default function AboutPage() {
       {/* 13. Final Booking CTA */}
       <FinalCtaSection
         showContent
+        imageSrc="/images/cta/about-cta.webp"
+        imageAlt="Elegant coastal resort sandstone courtyard with tropical palms and open-air lounge seating at Annapurna Resort by PML"
         eyebrow="Annapurna Resort by PML"
         title="Experience the Comfort of Annapurna Resort"
         description="Steps from Puri Golden Beach and ~2 km from Sri Jagannath Temple—reach our 24-hour front desk directly for room availability and stay enquiries."

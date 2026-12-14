@@ -109,7 +109,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <Reveal direction="left" className="lg:col-span-7">
-              <div className="relative aspect-[3/2] rounded-[14px] overflow-hidden border border-[var(--sand-border)] shadow-[0_12px_32px_rgba(18,54,74,0.08)] group">
+              <div className="relative aspect-[3/2] rounded-[14px] overflow-hidden border border-[var(--sand-border)] shadow-[0_12px_32px_rgba(15,76,92,0.08)] group">
                 <OptimizedImage
                   src="/images/resort/exterior/resort-exterior-01.webp"
                   alt="Exterior facade and entrance signage of Annapurna Resort by PML in Baliapanda, Puri"
@@ -457,7 +457,7 @@ export default function HomePage() {
                       <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--teal)]">
                         Indicative Snapshot*
                       </span>
-                      <span className="text-sm font-semibold text-[var(--navy)]">
+                      <span className="text-xs sm:text-sm font-semibold bg-[var(--coral)] text-[#1F2933] px-2.5 py-0.5 rounded-full">
                         {room.indicativeRateFormatted} / night
                       </span>
                     </div>
@@ -477,7 +477,7 @@ export default function HomePage() {
             ))}
           </StaggerContainer>
 
-          <p className="mt-5 text-center text-xs text-[var(--slate)]">
+          <p className="mt-5 text-center text-xs text-[var(--muted)]">
             *Indicative historical reference snapshot per room, per night. Contact our 24-hour front desk to confirm live tariffs for your dates.
           </p>
 
@@ -848,7 +848,15 @@ export default function HomePage() {
       </section>
 
       {/* 15. FINAL CTA */}
-      <FinalCtaSection />
+      <FinalCtaSection
+        showContent
+        imageSrc="/images/cta/home-cta.webp"
+        imageAlt="Evening coastal resort exterior with tropical palm landscaping and lantern-lit stone walkway at Annapurna Resort by PML"
+        eyebrow="Annapurna Resort by PML"
+        title="Your Next Memorable Stay Awaits"
+        description="Steps from Puri Golden Beach and ~2 km from Sri Jagannath Temple—reach our 24-hour front desk directly for room availability and stay enquiries."
+        ctaLabel="Book Your Stay"
+      />
     </>
   );
 }

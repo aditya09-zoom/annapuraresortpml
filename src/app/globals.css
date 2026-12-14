@@ -1,28 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  --navy: #12364A;
-  --teal: #347F7A;
-  --white: #FFFDF9;
+  --navy: #0F4C5C;
+  --teal: #0F4C5C;
+  --teal-deep: #0B3A47;
+  --white: #FAF5EC;
   --card: #FFFFFF;
-  --sand: #F5EBDD;
-  --sand-border: #E5D6C0;
-  --coral: #D97852;
-  --jagannath-red: #9E2B25;
-  --slate: #53636A;
+  --sand: #E4F1F2;
+  --sand-border: #C8DEE1;
+  --coral: #E8871E;
+  --jagannath-red: #C8372D;
+  --slate: #1F2933;
+  --muted: #6B7280;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color: var(--navy);
+    color: var(--slate);
     background-color: var(--white);
     overflow-x: clip;
   }
 
   body {
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-    color: var(--navy);
+    color: var(--slate);
     background-color: var(--white);
     line-height: 1.65;
     overflow-x: clip;
@@ -67,7 +69,7 @@
   justify-content: center;
   gap: 0.5rem;
   background-color: var(--coral);
-  color: var(--navy);
+  color: #1F2933;
   border-radius: 9999px;
   padding: 14px 28px;
   font-weight: 600;
@@ -156,13 +158,13 @@
 .resort-card {
   position: relative;
   background-color: var(--card);
-  border: 1px solid rgba(229, 214, 192, 0.85);
+  border: 1px solid rgba(200, 222, 225, 0.9);
   border-radius: 18px;
   overflow: hidden;
   box-shadow:
-    0 1px 2px rgba(18, 54, 74, 0.04),
-    0 6px 16px rgba(18, 54, 74, 0.05),
-    0 16px 32px rgba(18, 54, 74, 0.04);
+    0 1px 2px rgba(15, 76, 92, 0.04),
+    0 6px 16px rgba(15, 76, 92, 0.05),
+    0 16px 32px rgba(15, 76, 92, 0.04);
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -176,9 +178,9 @@
   border-radius: inherit;
   background: linear-gradient(
     135deg,
-    rgba(52, 127, 122, 0.55),
-    rgba(229, 214, 192, 0.7),
-    rgba(217, 120, 82, 0.45)
+    rgba(15, 76, 92, 0.5),
+    rgba(228, 241, 242, 0.8),
+    rgba(232, 135, 30, 0.45)
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
@@ -195,50 +197,51 @@
 
 .resort-panel {
   background-color: var(--card);
-  border: 1px solid rgba(229, 214, 192, 0.85);
+  border: 1px solid rgba(200, 222, 225, 0.9);
   border-radius: 18px;
   overflow: hidden;
   box-shadow:
-    0 1px 2px rgba(18, 54, 74, 0.04),
-    0 6px 16px rgba(18, 54, 74, 0.05),
-    0 16px 32px rgba(18, 54, 74, 0.04);
+    0 1px 2px rgba(15, 76, 92, 0.04),
+    0 6px 16px rgba(15, 76, 92, 0.05),
+    0 16px 32px rgba(15, 76, 92, 0.04);
 }
 
 @media (hover: hover) {
   .btn-primary:hover {
+    background-color: #d97a16;
     transform: translateY(-2px);
     box-shadow:
-      0 6px 14px rgba(18, 54, 74, 0.12),
-      0 12px 26px rgba(217, 120, 82, 0.34);
+      0 6px 14px rgba(15, 76, 92, 0.14),
+      0 12px 26px rgba(232, 135, 30, 0.34);
   }
 
   .btn-secondary-light:hover {
-    background-color: rgba(255, 253, 249, 0.14);
+    background-color: rgba(250, 245, 236, 0.16);
     transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(18, 54, 74, 0.24);
+    box-shadow: 0 12px 26px rgba(15, 76, 92, 0.28);
   }
 
   .btn-secondary-teal:hover {
     background-color: var(--teal);
-    color: var(--white);
+    color: #FFFFFF;
     transform: translateY(-2px);
     box-shadow:
-      0 6px 14px rgba(18, 54, 74, 0.1),
-      0 12px 26px rgba(52, 127, 122, 0.28);
+      0 6px 14px rgba(15, 76, 92, 0.12),
+      0 12px 26px rgba(15, 76, 92, 0.28);
   }
 
   .btn-red-banner:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 26px rgba(18, 54, 74, 0.24);
+    box-shadow: 0 12px 26px rgba(15, 76, 92, 0.24);
   }
 
   .resort-card:hover {
     transform: translateY(-7px);
-    border-color: rgba(52, 127, 122, 0.45);
+    border-color: rgba(15, 76, 92, 0.45);
     box-shadow:
-      0 4px 10px rgba(18, 54, 74, 0.06),
-      0 14px 28px rgba(18, 54, 74, 0.1),
-      0 24px 48px rgba(52, 127, 122, 0.14);
+      0 4px 10px rgba(15, 76, 92, 0.06),
+      0 14px 28px rgba(15, 76, 92, 0.1),
+      0 24px 48px rgba(15, 76, 92, 0.14);
   }
 
   .resort-card:hover::before {
@@ -298,7 +301,7 @@
   background-image: linear-gradient(
     110deg,
     var(--sand) 25%,
-    rgba(255, 253, 249, 0.72) 45%,
+    rgba(250, 245, 236, 0.78) 45%,
     var(--sand) 65%
   );
   background-size: 200% 100%;
@@ -350,7 +353,7 @@ dialog[open] {
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(18, 54, 74, 0.8);
+  background-color: rgba(15, 76, 92, 0.8);
 }
 
 /* Mobile Slide-In Navigation Drawer */

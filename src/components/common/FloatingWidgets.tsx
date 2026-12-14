@@ -54,7 +54,7 @@ export function FloatingWidgets() {
       {/* Mobile-Native 5-Tab Bottom Bar with Elevated Center Book Now FAB (< 768px only) */}
       <nav
         aria-label="Mobile quick actions"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--white)] border-t border-[var(--sand-border)] shadow-[0_-6px_24px_rgba(18,54,74,0.1)] pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[var(--card)] border-t border-[var(--sand-border)] shadow-[0_-6px_24px_rgba(15,76,92,0.12)] pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       >
         <div className="grid grid-cols-5 items-end max-w-lg mx-auto px-1 pt-2">
           <Link
@@ -92,7 +92,7 @@ export function FloatingWidgets() {
             aria-label="Book Now"
             className="flex flex-col items-center justify-end pb-0.5 cursor-pointer group active:scale-95 transition-transform"
           >
-            <span className="w-13 h-13 -mt-6 rounded-full bg-gradient-to-br from-[var(--navy)] to-[var(--teal)] text-[var(--white)] ring-4 ring-[var(--white)] shadow-[0_6px_18px_rgba(18,54,74,0.28)] flex items-center justify-center group-hover:brightness-110 transition-all">
+            <span className="w-13 h-13 -mt-6 rounded-full bg-[var(--coral)] text-[#1F2933] ring-4 ring-[var(--card)] shadow-[0_6px_18px_rgba(15,76,92,0.28)] flex items-center justify-center group-hover:brightness-95 transition-all">
               <FaRegCalendarCheck className="w-5 h-5 shrink-0" aria-hidden="true" />
             </span>
             <span className="text-[11px] font-semibold text-[var(--navy)] mt-1 leading-none whitespace-nowrap">

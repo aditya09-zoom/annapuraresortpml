@@ -108,7 +108,7 @@ export function HomeGalleryPreview() {
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-[6px] bg-[rgba(18,54,74,0.8)] text-[var(--white)] flex items-center justify-center opacity-85 group-hover:bg-[var(--teal)] group-hover:opacity-100 transition-colors"
+                    className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 rounded-[6px] bg-[rgba(15,76,92,0.84)] text-white flex items-center justify-center opacity-85 group-hover:bg-[var(--coral)] group-hover:text-[#1F2933] group-hover:opacity-100 transition-colors"
                   >
                     <FaExpandAlt className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   </span>
@@ -146,7 +146,7 @@ export function HomeGalleryPreview() {
       >
         {activeItem && (
           <div className="flex flex-col">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[rgba(229,214,192,0.2)]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[rgba(228,241,242,0.2)]">
               <div>
                 <p className="text-xs uppercase tracking-[0.2em] text-[var(--sand)]">
                   {activeItem.category}
@@ -160,7 +160,7 @@ export function HomeGalleryPreview() {
                 onClick={closeLightbox}
                 autoFocus
                 aria-label="Close photo lightbox"
-                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 rounded-[6px] text-[var(--white)] hover:bg-[rgba(255,253,249,0.12)] cursor-pointer"
+                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-2 rounded-[6px] text-[var(--white)] hover:bg-[rgba(250,245,236,0.12)] cursor-pointer"
               >
                 <FaTimes className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -174,12 +174,12 @@ export function HomeGalleryPreview() {
                 loading="eager"
                 quality={90}
                 sizes="92vw"
-                skeletonClassName="!bg-[rgba(255,253,249,0.08)]"
+                skeletonClassName="!bg-[rgba(250,245,236,0.08)]"
                 className="object-contain"
               />
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 border-t border-[rgba(229,214,192,0.2)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 border-t border-[rgba(228,241,242,0.2)]">
               <p className="text-sm text-[var(--sand)]">{activeItem.caption}</p>
               <div className="flex items-center gap-2 shrink-0">
                 <button

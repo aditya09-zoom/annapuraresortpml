@@ -22,8 +22,7 @@ export function FinalCtaSection({
   description = "Experience warm hospitality just steps from Puri Golden Beach and minutes from Sri Jagannath Temple.",
   ctaLabel = "Plan Your Stay",
   showContent = false,
-  overlay = "gradient",
-  imageSrc = "/images/resort-cta.webp",
+  imageSrc = "/images/cta/home-cta.webp",
   imageAlt = "Evening courtyard view of Annapurna Resort by PML in Puri",
 }: FinalCtaSectionProps) {
   return (
@@ -41,13 +40,13 @@ export function FinalCtaSection({
         <Reveal>
           <div className="px-4 py-8 sm:px-10 sm:py-12">
             <div className={showContent ? "" : "invisible select-none"} aria-hidden={!showContent}>
-              <p className="text-xs uppercase tracking-[0.26em] text-[var(--sand)] font-semibold mb-3 drop-shadow-[0_2px_8px_rgba(18,54,74,0.85)]">
+              <p className="text-xs uppercase tracking-[0.26em] text-[var(--sand)] font-semibold mb-3 drop-shadow-[0_2px_8px_rgba(15,76,92,0.9)]">
                 {eyebrow}
               </p>
-              <h2 className="font-semibold text-[var(--white)] drop-shadow-[0_3px_12px_rgba(18,54,74,0.85)]">
+              <h2 className="font-semibold text-white drop-shadow-[0_3px_12px_rgba(15,76,92,0.9)]">
                 {title}
               </h2>
-              <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-[var(--sand)] leading-relaxed drop-shadow-[0_2px_8px_rgba(18,54,74,0.85)]">
+              <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-[var(--white)] leading-relaxed drop-shadow-[0_2px_8px_rgba(15,76,92,0.9)]">
                 {description}
               </p>
             </div>
@@ -67,14 +66,14 @@ export function FinalCtaSection({
               </BookingTriggerButton>
               <Link
                 href="/contact"
-                className="btn-secondary-light !bg-[rgba(18,54,74,0.56)] w-full sm:w-auto"
+                className="btn-secondary-light !bg-[rgba(15,76,92,0.56)] w-full sm:w-auto"
               >
                 Contact Us
               </Link>
               {showContent && (
                 <a
                   href={`tel:${RESORT_INFO.phone.primaryRaw}`}
-                  className="btn-secondary-light !bg-[rgba(18,54,74,0.56)] w-full sm:w-auto"
+                  className="btn-secondary-light !bg-[rgba(15,76,92,0.56)] w-full sm:w-auto"
                 >
                   <FaPhoneAlt className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{RESORT_INFO.phone.primary}</span>

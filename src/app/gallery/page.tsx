@@ -116,7 +116,8 @@ export default function GalleryPage() {
       {/* 9. Final CTA */}
       <FinalCtaSection
         showContent
-        overlay="none"
+        imageSrc="/images/cta/gallery-cta.webp"
+        imageAlt="Landscaped tropical resort garden pathway with swaying coconut palms at dusk at Annapurna Resort by PML"
         eyebrow="Annapurna Resort by PML"
         title="Plan Your Relaxing Stay in Puri"
         description="Experience warm hospitality just a 2–3 minute walk from Puri Sea Beach and minutes from Shree Jagannath Temple."

@@ -19,7 +19,7 @@ export function Footer() {
   )}`;
 
   return (
-    <footer className="bg-[var(--navy)] text-[var(--white)] border-t border-[rgba(229,214,192,0.22)]">
+    <footer className="bg-[var(--navy)] text-[var(--white)] border-t border-[rgba(228,241,242,0.22)]">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-28 md:py-14 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7 md:gap-10 text-left">
           {/* 1. Resort Logo & Description */}
@@ -44,7 +44,7 @@ export function Footer() {
           </div>
 
           {/* 2. Quick Links (2-Column Grid on Mobile, Vertical List on Desktop) */}
-          <div className="flex flex-col items-start pt-7 border-t border-[rgba(229,214,192,0.14)] md:pt-0 md:border-t-0">
+          <div className="flex flex-col items-start pt-7 border-t border-[rgba(228,241,242,0.16)] md:pt-0 md:border-t-0">
             <h2 className="font-[family-name:var(--font-cormorant)] text-xl font-semibold text-[var(--white)] mb-3 md:mb-4">
               Quick Links
             </h2>
@@ -63,7 +63,7 @@ export function Footer() {
           </div>
 
           {/* 3. Contact Details */}
-          <div className="flex flex-col items-start pt-7 border-t border-[rgba(229,214,192,0.14)] md:pt-0 md:border-t-0">
+          <div className="flex flex-col items-start pt-7 border-t border-[rgba(228,241,242,0.16)] md:pt-0 md:border-t-0">
             <h2 className="font-[family-name:var(--font-cormorant)] text-xl font-semibold text-[var(--white)] mb-3 md:mb-4">
               Contact Details
             </h2>
@@ -96,7 +96,7 @@ export function Footer() {
           </div>
 
           {/* 4. Location & Hours */}
-          <div className="flex flex-col items-start pt-7 border-t border-[rgba(229,214,192,0.14)] md:pt-0 md:border-t-0">
+          <div className="flex flex-col items-start pt-7 border-t border-[rgba(228,241,242,0.16)] md:pt-0 md:border-t-0">
             <h2 className="font-[family-name:var(--font-cormorant)] text-xl font-semibold text-[var(--white)] mb-3 md:mb-4">
               Location &amp; Hours
             </h2>

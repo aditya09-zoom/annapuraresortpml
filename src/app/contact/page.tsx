@@ -452,8 +452,8 @@ export default function ContactPage() {
       {/* 8. Contact Final CTA (Using shared Home CTA component with unique Contact image) */}
       <FinalCtaSection
         showContent
-        imageSrc="/images/contact/contact-cta.webp"
-        imageAlt="Dusk courtyard and veranda ambiance at Annapurna Resort by PML in Puri"
+        imageSrc="/images/cta/contact-cta.webp"
+        imageAlt="Welcoming boutique coastal resort entrance portico with warm evening architectural lighting at Annapurna Resort by PML"
         eyebrow="Plan Your Stay"
         title="Your Comfortable Stay Awaits at Annapurna Resort"
         description="Get in touch with our team and plan your next visit to Puri."
