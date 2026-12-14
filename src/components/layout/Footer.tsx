@@ -7,6 +7,7 @@ const FOOTER_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/room-prices", label: "Room Prices" },
+  { href: "/stay-near-puri-beach", label: "Stay Near Puri Beach" },
   { href: "/gallery", label: "Gallery" },
   { href: "/things-to-do-in-puri", label: "Things to Do" },
   { href: "/blog", label: "Blog" },

@@ -48,10 +48,10 @@ export const metadata: Metadata = {
       "Warm hospitality and peaceful coastal stays steps from Puri Sea Beach and minutes from Sri Jagannath Temple.",
     images: [
       {
-        url: "/images/hero/annapurna-hero-1.webp",
-        width: 1344,
-        height: 756,
-        alt: "Annapurna Resort by PML in Puri, Odisha",
+        url: "/images/hero/anupurna-facade-desktop.webp",
+        width: 1920,
+        height: 1080,
+        alt: "Symmetrical exterior facade and entrance of Annapurna Resort by PML in Puri, Odisha",
       },
     ],
   },
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     title: "Annapurna Resort by PML | Coastal Resort in Puri, Odisha",
     description:
       "Warm hospitality and peaceful coastal stays steps from Puri Sea Beach and ~2 km from Sri Jagannath Temple.",
-    images: ["/images/hero/annapurna-hero-1.webp"],
+    images: ["/images/hero/anupurna-facade-desktop.webp"],
   },
   ...(googleVerification || bingVerification
     ? {

@@ -63,6 +63,14 @@ const ALL_SILO_PAGES: Record<string, RelatedPageLink> = {
       "Call +91 90318 62064, send a WhatsApp stay enquiry, or open Google Maps directions.",
     ctaLabel: "Contact & Book",
   },
+  "/stay-near-puri-beach": {
+    href: "/stay-near-puri-beach",
+    eyebrow: "Nearby Locations",
+    title: "Stay Near Puri Beach & Landmarks",
+    description:
+      "Walking distance to Puri Sea Beach & Lighthouse, with quick access to Sri Jagannath Temple and Prachi Chowk.",
+    ctaLabel: "View Nearby Guide",
+  },
 };
 
 export interface RecommendedTopicLink {
@@ -71,6 +79,7 @@ export interface RecommendedTopicLink {
 }
 
 export const RECOMMENDED_TOPIC_LINKS: readonly RecommendedTopicLink[] = [
+  { href: "/stay-near-puri-beach", label: "Stay Near Puri Beach & Temple" },
   { href: "/room-prices#deluxe-double-ac", label: "Deluxe AC Rooms in Puri" },
   { href: "/room-prices#standard-double-non-ac", label: "Non-AC Rooms in Puri" },
   { href: "/room-prices#room-gallery", label: "Room Photos by Category" },
@@ -82,12 +91,13 @@ export const RECOMMENDED_TOPIC_LINKS: readonly RecommendedTopicLink[] = [
 
 export function getRelatedPages(currentPath: string): RelatedPageLink[] {
   const orderMap: Record<string, string[]> = {
-    "/about": ["/room-prices", "/things-to-do-in-puri", "/contact"],
-    "/room-prices": ["/gallery", "/about", "/contact"],
-    "/things-to-do-in-puri": ["/room-prices", "/about", "/contact"],
-    "/gallery": ["/room-prices", "/things-to-do-in-puri", "/contact"],
-    "/blog": ["/things-to-do-in-puri", "/room-prices", "/contact"],
-    "/contact": ["/room-prices", "/about", "/things-to-do-in-puri"],
+    "/about": ["/room-prices", "/stay-near-puri-beach", "/contact"],
+    "/room-prices": ["/stay-near-puri-beach", "/gallery", "/contact"],
+    "/stay-near-puri-beach": ["/room-prices", "/things-to-do-in-puri", "/contact"],
+    "/things-to-do-in-puri": ["/stay-near-puri-beach", "/room-prices", "/contact"],
+    "/gallery": ["/room-prices", "/stay-near-puri-beach", "/contact"],
+    "/blog": ["/things-to-do-in-puri", "/stay-near-puri-beach", "/room-prices"],
+    "/contact": ["/stay-near-puri-beach", "/room-prices", "/things-to-do-in-puri"],
   };
 
   const keys = orderMap[currentPath] ?? ["/", "/things-to-do-in-puri", "/contact"];

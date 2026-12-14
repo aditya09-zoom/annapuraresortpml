@@ -243,4 +243,50 @@ export const KEYWORD_MAP: Record<string, PageKeywordProfile> = {
     ],
     internalLinkTargets: ["/", "/about", "/gallery", "/things-to-do-in-puri"],
   },
+  "/stay-near-puri-beach": {
+    path: "/stay-near-puri-beach",
+    primaryTopic:
+      "Puri Beach, Lighthouse, Baliapanda & Jagannath Temple Nearby Stay Guide",
+    primaryKeyword: "stay near Puri Beach and Jagannath Temple",
+    secondaryKeywords: [
+      "hotel near Sri Jagannath Temple Puri",
+      "stay in Baliapanda Puri",
+      "resort near Puri Lighthouse",
+      "hotel near Prachi Chowk Puri",
+      "resort near Puri Railway Station",
+    ],
+    longTailKeywords: [
+      "stay near Swargadwar Puri",
+      "accommodation near Marine Drive Puri",
+      "walking distance from Puri Sea Beach",
+      "family resort near Baliapanda Puri",
+    ],
+    searchIntent: "Local / Transactional",
+    targetAudience:
+      "Travellers searching for accommodation near Puri Sea Beach, Puri Lighthouse, Baliapanda, and Sri Jagannath Temple",
+    relatedQuestions: [
+      "How far is Annapurna Resort by PML from Puri Sea Beach?",
+      "Which landmarks are closest to the resort in Baliapanda?",
+      "How far is Sri Jagannath Temple from Annapurna Resort by PML?",
+      "How do guests reach the resort from Puri Railway Station?",
+    ],
+    semanticEntities: [
+      "Puri Sea Beach",
+      "Golden Beach Puri",
+      "Puri Lighthouse",
+      "Baliapanda",
+      "Prachi Chowk",
+      "Sri Jagannath Temple",
+      "Swargadwar Beach",
+      "Puri Railway Station",
+      "Marine Drive Coastal Route",
+    ],
+    internalLinkTargets: [
+      "/",
+      "/room-prices",
+      "/things-to-do-in-puri",
+      "/contact",
+      "/gallery",
+    ],
+  },
 };

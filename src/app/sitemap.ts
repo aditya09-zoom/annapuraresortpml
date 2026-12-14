@@ -7,7 +7,7 @@ import {
 } from "@/data/roomPrices";
 import { BLOG_POSTS } from "@/data/blog";
 
-const STATIC_SITE_UPDATED_AT = new Date("2026-12-13");
+const STATIC_SITE_UPDATED_AT = new Date("2026-12-14");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = RESORT_INFO.domain;
@@ -60,11 +60,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       `${baseUrl}/images/hero/contact-hero-hd.jpg`,
       `${baseUrl}/images/cta/contact-cta.webp`,
     ],
+    "/stay-near-puri-beach": [
+      `${baseUrl}/images/puri-tourism/golden-beach.webp`,
+      `${baseUrl}/images/puri-tourism/puri-lighthouse.webp`,
+      `${baseUrl}/images/puri-tourism/jagannath-temple.webp`,
+      `${baseUrl}/images/resort-cta.webp`,
+    ],
   };
 
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
     "/room-prices",
+    "/stay-near-puri-beach",
     "/things-to-do-in-puri",
     "/about",
     "/gallery",
@@ -83,7 +90,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.7,
-    images: [`${baseUrl}${post.featuredImage}`],
+    images: [`${baseUrl}${post.featuredImage}`, `${baseUrl}${post.ctaImage}`],
   }));
 
   return [...staticRoutes, ...blogRoutes];

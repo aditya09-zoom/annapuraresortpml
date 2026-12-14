@@ -581,7 +581,10 @@ export default function HomePage() {
             ))}
           </StaggerContainer>
 
-          <div className="mt-12 text-center">
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
+            <Link href="/stay-near-puri-beach" className="btn-primary">
+              Explore Nearby Landmarks &amp; Stay Guide
+            </Link>
             <a
               href={RESORT_INFO.googleDirectionsUrl}
               target="_blank"

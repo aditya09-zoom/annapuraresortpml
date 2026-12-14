@@ -9,6 +9,7 @@ export function buildResortSchema() {
     "@type": ["Resort", "LodgingBusiness"],
     "@id": `${RESORT_INFO.domain}/#resort`,
     name: RESORT_INFO.name,
+    alternateName: RESORT_INFO.shortName,
     description:
       "Coastal resort and accommodation in Baliapanda Housing Board Colony, Puri, Odisha—a 2 to 3-minute walk from Puri Sea Beach and ~2 km from Sri Jagannath Temple.",
     url: RESORT_INFO.domain,
@@ -35,7 +36,7 @@ export function buildResortSchema() {
       },
     ],
     image: [
-      `${RESORT_INFO.domain}/images/hero/annapurna-hero-1.webp`,
+      `${RESORT_INFO.domain}/images/hero/anupurna-facade-desktop.webp`,
       `${RESORT_INFO.domain}/images/hero/room-prices-hero-hd.jpg`,
       `${RESORT_INFO.domain}/images/hero/contact-hero-hd.jpg`,
       `${RESORT_INFO.domain}/images/resort/exterior/resort-exterior-01.webp`,
@@ -90,6 +91,7 @@ export function buildWebSiteSchema() {
     "@id": `${RESORT_INFO.domain}/#website`,
     inLanguage: "en-IN",
     name: RESORT_INFO.name,
+    alternateName: RESORT_INFO.shortName,
     url: RESORT_INFO.domain,
     publisher: {
       "@id": `${RESORT_INFO.domain}/#resort`,
@@ -170,6 +172,11 @@ export function buildGallerySchema() {
 
 export function buildArticleSchema(post: BlogPost) {
   const url = `${RESORT_INFO.domain}/blog/${post.slug}`;
+  const wordCount = post.sections
+    .map((s) => `${s.heading} ${s.paragraphs}`)
+    .join(" ")
+    .trim()
+    .split(/\s+/).length;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -186,6 +193,8 @@ export function buildArticleSchema(post: BlogPost) {
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     articleSection: post.category,
+    keywords: [post.category, "Annapurna Resort by PML", "Puri", "Odisha"],
+    wordCount,
     image: `${RESORT_INFO.domain}${post.featuredImage}`,
     author: {
       "@type": "Organization",

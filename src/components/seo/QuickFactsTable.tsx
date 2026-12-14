@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { RESORT_INFO } from "@/data/resort";
+import { ContextualLink } from "@/components/seo/ContextualLink";
 
 const QUICK_FACTS = [
   {
@@ -15,12 +15,9 @@ const QUICK_FACTS = [
     value: (
       <>
         Approximately 100–200 m (2–3 minute walk) &mdash;{" "}
-        <Link
-          href="/things-to-do-in-puri#places-near-resort"
-          className="text-[var(--teal)] font-medium hover:underline"
-        >
+        <ContextualLink href="/things-to-do-in-puri#places-near-resort">
           Explore nearby attractions
-        </Link>
+        </ContextualLink>
       </>
     ),
   },
@@ -32,12 +29,7 @@ const QUICK_FACTS = [
     label: "Verified Rooms & Amenities",
     value: (
       <>
-        <Link
-          href="/room-prices"
-          className="text-[var(--teal)] font-medium hover:underline"
-        >
-          AC &amp; Non-AC rooms
-        </Link>{" "}
+        <ContextualLink href="/room-prices">AC &amp; Non-AC rooms</ContextualLink>{" "}
         with Wi-Fi, TV, electric kettle, geyser, 24-hour front desk, power backup, CCTV security, and in-room dining
       </>
     ),
@@ -45,12 +37,9 @@ const QUICK_FACTS = [
   {
     label: "Direct Reservations & Front Desk",
     value: (
-      <Link
-        href="/contact"
-        className="text-[var(--teal)] font-medium hover:underline"
-      >
+      <ContextualLink href="/contact">
         {RESORT_INFO.phone.primary} ({RESORT_INFO.hours})
-      </Link>
+      </ContextualLink>
     ),
   },
 ] as const;
